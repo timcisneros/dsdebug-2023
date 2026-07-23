@@ -29,6 +29,7 @@ import CustomCheckbox from './CustomInputs/CustomCheckbox';
 import { JsonView, allExpanded, defaultStyles } from 'react-json-view-lite';
 import 'react-json-view-lite/dist/index.css';
 import TagInput from './CustomInputs/TagInput';
+import StructuredField from './StructuredField';
 import { displayNameMapping } from './InputData';
 import {
     applyDraftValues,
@@ -105,6 +106,23 @@ const getValueAtPath = (currentValue, pathParts, pathIndex = 0) => {
         pathParts,
         pathIndex + 1
     );
+};
+
+const updateNodeFieldValue = (node, field, nextValue) => {
+    const [scope, property, valueProperty] = field.pathParts;
+    if (
+        scope === 'data' &&
+        property &&
+        valueProperty === 'value' &&
+        node.data?.[property] === undefined &&
+        field.config.schemaType
+    ) {
+        return updateValueAtPath(node, ['data', property], {
+            type: field.config.schemaType,
+            value: nextValue,
+        });
+    }
+    return updateValueAtPath(node, field.pathParts, nextValue);
 };
 
 const hasRequiredValue = (value) => {
@@ -196,6 +214,10 @@ const SettingsField = memo(function SettingsField({
 }) {
     const isError =
         field.config?.required && !hasRequiredValue(inputValue);
+    const isExpression =
+        inputValue &&
+        typeof inputValue === 'object' &&
+        typeof inputValue.code === 'string';
 
     return (
         <Field.Root
@@ -223,7 +245,47 @@ const SettingsField = memo(function SettingsField({
                         )}
                     </Field.Label>
                 )}
-            {field.config.type === 'Bool' ? (
+            {isExpression ? (
+                <Flex direction="column" gap={3} width="100%">
+                    <Textarea
+                        aria-label="Expression code"
+                        value={inputValue.code}
+                        onChange={(event) =>
+                            handleStructuredNodeUpdate(
+                                updateNodeFieldValue(editedNode, field, {
+                                    ...inputValue,
+                                    code: event.target.value,
+                                })
+                            )
+                        }
+                    />
+                    <Input
+                        aria-label="Expression return type"
+                        value={inputValue.returnType ?? ''}
+                        onChange={(event) =>
+                            handleStructuredNodeUpdate(
+                                updateNodeFieldValue(editedNode, field, {
+                                    ...inputValue,
+                                    returnType: event.target.value,
+                                })
+                            )
+                        }
+                    />
+                    <Textarea
+                        aria-label="Additional expression code"
+                        placeholder="Additional code"
+                        value={inputValue.additionalCode ?? ''}
+                        onChange={(event) =>
+                            handleStructuredNodeUpdate(
+                                updateNodeFieldValue(editedNode, field, {
+                                    ...inputValue,
+                                    additionalCode: event.target.value,
+                                })
+                            )
+                        }
+                    />
+                </Flex>
+            ) : field.config.type === 'Bool' ? (
                 <CustomCheckbox
                     editedNode={editedNode}
                     handleInputChange={handleInputChange}
@@ -238,7 +300,11 @@ const SettingsField = memo(function SettingsField({
                     <NativeSelect.Field
                         value={inputValue}
                         onChange={(event) =>
-                            handleInputChange(field.path, event.target.value)
+                            handleInputChange(
+                                field.path,
+                                event.target.value,
+                                field.config.schemaType
+                            )
                         }
                     >
                         {field.config.choices.map((choice) => (
@@ -258,7 +324,8 @@ const SettingsField = memo(function SettingsField({
                         );
                         handleInputChange(
                             field.path,
-                            choice?.value ?? value
+                            choice?.value ?? value,
+                            field.config.schemaType
                         );
                     }}
                 >
@@ -281,7 +348,11 @@ const SettingsField = memo(function SettingsField({
                 <Textarea
                     placeholder={field.config.placeholder || ''}
                     onChange={(event) =>
-                        handleInputChange(field.path, event.target.value)
+                        handleInputChange(
+                            field.path,
+                            event.target.value,
+                            field.config.schemaType
+                        )
                     }
                     value={inputValue ?? ''}
                     size="md"
@@ -299,13 +370,40 @@ const SettingsField = memo(function SettingsField({
                     path={field.path}
                     handleUpdateNode={handleStructuredNodeUpdate}
                     isArray={field.config.isArray}
+                    schemaType={field.config.schemaType}
                     getNestedValue={getNestedValue}
+                />
+            ) : field.config.type === 'Structured' ? (
+                <StructuredField
+                    kind={field.config.kind}
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateNodeFieldValue(editedNode, field, nextValue)
+                        )
+                    }
                 />
             ) : (
                 <Input
+                    type={
+                        {
+                            Date: 'date',
+                            Time: 'time',
+                            Number: 'number',
+                            Url: 'url',
+                        }[field.config.type] || 'text'
+                    }
                     placeholder={field.config.placeholder || ''}
                     onChange={(event) =>
-                        handleInputChange(field.path, event.target.value)
+                        handleInputChange(
+                            field.path,
+                            field.config.type === 'Number'
+                                ? event.target.value === ''
+                                    ? ''
+                                    : Number(event.target.value)
+                                : event.target.value,
+                            field.config.schemaType
+                        )
                     }
                     value={inputValue ?? ''}
                     size="md"
@@ -456,11 +554,25 @@ const DeepFieldExplorer = ({ selectedNode }) => {
     );
 
     const handleInputChange = useCallback(
-        (path, newValue) => {
+        (path, newValue, schemaType) => {
             const nextDraftValues = new Map(
                 pendingDraftValuesRef.current ?? draftValues
             );
-            nextDraftValues.set(path, newValue);
+            const pathParts = getPathParts(path);
+            const [scope, property, valueProperty] = pathParts;
+            const propertyIsMissing =
+                scope === 'data' &&
+                property &&
+                valueProperty === 'value' &&
+                synchronizedNodeRef.current.data?.[property] === undefined;
+            if (propertyIsMissing && schemaType) {
+                nextDraftValues.set(`data.${property}`, {
+                    type: schemaType,
+                    value: newValue,
+                });
+            } else {
+                nextDraftValues.set(path, newValue);
+            }
             pendingDraftValuesRef.current = nextDraftValues;
             setDraftValues(nextDraftValues);
             scheduleNodePersistence(nextDraftValues);

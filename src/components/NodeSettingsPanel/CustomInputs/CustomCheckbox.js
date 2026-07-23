@@ -37,7 +37,11 @@ const CustomCheckbox = ({
     const handleChange = ({ checked }) => {
         // Convert the new checkbox state back to value
         const newValue = convertToCustomValue(checked === true, boolValues);
-        handleInputChange(field.path, newValue);
+        handleInputChange(
+            field.path,
+            newValue,
+            field.config.schemaType
+        );
     };
 
     return (

@@ -1,4 +1,4 @@
-export const displayNameMapping = {
+const baseDisplayNameMapping = {
     StartActivity: [
         {
             path: 'data.workflowName.value',
@@ -2682,13 +2682,6 @@ export const displayNameMapping = {
         //         type: 'String',
         //     },
         // },
-        {
-            path: 'data.decisions.value.elseOutput.value.name',
-            config: {
-                displayName: 'Else',
-                type: 'String',
-            },
-        },
         {
             path: 'data.outputDecision.value',
             config: {
@@ -8428,3 +8421,362 @@ export const displayNameMapping = {
     ],
     // Add other mappings as needed
 };
+
+const structuredField = (path, displayName, kind, required = false) => ({
+    path,
+    config: {
+        displayName,
+        type: 'Structured',
+        kind,
+        schemaType: {
+            VariableUpdates: 'VariableUpdate',
+            InputUpdates: 'InputUpdate',
+            MetadataUpdates: 'MetadataUpdate',
+            Outputs: 'Outputs',
+            Condition: 'Condition',
+            Decisions: 'Decisions',
+            Timers: 'Timers',
+        }[kind],
+        required,
+    },
+});
+
+const timeoutField = structuredField(
+    'data.timeout.value',
+    'Timeout Actions',
+    'Timers'
+);
+const timersField = structuredField(
+    'data.timers.value',
+    'Timers',
+    'Timers'
+);
+
+const timeoutActivities = new Set([
+    'ChoiceActivity',
+    'ChooseDocumentsActivity',
+    'ChooseUsersActivity',
+    'CreateDocumentActivity',
+    'DataReconciliationActivity',
+    'EditDocumentsActivity',
+    'EditFormActivity',
+    'FillFormActivity',
+    'FullPageEditFormActivity',
+    'FullPageFillFormActivity',
+    'DataReviewActivity',
+    'ReviewAndSendForSignatureActivity',
+    'ReviewAndSendForExternalReviewActivity',
+    'RoutingActivity',
+    'WaitForSignal',
+]);
+
+const timersActivities = new Set([
+    'ChoiceActivity',
+    'ChooseDocumentsActivity',
+    'ChooseUsersActivity',
+    'CreateDocumentActivity',
+    'DataReconciliationActivity',
+    'EditDocumentsActivity',
+    'EditFormActivity',
+    'FillFormActivity',
+    'FullPageEditFormActivity',
+    'FullPageFillFormActivity',
+    'DataReviewActivity',
+    'ReviewAndSendForSignatureActivity',
+    'ReviewAndSendForExternalReviewActivity',
+    'RoutingActivity',
+    'SendForSignatureActivity',
+    'SimpleDelayActivity',
+    'WaitForExternalReviewActivity',
+    'WaitForSignatureActivity',
+]);
+
+const additionalFields = {
+    DecisionActivity: [
+        structuredField(
+            'data.decisions.value',
+            'Decisions',
+            'Decisions',
+            true
+        ),
+    ],
+    RuleActivity: [
+        structuredField(
+            'data.condition.value',
+            'Condition',
+            'Condition',
+            true
+        ),
+    ],
+    ChoiceActivity: [
+        structuredField('data.outputs.value', 'Choices', 'Outputs', true),
+    ],
+    FindDocumentsByMetadataActivity: [
+        structuredField(
+            'data.metadata.value',
+            'Metadata Criteria',
+            'MetadataUpdates'
+        ),
+    ],
+    UpdateDocumentMetadataActivity: [
+        structuredField(
+            'data.metadata.value',
+            'Metadata Values',
+            'MetadataUpdates',
+            true
+        ),
+    ],
+    UpdateFolderMetadataActivity: [
+        structuredField(
+            'data.metadata.value',
+            'Metadata Values',
+            'MetadataUpdates',
+            true
+        ),
+    ],
+    HttpClientActivity: [
+        structuredField('data.headers.value', 'Request Headers', 'InputUpdates'),
+    ],
+    InsertSalesforceActivity: [
+        structuredField(
+            'data.fieldValues.value',
+            'Field Values',
+            'InputUpdates',
+            true
+        ),
+    ],
+    MergeTrackedContentActivity: [
+        structuredField(
+            'data.updateValues.value',
+            'Tracked Content Values',
+            'InputUpdates'
+        ),
+    ],
+    UpdateSalesForceActivity: [
+        structuredField(
+            'data.updateValues.value',
+            'Additional Field Values',
+            'InputUpdates'
+        ),
+    ],
+    UpdateParentVariableActivity: [
+        structuredField(
+            'data.variableUpdates.value',
+            'Variable Updates',
+            'VariableUpdates',
+            true
+        ),
+    ],
+    UpdateVariableFromCSVActivity: [
+        structuredField(
+            'data.variableUpdates.value',
+            'Variable Updates',
+            'VariableUpdates',
+            true
+        ),
+    ],
+    UpdateVariableActivity: [
+        structuredField(
+            'data.variableUpdates.value',
+            'Variable Updates',
+            'VariableUpdates',
+            true
+        ),
+    ],
+    DataReviewActivity: [
+        {
+            path: 'data.requiredCompletion.value',
+            config: {
+                displayName: 'Required Completions',
+                type: 'Number',
+                required: true,
+            },
+        },
+    ],
+    RoutingActivity: [
+        {
+            path: 'data.requiredCompletion.value',
+            config: {
+                displayName: 'Required Completions',
+                type: 'Number',
+                required: true,
+            },
+        },
+    ],
+    ApproveDocumentsActivity: [
+        {
+            path: 'data.timeoutWarningFromStepExecution.value',
+            config: {
+                displayName: 'Start timeout from step execution',
+                type: 'Bool',
+            },
+        },
+        timersField,
+    ],
+    ReviewAndSendForSignatureActivity: [
+        {
+            path: 'data.document.value',
+            config: {
+                displayName: 'Document',
+                type: 'Variable',
+                dependsOn: {
+                    path: 'data.useDSTemplates',
+                    value: 'document',
+                },
+            },
+        },
+    ],
+    EditClmAgreementAttributesActivity: [
+        {
+            path: 'data.name.value',
+            config: { displayName: 'Step Name', type: 'String', required: true },
+        },
+        {
+            path: 'data.stepDescription.value',
+            config: { displayName: 'Step Description', type: 'String' },
+        },
+        {
+            path: 'data.documents.value',
+            config: {
+                displayName: 'Agreement Document',
+                type: 'Variable',
+                required: true,
+            },
+        },
+        {
+            path: 'data.partyId.value',
+            config: { displayName: 'Party ID', type: 'String' },
+        },
+        {
+            path: 'data.documentType.value',
+            config: { displayName: 'Document Type', type: 'String' },
+        },
+        {
+            path: 'data.effectiveDate.value',
+            config: { displayName: 'Effective Date', type: 'Date' },
+        },
+        {
+            path: 'data.expirationDate.value',
+            config: { displayName: 'Expiration Date', type: 'Date' },
+        },
+        {
+            path: 'data.totalContractValue.value',
+            config: { displayName: 'Total Contract Value', type: 'Number' },
+        },
+        {
+            path: 'data.requestorName.value',
+            config: { displayName: 'Requestor Name', type: 'String' },
+        },
+        {
+            path: 'data.parentDocument.value',
+            config: { displayName: 'Parent Document', type: 'Variable' },
+        },
+        {
+            path: 'data.isSigned.value',
+            config: { displayName: 'Signed', type: 'Bool' },
+        },
+    ],
+};
+
+const fieldTypeOverrides = new Map([
+    ['data.reminderDate.value', 'Date'],
+    ['data.reminderTime.value', 'Time'],
+    ['data.dueDate.value', 'Date'],
+    ['data.resultLimit.value', 'Number'],
+    ['data.resultlimit.value', 'Number'],
+    ['data.loopMax.value', 'Number'],
+    ['data.expirationDays.value', 'Number'],
+    ['data.watermarkTextFontSize.value', 'Number'],
+    ['data.watermarkOpacity.value', 'Number'],
+    ['data.watermarkPadding.value', 'Number'],
+    ['data.watermarkRotation.value', 'Number'],
+    ['data.url.value', 'Url'],
+    ['data.customActionButtonURL.value', 'Url'],
+]);
+
+const fieldConfigOverrides = {
+    'data.method.value': {
+        type: 'Choice',
+        choices: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].map(
+            (method) => ({ displayName: method, value: method })
+        ),
+    },
+};
+
+const schemaTypeByProperty = {
+    assignedWorkerPools: 'Participant',
+    assignedWorkerPoolUsers: 'Participant',
+    configXmlVariable: 'Variable',
+    dataSource: 'Variable',
+    docLauncherForm: 'Document',
+    esignatureDocuments: 'Document',
+    etlConfigDocument: 'Document',
+    etlConfigXmlVariable: 'Variable',
+    folder: 'Folder',
+    includeAttributes: 'Bool',
+    includeComments: 'Bool',
+    outputDocuments: 'Variable',
+    outputFolders: 'Variable',
+    resultDocumentFolderProperty: 'Folder',
+    saveAsPdf: 'Bool',
+    securityVariable: 'Variable',
+    selectConfigurationDocument: 'Bool',
+    sourceXml: 'Variable',
+    sourceXmlVariable: 'Variable',
+    splitXml: 'Variable',
+    watermarkImageDocument: 'Document',
+    watchers: 'Participant',
+    xmlToJsonDocument: 'Document',
+};
+
+const inferSchemaType = (field) => {
+    const property = field.path?.replace(/^data\./, '').split('.')[0];
+    if (schemaTypeByProperty[property]) return schemaTypeByProperty[property];
+    if (field.config.type === 'Bool') return 'Bool';
+    if (field.config.type === 'Number') return 'Number';
+    if (field.config.type === 'Variable') return 'Variable';
+    return 'String';
+};
+
+export const displayNameMapping = Object.fromEntries(
+    [...new Set([
+        ...Object.keys(baseDisplayNameMapping),
+        ...Object.keys(additionalFields),
+    ])].map((activityName) => {
+        const fields = baseDisplayNameMapping[activityName] || [];
+        const activityFields = [
+            ...fields,
+            ...(additionalFields[activityName] || []),
+            ...(timeoutActivities.has(activityName) ? [timeoutField] : []),
+            ...(timersActivities.has(activityName) ? [timersField] : []),
+        ];
+        return [
+            activityName,
+            activityFields.map((field) => {
+                const normalizedField =
+                    field.config.type === 'Variable' &&
+                    field.path.endsWith('.value.*.value')
+                        ? {
+                              ...field,
+                              path: field.path.replace(/\.\*\.value$/, ''),
+                              config: { ...field.config, isArray: true },
+                          }
+                        : field;
+                const overriddenType = fieldTypeOverrides.get(
+                    normalizedField.path
+                );
+                return {
+                    ...normalizedField,
+                    config: {
+                        ...normalizedField.config,
+                        ...(fieldConfigOverrides[normalizedField.path] || {}),
+                        ...(overriddenType ? { type: overriddenType } : {}),
+                        schemaType:
+                            normalizedField.config.schemaType ||
+                            inferSchemaType(normalizedField),
+                    },
+                };
+            }),
+        ];
+    })
+);

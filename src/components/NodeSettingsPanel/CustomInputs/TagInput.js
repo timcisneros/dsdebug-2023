@@ -36,6 +36,7 @@ function TagInput({
     path,
     handleUpdateNode,
     isArray,
+    schemaType,
     getNestedValue,
 }) {
     const updatedProperty = path.split('.')[1];
@@ -159,11 +160,22 @@ function TagInput({
             }
         }
 
-        const updatedNode = updateValueAtPath(
-            editedNode,
-            currentPath.split('.'),
-            updatedNodeValue
-        );
+        const pathParts = currentPath.split('.');
+        const propertyName = pathParts[1];
+        const updatedNode =
+            pathParts[0] === 'data' &&
+            pathParts[2] === 'value' &&
+            editedNode.data?.[propertyName] === undefined &&
+            schemaType
+                ? updateValueAtPath(editedNode, ['data', propertyName], {
+                      type: schemaType,
+                      value: updatedNodeValue,
+                  })
+                : updateValueAtPath(
+                      editedNode,
+                      pathParts,
+                      updatedNodeValue
+                  );
         handleUpdateNode(updatedNode);
     };
 
