@@ -28,13 +28,41 @@ import {
 import CustomCheckbox from './CustomInputs/CustomCheckbox';
 import { JsonView, allExpanded, defaultStyles } from 'react-json-view-lite';
 import 'react-json-view-lite/dist/index.css';
-import TagInput from './CustomInputs/TagInput';
 import StructuredField from './StructuredField';
+import SpringCMChooser from './SpringCMChooser';
+import OutputVariableControl from './OutputVariableControl';
+import ExistingVariableControl from './ExistingVariableControl';
+import ESignatureRecipientsControl from './ESignatureRecipientsControl';
+import ESignatureDocumentsControl from './ESignatureDocumentsControl';
+import ChildWorkflowControl from './ChildWorkflowControl';
+import TenantReferenceControl from './TenantReferenceControl';
+import ImportedJsonControl from './ImportedJsonControl';
+import ExpressionBuilder from './ExpressionBuilder';
+import WebServiceDetailsControl from './WebServiceDetailsControl';
+import RichTextControl from './RichTextControl';
 import { displayNameMapping } from './InputData';
+import { stepFieldDefaultMapping } from '../SidePanel/Steps/StepData';
 import {
     applyDraftValues,
     updateValueAtPath,
 } from '../../utils/nodeDraft';
+import {
+    coerceFieldInputValue,
+    createFieldDraft,
+    getSerializedField,
+    replaceSerializedField,
+    synchronizeConditionalFields,
+    updateConfiguredField,
+} from '../../utils/fieldConfiguration';
+import {
+    hasFieldValue,
+} from '../../utils/fieldValidation';
+import {
+    getImportedFieldConfigs,
+} from '../../utils/importedFieldConfiguration';
+import {
+    isClmContractFieldVisible,
+} from '../../utils/clmEditorContracts';
 
 const pathPartsCache = new Map();
 const getPathParts = (path) => {
@@ -108,49 +136,73 @@ const getValueAtPath = (currentValue, pathParts, pathIndex = 0) => {
     );
 };
 
-const updateNodeFieldValue = (node, field, nextValue) => {
-    const [scope, property, valueProperty] = field.pathParts;
-    if (
-        scope === 'data' &&
-        property &&
-        valueProperty === 'value' &&
-        node.data?.[property] === undefined &&
-        field.config.schemaType
-    ) {
-        return updateValueAtPath(node, ['data', property], {
-            type: field.config.schemaType,
-            value: nextValue,
-        });
-    }
-    return updateValueAtPath(node, field.pathParts, nextValue);
-};
-
-const hasRequiredValue = (value) => {
-    if (value === null || value === undefined) return false;
-    if (typeof value === 'string') return value.trim().length > 0;
-    if (Array.isArray(value)) {
-        return value.length > 0 && value.some(hasRequiredValue);
-    }
-    if (typeof value === 'object') {
-        if (Object.hasOwn(value, 'value')) {
-            return hasRequiredValue(value.value);
-        }
-        return Object.values(value).some(hasRequiredValue);
-    }
-    return true;
-};
-
-const getVisibleFieldConfigs = (node) => {
+export const getNodeFieldConfigs = (node) => {
     const activityName = node?.data?.activityName || 'default';
-    const fieldConfigs = getActivityFieldConfigs(activityName);
+    const configuredFields = getActivityFieldConfigs(activityName);
+    return [
+        ...configuredFields,
+        ...getImportedFieldConfigs(node, configuredFields),
+    ];
+};
 
-    return fieldConfigs.filter((fieldConfig) => {
+export const getVisibleFieldConfigs = (node) =>
+    getNodeFieldConfigs(node).filter((fieldConfig) => {
+        if (
+            fieldConfig.config?.editorVisible === false ||
+            fieldConfig.path ===
+                'data.customActionButtonMode.value'
+        ) {
+            return false;
+        }
+        if (
+            !isClmContractFieldVisible(
+                node,
+                fieldConfig.config?.visibilityRules
+            )
+        ) {
+            return false;
+        }
         return fieldConfig.dependencyConfigs.every((dependency) => {
             const dependencyValue = getValueAtPath(node, dependency.pathParts);
             const actualValue = dependencyValue?.value ?? dependencyValue;
             return actualValue === dependency.value;
         });
     });
+
+export const hydrateSelectedNodeFields = (node) => {
+    const activityName = node?.data?.activityName;
+    const defaults = stepFieldDefaultMapping[activityName]?.type;
+    if (!defaults) return node;
+
+    const configuredProperties = new Set(
+        getActivityFieldConfigs(activityName)
+            .filter(
+                (field) =>
+                    field.pathParts?.length === 3 &&
+                    field.pathParts[0] === 'data' &&
+                    field.pathParts[2] === 'value'
+            )
+            .map((field) => field.pathParts[1])
+    );
+
+    return Object.entries(defaults).reduce(
+        (hydratedNode, [property, wrapper]) => {
+            if (
+                !configuredProperties.has(property) ||
+                hydratedNode.data?.[property] !== undefined ||
+                !wrapper ||
+                typeof wrapper.type !== 'string'
+            ) {
+                return hydratedNode;
+            }
+            return updateValueAtPath(
+                hydratedNode,
+                ['data', property],
+                structuredClone(wrapper)
+            );
+        },
+        node
+    );
 };
 
 export const getNodeValidationErrors = (node) =>
@@ -158,7 +210,10 @@ export const getNodeValidationErrors = (node) =>
         .filter(
             (field) =>
                 field.config?.required &&
-                !hasRequiredValue(getValueAtPath(node, field.pathParts))
+                !hasFieldValue(
+                    field,
+                    getValueAtPath(node, field.pathParts)
+                )
         )
         .map((field) => ({
             path: field.path,
@@ -168,8 +223,19 @@ export const getNodeValidationErrors = (node) =>
             ),
         }));
 
-const withValidationState = (node) => {
+const withValidationState = (
+    node,
+    { preserveMissingErrorState = false } = {}
+) => {
+    if (!node?.data) return node;
+    if (
+        preserveMissingErrorState &&
+        !Object.hasOwn(node.data, 'errorState')
+    ) {
+        return node;
+    }
     const hasMissingRequiredField = getNodeValidationErrors(node).length > 0;
+    if (node.data.errorState === hasMissingRequiredField) return node;
 
     return {
         ...node,
@@ -213,11 +279,51 @@ const SettingsField = memo(function SettingsField({
     getNestedValue,
 }) {
     const isError =
-        field.config?.required && !hasRequiredValue(inputValue);
+        field.config?.required && !hasFieldValue(field, inputValue);
+    const serializedField = getSerializedField(editedNode, field);
     const isExpression =
-        inputValue &&
-        typeof inputValue === 'object' &&
-        typeof inputValue.code === 'string';
+        serializedField?.type === 'Expression' ||
+        (inputValue &&
+            typeof inputValue === 'object' &&
+            typeof inputValue.code === 'string');
+    const supportsExpression =
+        (field.config.control?.expression || isExpression) &&
+        field.config.schemaType !== 'Expression';
+    const saveExpression = (expression) =>
+        handleStructuredNodeUpdate(
+            replaceSerializedField(
+                editedNode,
+                field,
+                'Expression',
+                expression
+            )
+        );
+    const clearExpression = () => {
+        if (!isExpression) return;
+        handleStructuredNodeUpdate(
+            replaceSerializedField(
+                editedNode,
+                field,
+                field.config.schemaType,
+                field.config.type === 'Bool' ? false : ''
+            )
+        );
+    };
+    const expressionBuilder = supportsExpression ? (
+        <ExpressionBuilder
+            label={
+                field.config.displayName ||
+                getDisplayName(field.path, currentActivityName)
+            }
+            value={
+                isExpression
+                    ? serializedField
+                    : { type: 'Expression', value: undefined }
+            }
+            onSave={saveExpression}
+            onClear={clearExpression}
+        />
+    ) : null;
 
     return (
         <Field.Root
@@ -238,53 +344,42 @@ const SettingsField = memo(function SettingsField({
             )}
             {field.config.displayName !== null &&
                 field.config.type !== 'Bool' && (
-                    <Field.Label>
-                        {getDisplayName(field.path, currentActivityName)}
-                        {field.config.required && (
-                            <Field.RequiredIndicator />
-                        )}
-                    </Field.Label>
+                    <Flex align="center" width="100%">
+                        <Field.Label flex="1">
+                            {field.config.displayName ||
+                                getDisplayName(
+                                    field.path,
+                                    currentActivityName
+                                )}
+                            {field.config.required && (
+                                <Field.RequiredIndicator />
+                            )}
+                        </Field.Label>
+                        {expressionBuilder}
+                    </Flex>
                 )}
-            {isExpression ? (
-                <Flex direction="column" gap={3} width="100%">
-                    <Textarea
-                        aria-label="Expression code"
-                        value={inputValue.code}
-                        onChange={(event) =>
-                            handleStructuredNodeUpdate(
-                                updateNodeFieldValue(editedNode, field, {
-                                    ...inputValue,
-                                    code: event.target.value,
-                                })
-                            )
-                        }
-                    />
-                    <Input
-                        aria-label="Expression return type"
-                        value={inputValue.returnType ?? ''}
-                        onChange={(event) =>
-                            handleStructuredNodeUpdate(
-                                updateNodeFieldValue(editedNode, field, {
-                                    ...inputValue,
-                                    returnType: event.target.value,
-                                })
-                            )
-                        }
-                    />
-                    <Textarea
-                        aria-label="Additional expression code"
-                        placeholder="Additional code"
-                        value={inputValue.additionalCode ?? ''}
-                        onChange={(event) =>
-                            handleStructuredNodeUpdate(
-                                updateNodeFieldValue(editedNode, field, {
-                                    ...inputValue,
-                                    additionalCode: event.target.value,
-                                })
-                            )
-                        }
-                    />
+            {field.config.type === 'Bool' && supportsExpression && (
+                <Flex justify="flex-end" width="100%">
+                    {expressionBuilder}
                 </Flex>
+            )}
+            {field.config.evidence?.source === 'imported-workflow' && (
+                <Badge colorPalette="purple" alignSelf="flex-start">
+                    Imported field
+                </Badge>
+            )}
+            {isExpression ? (
+                <Box
+                    width="100%"
+                    borderWidth="1px"
+                    borderColor="gray.200"
+                    p={3}
+                    whiteSpace="pre-wrap"
+                    fontFamily="mono"
+                    fontSize="sm"
+                >
+                    {inputValue.code || 'Empty expression'}
+                </Box>
             ) : field.config.type === 'Bool' ? (
                 <CustomCheckbox
                     editedNode={editedNode}
@@ -294,6 +389,9 @@ const SettingsField = memo(function SettingsField({
                     getDisplayName={getDisplayName}
                     currentActivityName={currentActivityName}
                     inputValue={inputValue}
+                    wrapperType={
+                        getSerializedField(editedNode, field)?.type
+                    }
                 />
             ) : field.config.type === 'Choice' ? (
                 <NativeSelect.Root width="100%">
@@ -354,32 +452,178 @@ const SettingsField = memo(function SettingsField({
                             field.config.schemaType
                         )
                     }
-                    value={inputValue ?? ''}
+                    value={
+                        field.config.type === 'Color'
+                            ? inputValue || '#757575'
+                            : inputValue ?? ''
+                    }
                     size="md"
                 />
-            ) : field.config.type === 'Variable' ? (
-                <TagInput
-                    key={JSON.stringify(inputValue)}
-                    field={field}
-                    variableName={
-                        inputValue?.[0]?.value?.value ||
-                        inputValue?.value ||
-                        inputValue?.[0]?.value
+            ) : field.config.type === 'RichText' ? (
+                <RichTextControl
+                    value={inputValue || ''}
+                    placeholder={field.config.placeholder || ''}
+                    onChange={(nextValue) =>
+                        handleInputChange(
+                            field.path,
+                            nextValue,
+                            field.config.schemaType
+                        )
                     }
-                    editedNode={editedNode}
-                    path={field.path}
-                    handleUpdateNode={handleStructuredNodeUpdate}
-                    isArray={field.config.isArray}
-                    schemaType={field.config.schemaType}
-                    getNestedValue={getNestedValue}
                 />
-            ) : field.config.type === 'Structured' ? (
-                <StructuredField
-                    kind={field.config.kind}
+            ) : field.config.control?.kind === 'outputVariable' ? (
+                <OutputVariableControl
+                    control={field.config.control}
                     value={inputValue}
                     onChange={(nextValue) =>
                         handleStructuredNodeUpdate(
-                            updateNodeFieldValue(editedNode, field, nextValue)
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind === 'existingVariable' ? (
+                <ExistingVariableControl
+                    control={field.config.control}
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind ===
+              'esignatureRecipients' ? (
+                <ESignatureRecipientsControl
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind ===
+              'esignatureDocuments' ? (
+                <ESignatureDocumentsControl
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind === 'childWorkflow' ? (
+                <ChildWorkflowControl
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind === 'tenantCatalog' ? (
+                <TenantReferenceControl
+                    control={field.config.control}
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind === 'webServiceDetails' ? (
+                <WebServiceDetailsControl
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind === 'chooser' &&
+              field.config.control.implemented ? (
+                <SpringCMChooser
+                    control={field.config.control}
+                    value={inputValue}
+                    isArray={
+                        field.config.serialization.cardinality ===
+                        'many'
+                    }
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
+                        )
+                    }
+                />
+            ) : field.config.control?.kind === 'chooser' ? (
+                <Box
+                    width="100%"
+                    borderWidth="1px"
+                    borderColor="gray.200"
+                    p={3}
+                >
+                    <Text fontSize="sm" color="gray.600">
+                        This SpringCM selection requires tenant data.
+                        Existing imported configuration is preserved.
+                    </Text>
+                </Box>
+            ) : field.config.type === 'Structured' ? (
+                <StructuredField
+                    kind={field.config.kind}
+                    options={{
+                        ...(field.config.timerOptions || {}),
+                        enableStepCancellation:
+                            editedNode.data?.enableStepCancellation
+                                ?.value === true,
+                    }}
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(editedNode, field, nextValue)
+                        )
+                    }
+                />
+            ) : field.config.type === 'ImportedJson' ? (
+                <ImportedJsonControl
+                    value={inputValue}
+                    onChange={(nextValue) =>
+                        handleStructuredNodeUpdate(
+                            updateConfiguredField(
+                                editedNode,
+                                field,
+                                nextValue
+                            )
                         )
                     }
                 />
@@ -387,6 +631,7 @@ const SettingsField = memo(function SettingsField({
                 <Input
                     type={
                         {
+                            Color: 'color',
                             Date: 'date',
                             Time: 'time',
                             Number: 'number',
@@ -397,11 +642,11 @@ const SettingsField = memo(function SettingsField({
                     onChange={(event) =>
                         handleInputChange(
                             field.path,
-                            field.config.type === 'Number'
-                                ? event.target.value === ''
-                                    ? ''
-                                    : Number(event.target.value)
-                                : event.target.value,
+                            coerceFieldInputValue(
+                                event.target.value,
+                                field.config,
+                                inputValue
+                            ),
                             field.config.schemaType
                         )
                     }
@@ -437,10 +682,13 @@ const SettingsField = memo(function SettingsField({
 const DeepFieldExplorer = ({ selectedNode }) => {
     const { handleUpdateNode } = useWorkflowActions();
     const { isVisible, handleToggleVisibility } = usePanelVisibility();
-    const synchronizedNode = useMemo(
-        () => withValidationState(selectedNode),
-        [selectedNode]
-    );
+    const synchronizedNode = useMemo(() => {
+        const hydratedNode =
+            hydrateSelectedNodeFields(selectedNode);
+        return withValidationState(hydratedNode, {
+                preserveMissingErrorState: true,
+            });
+    }, [selectedNode]);
     const [draftValues, setDraftValues] = useState(() => new Map());
     const editedNode = useMemo(
         () => applyNodeDraftValues(synchronizedNode, draftValues),
@@ -460,14 +708,13 @@ const DeepFieldExplorer = ({ selectedNode }) => {
     }, [synchronizedNode]);
 
     useEffect(() => {
-        if (draftValues.size > 0) return;
-        if (selectedNode.data.errorState !== editedNode.data.errorState) {
-            const frameId = requestAnimationFrame(() =>
-                handleUpdateNode(editedNode)
-            );
-            return () => cancelAnimationFrame(frameId);
-        }
-    }, [draftValues.size, editedNode, handleUpdateNode, selectedNode]);
+        if (synchronizedNode === selectedNode) return;
+        const frameId = requestAnimationFrame(() =>
+            handleUpdateNode(synchronizedNode)
+        );
+        return () => cancelAnimationFrame(frameId);
+    }, [handleUpdateNode, selectedNode, synchronizedNode]);
+
     // const [displayOptions, setDisplayOptions] = useState({
     //     json: false, index: false, paths: false,
     // });
@@ -516,7 +763,16 @@ const DeepFieldExplorer = ({ selectedNode }) => {
                     synchronizedNodeRef.current,
                     nextDraftValues
                 );
-                handleUpdateNode(updatedNode);
+                handleUpdateNode(
+                    synchronizeConditionalFields(
+                        updatedNode,
+                        new Set(
+                            [...nextDraftValues.keys()]
+                                .map((path) => getPathParts(path)[1])
+                                .filter(Boolean)
+                        )
+                    )
+                );
                 setDraftValues((currentDraftValues) =>
                     currentDraftValues === nextDraftValues
                         ? new Map()
@@ -533,9 +789,16 @@ const DeepFieldExplorer = ({ selectedNode }) => {
         if (!pendingDraftValues) return;
         pendingDraftValuesRef.current = null;
         handleUpdateNode(
-            applyNodeDraftValues(
-                synchronizedNodeRef.current,
-                pendingDraftValues
+            synchronizeConditionalFields(
+                applyNodeDraftValues(
+                    synchronizedNodeRef.current,
+                    pendingDraftValues
+                ),
+                new Set(
+                    [...pendingDraftValues.keys()]
+                        .map((path) => getPathParts(path)[1])
+                        .filter(Boolean)
+                )
             )
         );
         if (clearDraft) setDraftValues(new Map());
@@ -559,20 +822,13 @@ const DeepFieldExplorer = ({ selectedNode }) => {
                 pendingDraftValuesRef.current ?? draftValues
             );
             const pathParts = getPathParts(path);
-            const [scope, property, valueProperty] = pathParts;
-            const propertyIsMissing =
-                scope === 'data' &&
-                property &&
-                valueProperty === 'value' &&
-                synchronizedNodeRef.current.data?.[property] === undefined;
-            if (propertyIsMissing && schemaType) {
-                nextDraftValues.set(`data.${property}`, {
-                    type: schemaType,
-                    value: newValue,
-                });
-            } else {
-                nextDraftValues.set(path, newValue);
-            }
+            const [draftPath, draftValue] = createFieldDraft(
+                synchronizedNodeRef.current,
+                pathParts,
+                newValue,
+                schemaType
+            );
+            nextDraftValues.set(draftPath, draftValue);
             pendingDraftValuesRef.current = nextDraftValues;
             setDraftValues(nextDraftValues);
             scheduleNodePersistence(nextDraftValues);

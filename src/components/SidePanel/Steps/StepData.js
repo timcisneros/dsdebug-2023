@@ -1,3 +1,10 @@
+import freshStepCapture from '../../../../clm-fresh-steps.capture.json' with {
+    type: 'json',
+};
+import hydratedStepCapture from '../../../../clm-hydrated-steps.capture.json' with {
+    type: 'json',
+};
+
 const addWatchedDocumentsActivity = {
     // size: { width: 100, height: 100 },
     content: '',
@@ -5122,6 +5129,57 @@ const updateVariableActivity = {
     },
 };
 
+const useNavigatorAIActivity = {
+    // size: { width: 100, height: 100 },
+    content: '',
+    type: 'springcm.Step',
+    // position: { x: 0, y: 0 },
+    angle: 0,
+    activityName: 'UseNavigatorAIActivity',
+    group: 'engineActivities',
+    icon: {
+        path: 'evaluate_text.svg#Dark',
+        color: '#d13393',
+    },
+    // id: '7f129a20-a03d-4d94-bec1-b70591ae2240',
+    z: 2000002,
+    name: { type: 'String', value: 'Use AI Data Insights' },
+    stepDescription: { type: 'String', value: '' },
+    document: { type: 'Document', value: [] },
+    outputXml: { type: 'Variable' },
+    errorState: false,
+    attrs: {
+        '.steptext': {
+            'ref-y': '.66',
+            'y-alignment': 'middle',
+            text: 'Use AI Data\nInsights',
+            lineHeight: '1.4em',
+        },
+        '.description': {
+            opacity: 0,
+            ref: '.step-container',
+            'ref-x': 0.5,
+            'ref-dy': 0,
+        },
+        '.descriptionbox': {
+            width: 0,
+            height: 0,
+            rx: 0,
+            ry: 0,
+            x: 0,
+            y: 0,
+        },
+        '.descriptiontext': { text: '' },
+        use: {
+            'xlink:href':
+                '/atlassupport/scripts/jointjs/svg/evaluate_text.svg#Dark',
+        },
+        svg: { color: '#d13393', fill: '#fff' },
+        rect: { fill: '#d13393' },
+        '.step-container': { 'data-error-state': false },
+    },
+};
+
 const waitForExternalReviewActivity = {
     // size: { width: 100, height: 100 },
     content: '',
@@ -5568,7 +5626,7 @@ const editClmAgreementAttributesActivity = {
     },
 };
 
-export const stepDataMapping = {
+const configuredStepDataMapping = {
     AddWatchedDocumentsActivity: {
         type: addWatchedDocumentsActivity,
         outputData: ['Success', 'Failure'],
@@ -5966,6 +6024,10 @@ export const stepDataMapping = {
         type: updateVariableActivity,
         outputData: ['Updated', 'Not Updated', 'Failure'],
     },
+    UseNavigatorAIActivity: {
+        type: useNavigatorAIActivity,
+        outputData: ['Success', 'Failure', 'Timed Out'],
+    },
     WaitForExternalReviewActivity: {
         type: waitForExternalReviewActivity,
         outputData: [
@@ -6017,3 +6079,56 @@ export const stepDataMapping = {
         type: editClmAgreementAttributesActivity,
     },
 };
+
+const createCapturedStepTemplate = (
+    capturedStep,
+    configuredStep
+) => {
+    if (!capturedStep) return configuredStep;
+
+    const freshTemplate = structuredClone(capturedStep);
+    delete freshTemplate.id;
+    delete freshTemplate.position;
+    delete freshTemplate.size;
+    delete freshTemplate.z;
+    const configuredType = configuredStep.type;
+
+    return {
+        ...configuredStep,
+        type: {
+            ...freshTemplate,
+            name: configuredType.name,
+            attrs: {
+                ...freshTemplate.attrs,
+                '.steptext':
+                    configuredType.attrs?.['.steptext'] ??
+                    freshTemplate.attrs?.['.steptext'],
+            },
+        },
+    };
+};
+
+export const stepFieldDefaultMapping = Object.fromEntries(
+    Object.entries(configuredStepDataMapping).map(
+        ([activityName, configuredStep]) => [
+            activityName,
+            createCapturedStepTemplate(
+                hydratedStepCapture.activities?.[activityName]
+                    ?.model,
+                configuredStep
+            ),
+        ]
+    )
+);
+
+export const stepDataMapping = Object.fromEntries(
+    Object.entries(configuredStepDataMapping).map(
+        ([activityName, configuredStep]) => [
+            activityName,
+            createCapturedStepTemplate(
+                freshStepCapture.activities?.[activityName],
+                configuredStep
+            ),
+        ]
+    )
+);

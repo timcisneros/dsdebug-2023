@@ -8,8 +8,20 @@ import {
     useWorkflowMetadata,
 } from '../../contexts/NodeContext';
 import { stepDataMapping } from '../SidePanel/Steps/StepData';
-import { varDataMapping } from '../SidePanel/Variables/varData';
-import { getNodeValidationErrors } from '../NodeSettingsPanel';
+import {
+    createDefinedVariableForType,
+    varDataMapping,
+} from '../SidePanel/Variables/varData';
+import {
+    getNodeFieldConfigs,
+    getNodeValidationErrors,
+    getVisibleFieldConfigs,
+} from '../NodeSettingsPanel';
+import {
+    applyNodeFieldChange,
+    getNodeFieldCommandCandidates,
+    resolveNodeFieldConfig,
+} from '../../utils/fieldConfiguration';
 import { findWorkflowVariableReferences } from '../../utils/variableMerge';
 import {
     traceWorkflowGraph,
@@ -54,13 +66,21 @@ import {
     isUpdatablePropertyValue,
     parseFiniteNumberArgument,
     parsePropertyUpdateValue,
+    parseStructuredPatchValue,
     resolveResourceReference,
     resolveUniqueResourceReferences,
     snapCoordinateToGrid,
 } from './commandConsistency';
+import {
+    createMacroDefinition,
+    getMacroRecords,
+} from './macroCommands';
 
 const getResourceActions = (resourceName) =>
     getSubcommandCompletionNames(resourceName);
+const builtInCommandNames = new Set(
+    commandDefinitions.map(({ name }) => name)
+);
 const nodeActions = getResourceActions('node');
 const linkActions = getResourceActions('link');
 const templateVariableModes = ['merge', 'unique'];
@@ -150,6 +170,7 @@ const useConsoleController = ({
                 variable: handleVariableCommand,
                 template: handleTemplateCommand,
                 alias: handleAliasResourceCommand,
+                macro: handleMacroCommand,
                 workflow: handleWorkflowCommand,
                 canvas: handleCanvasCommand,
                 true: handleTrueCommand,
@@ -162,22 +183,56 @@ const useConsoleController = ({
         let executionStatus = 0;
 
         try {
-            executionStatus = await executeParsedCommands({
+            const executeCommand = (command, args) => {
+                let commandResult;
+                flushSync(() => {
+                    commandResult = command.execute(...args);
+                });
+                return commandResult;
+            };
+            const onError = (message) =>
+                console.error('dsdebug-log', message);
+            const onStatus = (status) => {
+                lastStatusRef.current = status;
+            };
+            let executionOptions;
+            const resolveCommand = (name) => {
+                const macro = macroMapRef.current[name];
+                if (!macro) return undefined;
+                return {
+                    name,
+                    standaloneOnly: true,
+                    execute: (...args) => {
+                        if (args.length > 0) {
+                            console.error(
+                                'dsdebug-log',
+                                `Macro '${name}' does not accept arguments.`
+                            );
+                            return { ok: false };
+                        }
+                        return Promise.resolve()
+                            .then(() =>
+                                executeParsedCommands({
+                                    ...executionOptions,
+                                    parsedCommands: macro.parsedCommands,
+                                })
+                            )
+                            .then((status) => ({ ok: status === 0 }));
+                    },
+                };
+            };
+            executionOptions = {
                 commandRegistry,
-                executeCommand: (command, args) => {
-                    let commandResult;
-                    flushSync(() => {
-                        commandResult = command.execute(...args);
-                    });
-                    return commandResult;
-                },
-                onError: (message) => console.error('dsdebug-log', message),
-                onStatus: (status) => {
-                    lastStatusRef.current = status;
-                },
-                parsedCommands,
+                executeCommand,
+                onError,
+                onStatus,
+                resolveCommand,
                 setOutputSuppressed: setStdoutSuppressed,
                 throwIfAborted: throwIfCommandAborted,
+            };
+            executionStatus = await executeParsedCommands({
+                ...executionOptions,
+                parsedCommands,
             });
         } catch (error) {
             if (error.name === 'AbortError') executionStatus = 130;
@@ -222,10 +277,17 @@ const useConsoleController = ({
         const lines = [];
 
         if (requestedCommand) {
-            const definition = definitionsByName.get(
-                requestedCommand.toLowerCase()
-            );
+            const normalizedCommand = requestedCommand.toLowerCase();
+            const definition = definitionsByName.get(normalizedCommand);
             if (!definition) {
+                const macro = macroMapRef.current[normalizedCommand];
+                if (macro && !requestedAction) {
+                    console.log(
+                        'dsdebug-log',
+                        `${macro.name}  Macro: ${macro.command}`
+                    );
+                    return { ok: true, value: macro.command };
+                }
                 console.error(
                     'dsdebug-log',
                     `No help is available for '${requestedCommand}'.`
@@ -412,11 +474,38 @@ const useConsoleController = ({
         aliasMapRef.current = nextAliasMap;
         setAliasMap(nextAliasMap);
     };
+    const [macroMap, setMacroMap] = useState({});
+    const macroMapRef = useRef(macroMap);
+    const updateMacroMap = (macroMapOrUpdater) => {
+        const nextMacroMap =
+            typeof macroMapOrUpdater === 'function'
+                ? macroMapOrUpdater(macroMapRef.current)
+                : macroMapOrUpdater;
+        macroMapRef.current = nextMacroMap;
+        setMacroMap(nextMacroMap);
+    };
+    const getNodeFieldNames = (itemReference, mode) => {
+        const item = getWorkflowIndex().cellsById.get(
+            resolveAlias(itemReference)
+        );
+        if (!item || item.type === 'springcm.Link') return [];
+        const node = { id: item.id, data: item };
+        return getNodeFieldCommandCandidates({
+            fields:
+                mode === 'unset'
+                    ? getNodeFieldConfigs(node)
+                    : getVisibleFieldConfigs(node),
+            mode,
+            node,
+        });
+    };
     const getCompletions = (context) =>
         getConsoleCompletions(context, {
             aliases: aliasMapRef.current,
             getAvailableTemplates,
+            getNodeFieldNames,
             getWorkflowIndex,
+            macros: macroMapRef.current,
             resolveAlias,
         });
     const handleDeselectCommand = () => {
@@ -608,22 +697,21 @@ const useConsoleController = ({
                 return { ok: false };
             }
 
-            const newVariable = {
-                type: variableTemplate.type,
-                value: {
-                    name,
-                    displayName: name,
-                    displayType: variableType,
-                    ...structuredClone(variableTemplate.value),
-                },
-            };
+            const newVariable = createDefinedVariableForType(
+                variableType,
+                { name }
+            );
             const result = createDefinedVariable(newVariable);
             if (!result.ok) {
                 console.error('dsdebug-log', result.error);
                 return { ok: false };
             }
-            console.log('dsdebug-log', '- Variable Created:', newVariable);
-            return { ok: true, value: newVariable };
+            console.log(
+                'dsdebug-log',
+                '- Variable Created:',
+                result.variable
+            );
+            return { ok: true, value: result.variable };
         }
 
         if (action === 'rename') {
@@ -857,6 +945,13 @@ const useConsoleController = ({
 
         if (!itemToUpdate) {
             console.error('dsdebug-log', `Item with id '${itemId}' not found.`);
+            return { ok: false };
+        }
+        if (Object.hasOwn(macroMapRef.current, alias.toLowerCase())) {
+            console.error(
+                'dsdebug-log',
+                `Alias '${alias}' conflicts with an existing macro.`
+            );
             return { ok: false };
         }
 
@@ -1378,6 +1473,135 @@ const useConsoleController = ({
         return { ok: true, value: itemToUpdate };
     };
 
+    const handlePatchCommand = (
+        resourceType,
+        itemId,
+        propertyToPatch,
+        rawJson
+    ) => {
+        const resourceLabel = resourceType === 'link' ? 'Link' : 'Node';
+        const resolvedItemId = resolveAlias(itemId);
+        const currentItem = getWorkflowIndex().cellsById.get(resolvedItemId);
+
+        if (!currentItem) {
+            console.error(
+                'dsdebug-log',
+                `${resourceLabel} '${resolvedItemId}' was not found.`
+            );
+            return { ok: false };
+        }
+        const protectedPropertyMessage = getProtectedPropertyMessage(
+            resourceType,
+            propertyToPatch
+        );
+        if (protectedPropertyMessage) {
+            console.error('dsdebug-log', protectedPropertyMessage);
+            return { ok: false };
+        }
+        const valueResult = parseStructuredPatchValue(
+            getPropertyPathValue(currentItem, propertyToPatch),
+            rawJson
+        );
+        if (!valueResult.ok) {
+            console.error(
+                'dsdebug-log',
+                `${valueResult.error} ${resourceLabel} '${resolvedItemId}' was not changed.`
+            );
+            return { ok: false };
+        }
+
+        const itemToPatch = structuredClone(currentItem);
+        const patchResult = setPropertyPathValue(
+            itemToPatch,
+            propertyToPatch,
+            valueResult.value
+        );
+        if (!patchResult.ok) {
+            console.error(
+                'dsdebug-log',
+                `${patchResult.error} ${resourceLabel} '${resolvedItemId}' was not changed.`
+            );
+            return { ok: false };
+        }
+
+        setData((currentData) => ({
+            ...currentData,
+            cells: currentData.cells.map((item) =>
+                item.id === resolvedItemId ? itemToPatch : item
+            ),
+        }));
+        console.log(
+            'dsdebug-log',
+            `${resourceLabel} '${resolvedItemId}' patched.`
+        );
+        return { ok: true, value: itemToPatch };
+    };
+
+    const handleNodeFieldCommand = (
+        mode,
+        itemId,
+        requestedField,
+        rawValue
+    ) => {
+        const resolvedItemId = resolveAlias(itemId);
+        const currentItem = getWorkflowIndex().cellsById.get(resolvedItemId);
+        if (!currentItem) {
+            console.error(
+                'dsdebug-log',
+                `Node '${resolvedItemId}' was not found.`
+            );
+            return { ok: false };
+        }
+
+        const node = { id: currentItem.id, data: currentItem };
+        const fieldConfigs =
+            mode === 'unset'
+                ? getNodeFieldConfigs(node)
+                : getVisibleFieldConfigs(node);
+        const fieldResult = resolveNodeFieldConfig(
+            fieldConfigs.filter((field) => field.pathParts?.length === 3),
+            requestedField
+        );
+        if (!fieldResult.ok) {
+            console.error('dsdebug-log', fieldResult.error);
+            return { ok: false };
+        }
+        const changeResult = applyNodeFieldChange({
+            field: fieldResult.value,
+            mode,
+            node,
+            rawValue,
+        });
+        if (!changeResult.ok) {
+            console.error('dsdebug-log', changeResult.error);
+            return { ok: false };
+        }
+        if (changeResult.unchanged) {
+            console.log(
+                'dsdebug-log',
+                `Node '${resolvedItemId}' field '${requestedField}' is already unset.`
+            );
+            return { ok: true, value: currentItem };
+        }
+
+        const updatedItem = {
+            ...changeResult.value.data,
+            errorState:
+                getNodeValidationErrors(changeResult.value).length > 0,
+        };
+        setData((currentData) => ({
+            ...currentData,
+            cells: currentData.cells.map((item) =>
+                item.id === resolvedItemId ? updatedItem : item
+            ),
+        }));
+        console.log(
+            'dsdebug-log',
+            `Node '${resolvedItemId}' field '${requestedField}' ${mode === 'unset' ? 'unset' : 'configured'}.`
+        );
+        return { ok: true, value: updatedItem };
+    };
+
     const handleMoveCommand = (id, x, y) => {
         const resolvedItemId = resolveAlias(id);
 
@@ -1467,14 +1691,22 @@ const useConsoleController = ({
         }
         const pipelineArgs = getPipelineArguments(pipelineInput);
         const commandArgs = [...pipelineArgs, ...args];
+        if (action === 'field' && commandArgs[0]) {
+            commandArgs[0] = commandArgs[0].toLowerCase();
+        }
         const validArgumentCount =
             action === 'types'
                 ? commandArgs.length === 0
+                : action === 'field'
+                  ? commandArgs[0] === 'unset'
+                      ? commandArgs.length === 3
+                      : ['set', 'expression'].includes(commandArgs[0]) &&
+                        commandArgs.length === 4
                 : action === 'create'
                   ? [1, 3].includes(commandArgs.length)
                   : action === 'duplicate'
                     ? [1, 3].includes(commandArgs.length)
-                    : action === 'update' || action === 'move'
+                    : ['update', 'patch', 'move'].includes(action)
                       ? commandArgs.length === 3
                       : action === 'validate'
                         ? commandArgs.length <= 1
@@ -1490,6 +1722,8 @@ const useConsoleController = ({
                 duplicate: 'node duplicate <id|alias> [x y]',
                 delete: 'node delete <id|alias> [...]',
                 update: 'node update <id|alias> <property> <value>',
+                patch: "node patch <id|alias> <property> '<json>'",
+                field: "node field <set|expression|unset> <id|alias> <field> ['<json>']",
                 move: 'node move <id|alias> <x> <y>',
                 select: 'node select <id|alias> [...]',
                 validate: 'node validate [id|alias]',
@@ -1497,13 +1731,16 @@ const useConsoleController = ({
             };
             return reportUnexpectedArguments(usage[action]);
         }
-        const identifiersToCheck = ['delete', 'select'].includes(action)
-            ? commandArgs
-            : ['duplicate', 'update', 'move', 'validate', 'trace'].includes(
+        const identifiersToCheck =
+            action === 'field'
+                ? commandArgs.slice(1, 2)
+                : ['delete', 'select'].includes(action)
+                  ? commandArgs
+                  : ['duplicate', 'update', 'patch', 'move', 'validate', 'trace'].includes(
                     action
                 )
-              ? commandArgs.slice(0, 1)
-              : [];
+                    ? commandArgs.slice(0, 1)
+                    : [];
         if (!assertResourceType(identifiersToCheck, 'node')) {
             return { ok: false };
         }
@@ -1520,6 +1757,10 @@ const useConsoleController = ({
                 return handleDeleteCommand('node', ...commandArgs);
             case 'update':
                 return handleUpdateCommand('node', ...commandArgs);
+            case 'patch':
+                return handlePatchCommand('node', ...commandArgs);
+            case 'field':
+                return handleNodeFieldCommand(...commandArgs);
             case 'move':
                 return handleMoveCommand(...commandArgs);
             case 'select':
@@ -1553,7 +1794,7 @@ const useConsoleController = ({
         const validArgumentCount =
             action === 'create'
                 ? commandArgs.length === 2
-                : action === 'update'
+                : ['update', 'patch'].includes(action)
                   ? commandArgs.length === 3
                   : action === 'select'
                     ? commandArgs.length === 1
@@ -1565,13 +1806,14 @@ const useConsoleController = ({
                 create: 'link create <sourceId|alias> <targetId|alias>',
                 delete: 'link delete <id|alias> [...]',
                 update: 'link update <id|alias> <property> <value>',
+                patch: "link patch <id|alias> <property> '<json>'",
                 select: 'link select <id|alias>',
             };
             return reportUnexpectedArguments(usage[action]);
         }
         const identifiersToCheck = ['delete', 'select'].includes(action)
             ? commandArgs
-            : action === 'update'
+            : ['update', 'patch'].includes(action)
               ? commandArgs.slice(0, 1)
               : [];
         if (!assertResourceType(identifiersToCheck, 'link')) {
@@ -1586,6 +1828,8 @@ const useConsoleController = ({
                 return handleDeleteCommand('link', ...commandArgs);
             case 'update':
                 return handleUpdateCommand('link', ...commandArgs);
+            case 'patch':
+                return handlePatchCommand('link', ...commandArgs);
             case 'select':
                 return handleSelectCommand('link', ...commandArgs);
             default:
@@ -1635,6 +1879,75 @@ const useConsoleController = ({
             return handleDeleteAliasCommand(...args);
         }
         return reportUnknownResourceAction('alias', action);
+    };
+
+    const handleMacroCommand = (action, ...args) => {
+        if (!action) return showHelp('macro');
+        action = action.toLowerCase();
+
+        if (action === 'list') {
+            if (args.length > 0) {
+                return reportUnexpectedArguments('macro list');
+            }
+            const macros = getMacroRecords(macroMapRef.current);
+            console.log('dsdebug-log', macros);
+            return { ok: true, value: macros };
+        }
+        if (action === 'create') {
+            if (args.length !== 2) {
+                return reportUnexpectedArguments(
+                    "macro create <name> '<command>'"
+                );
+            }
+            const [name, source] = args;
+            const normalizedName = name.toLowerCase();
+            if (Object.hasOwn(macroMapRef.current, normalizedName)) {
+                console.error(
+                    'dsdebug-log',
+                    `Macro '${normalizedName}' already exists.`
+                );
+                return { ok: false };
+            }
+            const result = createMacroDefinition({
+                aliases: aliasMapRef.current,
+                commandNames: builtInCommandNames,
+                name,
+                source,
+            });
+            if (!result.ok) {
+                console.error('dsdebug-log', result.error);
+                return { ok: false };
+            }
+            updateMacroMap((current) => ({
+                ...current,
+                [result.value.name]: result.value,
+            }));
+            console.log(
+                'dsdebug-log',
+                `Macro '${result.value.name}' created.`
+            );
+            return { ok: true, value: result.value.command };
+        }
+        if (action === 'delete') {
+            if (args.length !== 1) {
+                return reportUnexpectedArguments('macro delete <name>');
+            }
+            const name = args[0].toLowerCase();
+            if (!Object.hasOwn(macroMapRef.current, name)) {
+                console.error('dsdebug-log', `Macro '${name}' not found.`);
+                return { ok: false };
+            }
+            updateMacroMap((current) =>
+                Object.fromEntries(
+                    Object.entries(current).filter(
+                        ([macroName]) => macroName !== name
+                    )
+                )
+            );
+            console.log('dsdebug-log', `Macro '${name}' removed.`);
+            return { ok: true, value: name };
+        }
+        return reportUnknownResourceAction('macro', action);
     };
 
     const handleWorkflowCommand = (action, ...args) => {

@@ -1,0 +1,11 @@
+{
+    "format": "dsdebug.clm-parity-scenario",
+    "version": 1,
+    "safe": true,
+    "definitionUid": "88742873-e386-f111-9798-9440c983dcd5",
+    "inputs": {},
+    "timeoutMs": 30000,
+    "expect": {
+        "status": "Completed"
+    }
+}

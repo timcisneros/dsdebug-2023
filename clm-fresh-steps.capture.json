@@ -1,0 +1,7706 @@
+{
+  "format": "dsdebug.clm-fresh-steps",
+  "version": 1,
+  "activities": {
+    "AddWatchedDocumentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "AddWatchedDocumentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "add_documents_to_watchlist.svg#Dark",
+        "color": "#757575"
+      },
+      "id": "a42e42ab-d547-4759-a71c-ce5d1cced6b6",
+      "z": 2000007,
+      "name": {
+        "type": "String",
+        "value": "Add Documents to Watched Documents List 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "users": {
+        "type": "Participant",
+        "value": []
+      },
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Add Documents\nto Watched\nDocuments List 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/add_documents_to_watchlist.svg#Dark"
+        },
+        "svg": {
+          "color": "#757575",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#757575"
+        }
+      }
+    },
+    "AddSalesForceActivityHistoryActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "AddSalesForceActivityHistoryActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "add_salesforce_activity_history.svg#Dark",
+        "color": "#212121"
+      },
+      "id": "4e3b2c37-14a9-40fa-a0f0-5d5e11485862",
+      "z": 2000008,
+      "name": {
+        "type": "String",
+        "value": "Add Salesforce Activity History 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "whatId": {
+        "type": "String",
+        "value": ""
+      },
+      "subject": {
+        "type": "String",
+        "value": ""
+      },
+      "description": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Add Salesforce\nActivity History 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/add_salesforce_activity_history.svg#Dark"
+        },
+        "svg": {
+          "color": "#212121",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#212121"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "AddSalesForceTaskActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "AddSalesForceTaskActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "add_salesforce_task.svg#Dark",
+        "color": "#212121"
+      },
+      "id": "fc1c6ed3-51b6-4d0f-a632-6f97007becae",
+      "z": 2000009,
+      "name": {
+        "type": "String",
+        "value": "Add Salesforce Task 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "whatId": {
+        "type": "String",
+        "value": ""
+      },
+      "ownerId": {
+        "type": "String",
+        "value": ""
+      },
+      "contactId": {
+        "type": "String",
+        "value": ""
+      },
+      "subject": {
+        "type": "String",
+        "value": ""
+      },
+      "description": {
+        "type": "String",
+        "value": ""
+      },
+      "dueDate": {
+        "type": "String",
+        "value": ""
+      },
+      "status": {
+        "type": "String",
+        "value": "In Progress"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Add Salesforce\nTask 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/add_salesforce_task.svg#Dark"
+        },
+        "svg": {
+          "color": "#212121",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#212121"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "AppendTextDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "AppendTextDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "a742cdf5-2038-490d-8bdd-600b0e0b77db",
+      "z": 2000010,
+      "name": {
+        "type": "String",
+        "value": "Append Text Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "targetDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "textSourceType": {
+        "type": "String",
+        "value": "text"
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "sourceText": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Append Text\nDocument 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ApproveDocumentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ApproveDocumentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "approve_documents.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "ff74067c-0588-46a3-9de4-5902571e9d7d",
+      "z": 2000011,
+      "name": {
+        "type": "String",
+        "value": "Approve 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Approve 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/approve_documents.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CancelElectronicSignatureActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CancelElectronicSignatureActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "cancel_electronic_signature.svg#Dark",
+        "color": "#ca2d2e"
+      },
+      "id": "12dce4b1-4f22-4c28-bbac-9f008bff736c",
+      "z": 2000012,
+      "name": {
+        "type": "String",
+        "value": "Cancel Electronic Signature 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Cancel\nElectronic\nSignature 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/cancel_electronic_signature.svg#Dark"
+        },
+        "svg": {
+          "color": "#ca2d2e",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#ca2d2e"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CheckInDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CheckInDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "check_in_document.svg#Dark",
+        "color": "#29BDBE"
+      },
+      "id": "28a6989f-54ab-4323-9f82-c5c0c3c1d3ae",
+      "z": 2000013,
+      "name": {
+        "type": "String",
+        "value": "Check In Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "checkedOutDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "revisionDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "users": {
+        "type": "Participant",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Check In\nDocument 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/check_in_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#29BDBE",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29BDBE"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CheckOutDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CheckOutDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "check_out_document.svg#Dark",
+        "color": "#29BDBE"
+      },
+      "id": "83794dd9-9aab-49c7-9272-befaf8cf08bc",
+      "z": 2000014,
+      "name": {
+        "type": "String",
+        "value": "Check Out Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "users": {
+        "type": "Participant",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Check Out\nDocument 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/check_out_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#29BDBE",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29BDBE"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CheckOutDocumentCancelActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CheckOutDocumentCancelActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "check_out_document_cancellation.svg#Dark",
+        "color": "#CA2D2E"
+      },
+      "id": "f7dd3f25-2ce8-4886-a684-b6302edb1ed2",
+      "z": 2000015,
+      "name": {
+        "type": "String",
+        "value": "Check Out Document Cancellation 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "users": {
+        "type": "Participant",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Check Out\nDocument\nCancellation 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/check_out_document_cancellation.svg#Dark"
+        },
+        "svg": {
+          "color": "#CA2D2E",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#CA2D2E"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ChoiceActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ChoiceActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "approve_documents.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "fdc2757d-b497-4e1b-a857-697175d69469",
+      "z": 2000016,
+      "name": {
+        "type": "String",
+        "value": "Choice 2"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Choice 2",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/approve_documents.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ChooseDocumentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ChooseDocumentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "choose_documents.svg#Dark",
+        "color": "#ecb900"
+      },
+      "id": "24490a18-d619-42ca-87f0-a23efb6bbe57",
+      "z": 2000017,
+      "name": {
+        "type": "String",
+        "value": "Choose Documents 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Choose\nDocuments 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/choose_documents.svg#Dark"
+        },
+        "svg": {
+          "color": "#ecb900",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#ecb900"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ChooseUsersActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ChooseUsersActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "choose_users.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "65a6f468-093f-4689-a9d2-74d2c339a208",
+      "z": 2000018,
+      "name": {
+        "type": "String",
+        "value": "Choose Users 2"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Choose Users 2",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/choose_users.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "MergePdfDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "MergePdfDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "merge_pdf_document.svg#Dark",
+        "color": "#3366cc"
+      },
+      "id": "b3dd79fe-be80-42f4-a13d-a8a6fb415c35",
+      "z": 2000019,
+      "name": {
+        "type": "String",
+        "value": "Combine Documents 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documentName": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "targetFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "outputType": {
+        "type": "String",
+        "value": "Pdf"
+      },
+      "deleteOriginals": {
+        "type": "Bool",
+        "value": false
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Combine\nDocuments 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/merge_pdf_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#3366cc",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#3366cc"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CompareDocumentVersionsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CompareDocumentVersionsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "compare_document_versions.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "13f90fb3-3476-438f-b2d3-3a8c28dce5c9",
+      "z": 2000020,
+      "name": {
+        "type": "String",
+        "value": "Compare Document Versions 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "revisedDocumentProperty": {
+        "type": "Document",
+        "value": []
+      },
+      "sourceDocumentCompareProperty": {
+        "type": "Number",
+        "value": 1
+      },
+      "resultDocumentTypeProperty": {
+        "type": "String",
+        "value": "Version"
+      },
+      "outputDocumentsProperty": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Compare\nDocument\nVersions 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/compare_document_versions.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CompareDocumentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CompareDocumentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "compare_documents.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "4e213473-b9be-43ef-947b-74f4de2dabe5",
+      "z": 2000021,
+      "name": {
+        "type": "String",
+        "value": "Compare Documents 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "originalDocumentProperty": {
+        "type": "Document",
+        "value": []
+      },
+      "revisedDocumentProperty": {
+        "type": "Document",
+        "value": []
+      },
+      "resultDocumentTypeProperty": {
+        "type": "String",
+        "value": "Version"
+      },
+      "outputDocumentsProperty": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Compare\nDocuments 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/compare_documents.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CompareTrackedContentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CompareTrackedContentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "compare_tracked_content.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "38f04d89-850e-413a-a433-add491bac1fb",
+      "z": 2000022,
+      "name": {
+        "type": "String",
+        "value": "Compare Tracked Content 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "sourceDocumentCompareProperty": {
+        "type": "Number",
+        "value": 1
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Compare\nTracked Content\n1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/compare_tracked_content.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ConvertJsonToXmlActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ConvertJsonToXmlActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "9e3c1454-bca6-42f1-adaa-c5f1264ec13a",
+      "z": 2000023,
+      "name": {
+        "type": "String",
+        "value": "Convert Json to Xml 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "conversionType": {
+        "type": "String",
+        "value": "jsonToXml"
+      },
+      "outputVariable": {
+        "type": "Variable"
+      },
+      "jsonToXmlVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Convert Json to\nXml 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CopyMoveDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CopyMoveDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "copy_move_document.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "dba61091-86ac-48ca-8b94-e110241b2306",
+      "z": 2000024,
+      "name": {
+        "type": "String",
+        "value": "Copy or Move Document 2"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "action": {
+        "type": "String",
+        "value": "move"
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "targetFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Copy or Move\nDocument 2",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/copy_move_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CopyFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CopyFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "copy_folder.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "e385a1c5-ebcd-4b41-bfdc-fcf889e64a2d",
+      "z": 2000025,
+      "name": {
+        "type": "String",
+        "value": "Copy or Move Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "action": {
+        "type": "String",
+        "value": "move"
+      },
+      "sourceFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "parentFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "newFolderName": {
+        "type": "String",
+        "value": ""
+      },
+      "outputFolders": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Copy or Move\nFolder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/copy_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CreateFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CreateFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "create_folder.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "61cfbfa3-59c1-4dc7-a716-726ca06c6f15",
+      "z": 2000026,
+      "name": {
+        "type": "String",
+        "value": "Create Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "newFolder": {
+        "type": "String",
+        "value": ""
+      },
+      "description": {
+        "type": "String",
+        "value": ""
+      },
+      "parentFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "returnExisting": {
+        "type": "Bool",
+        "value": false
+      },
+      "inheritLimitedAttributeGroups": {
+        "type": "Bool",
+        "value": false
+      },
+      "outputFolders": {
+        "type": "Variable"
+      },
+      "limitedAttributeGroups": {
+        "type": "MetadataGroup"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Create Folder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/create_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CreateLinkActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CreateLinkActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "create_link.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "6d5b1bbe-1700-40fb-9ec6-a59fff76a788",
+      "z": 2000027,
+      "name": {
+        "type": "String",
+        "value": "Create Link 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "parentFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "linkName": {
+        "type": "String",
+        "value": ""
+      },
+      "linkURL": {
+        "type": "String",
+        "value": ""
+      },
+      "linkDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Create Link 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/create_link.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "InsertSalesforceActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "InsertSalesforceActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "create_new_salesforce_object.svg#Dark",
+        "color": "#212121"
+      },
+      "id": "5d17bce2-4c55-49b1-9a7e-918043d1bbef",
+      "z": 2000028,
+      "name": {
+        "type": "String",
+        "value": "Create New Salesforce Object 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "salesForceObjectType": {
+        "type": "String",
+        "value": ""
+      },
+      "fieldValues": {
+        "type": "InputUpdate",
+        "value": []
+      },
+      "outputIdVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Create New\nSalesforce\nObject 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/create_new_salesforce_object.svg#Dark"
+        },
+        "svg": {
+          "color": "#212121",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#212121"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindOrCreateSalesForceFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindOrCreateSalesForceFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "create_salesforce_folder.svg#Dark",
+        "color": "#212121"
+      },
+      "id": "9eac4eeb-12b9-4862-b213-f6735c5db10a",
+      "z": 2000029,
+      "name": {
+        "type": "String",
+        "value": "Create Salesforce Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sfdcAccountId": {
+        "type": "String",
+        "value": ""
+      },
+      "sfdcAccountName": {
+        "type": "String",
+        "value": ""
+      },
+      "sfdcObjectId": {
+        "type": "String",
+        "value": ""
+      },
+      "sfdcObjectName": {
+        "type": "String",
+        "value": ""
+      },
+      "sfdcObjectType": {
+        "type": "String",
+        "value": ""
+      },
+      "outputFolders": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Create\nSalesforce\nFolder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/create_salesforce_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#212121",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#212121"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateXMLVariableFromCSVActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateXMLVariableFromCSVActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_xml_variable_from_csv.svg#Dark",
+        "color": "#e78926"
+      },
+      "id": "63079cb9-5ecf-4495-80ec-f1f53764b543",
+      "z": 2000030,
+      "name": {
+        "type": "String",
+        "value": "Create Variable from CSV 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "delimiter": {
+        "type": "String",
+        "value": ""
+      },
+      "selectConfigurationDocument": {
+        "type": "Bool",
+        "value": false
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Create Variable\nfrom CSV 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_xml_variable_from_csv.svg#Dark"
+        },
+        "svg": {
+          "color": "#e78926",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e78926"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "CreateDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "CreateDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "75ceb888-d52b-4433-ad13-51104071e249",
+      "z": 2000031,
+      "name": {
+        "type": "String",
+        "value": "Create or Upload Doc 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Create or\nUpload Doc 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "DataReconciliationActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "DataReconciliationActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "xml_merge_doc.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "6f696189-83a4-4ba4-84a9-95221c0ca6b2",
+      "z": 2000032,
+      "name": {
+        "type": "String",
+        "value": "Data Reconciliation 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Data\nReconciliation 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/xml_merge_doc.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "DecisionActivity": {
+      "size": {
+        "width": 93,
+        "height": 93
+      },
+      "type": "springcm.Diamond",
+      "content": "",
+      "position": {
+        "x": 492,
+        "y": 405
+      },
+      "angle": 0,
+      "activityName": "DecisionActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "rule.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "5f0523eb-ba3f-465b-a5ea-9ccd32eb5b0f",
+      "z": 2000033,
+      "name": {
+        "type": "String",
+        "value": "Decision 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "decisions": {
+        "type": "Decisions",
+        "value": {
+          "decisions": [
+            {
+              "condition": {},
+              "output": {
+                "type": "Output",
+                "value": {
+                  "name": "",
+                  "referenceKey": "e7805798-650a-43d8-8f1e-bfbf52af26e7"
+                }
+              }
+            }
+          ],
+          "elseOutput": {
+            "type": "Output",
+            "value": {
+              "name": "",
+              "referenceKey": "b73d4d18-7aca-4191-b752-52e30f8dbafe"
+            }
+          }
+        }
+      },
+      "outputDecision": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".step-container": {
+          "data-error-state": false
+        },
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Decision 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/rule.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        }
+      }
+    },
+    "DeleteDocumentReminderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "DeleteDocumentReminderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#99ca3c"
+      },
+      "id": "b93164f8-cafd-455b-8db5-844e6537f434",
+      "z": 2000034,
+      "name": {
+        "type": "String",
+        "value": "Delete Document Reminder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "reminderName": {
+        "type": "String",
+        "value": ""
+      },
+      "reminderDate": {
+        "type": "String",
+        "value": ""
+      },
+      "reminderTime": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Delete\nDocument\nReminder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#99ca3c",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#99ca3c"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "DocLauncherActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "DocLauncherActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "doc_launcher.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "59c07764-3e52-46be-9dce-15d047ca09d1",
+      "z": 2000035,
+      "name": {
+        "type": "String",
+        "value": "Document Generation 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "docLauncherConfigName": {
+        "type": "String",
+        "value": ""
+      },
+      "configTemplateName": {
+        "type": "String",
+        "value": ""
+      },
+      "objectId": {
+        "type": "String",
+        "value": ""
+      },
+      "entityType": {
+        "type": "String",
+        "value": "variable"
+      },
+      "outputXmlDocument": {
+        "type": "Variable"
+      },
+      "outputXmlVariable": {
+        "type": "Variable"
+      },
+      "updateValues": {
+        "type": "InputUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Document\nGeneration 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/doc_launcher.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "EditDocumentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "EditDocumentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "edit_document.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "6e4483fc-b828-44f3-90a0-ce270f1b19a2",
+      "z": 2000036,
+      "name": {
+        "type": "String",
+        "value": "Edit Document 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Edit Document 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/edit_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "EditFormActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "EditFormActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "edit_form.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "a3b91758-c50e-43de-a8d1-b02d03152549",
+      "z": 2000037,
+      "name": {
+        "type": "String",
+        "value": "Edit Form 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Edit Form 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/edit_form.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SendEmailActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SendEmailActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "email.svg#Dark",
+        "color": "#f15a22"
+      },
+      "id": "9f4c473c-0a4b-43a7-a6cf-315f73b1739a",
+      "z": 2000038,
+      "name": {
+        "type": "String",
+        "value": "Email 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Email 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/email.svg#Dark"
+        },
+        "svg": {
+          "color": "#f15a22",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f15a22"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "EmailDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "EmailDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "email_document.svg#Dark",
+        "color": "#E06109"
+      },
+      "id": "33de897a-a2e2-454a-9348-f4ae53cb5318",
+      "z": 2000039,
+      "name": {
+        "type": "String",
+        "value": "Email Document 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Email Document\n1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/email_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#E06109",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#E06109"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "EvaluateDocumentText": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "EvaluateDocumentText",
+      "group": "engineActivities",
+      "icon": {
+        "path": "evaluate_text.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "eb3ff78b-e0c6-46ae-bf5c-69e2c30024e1",
+      "z": 2000040,
+      "name": {
+        "type": "String",
+        "value": "Evaluate Document Text 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "query": {
+        "type": "String",
+        "value": ""
+      },
+      "exactMatch": {
+        "type": "Bool",
+        "value": true
+      },
+      "timeout": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Evaluate\nDocument Text 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/evaluate_text.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "EvaluateXPathActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "EvaluateXPathActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "evaluate_xpath.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "ed18f010-4f05-4752-94cd-268153773970",
+      "z": 2000041,
+      "name": {
+        "type": "String",
+        "value": "Evaluate an XPath 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "inputXMLVariable": {
+        "type": "Variable"
+      },
+      "xPath": {
+        "type": "String",
+        "value": ""
+      },
+      "outputXmlVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Evaluate an\nXPath 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/evaluate_xpath.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ExcelEtlActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ExcelEtlActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "excel_etl.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "33dce995-fe93-4574-ad73-883d97f743c2",
+      "z": 2000042,
+      "name": {
+        "type": "String",
+        "value": "Excel ETL 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "configurationType": {
+        "type": "String",
+        "value": "document"
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "etlConfigDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Excel ETL 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/excel_etl.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ExtractPdfFieldsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ExtractPdfFieldsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "extract_pdf_fields.svg#Dark",
+        "color": "#511e36"
+      },
+      "id": "022790c2-e969-4b22-bc69-a641ffd5607c",
+      "z": 2000043,
+      "name": {
+        "type": "String",
+        "value": "Extract PDF Fields 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "fieldXmlVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Extract PDF\nFields 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/extract_pdf_fields.svg#Dark"
+        },
+        "svg": {
+          "color": "#511e36",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#511e36"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FillFormActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FillFormActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "fill_form.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "4eafefd7-b3e5-49d5-946a-5d043c91b205",
+      "z": 2000044,
+      "name": {
+        "type": "String",
+        "value": "Fill Form 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Fill Form 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/fill_form.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "GetDocumentAttachmentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "GetDocumentAttachmentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_attachments.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "c6d36f77-1f91-4249-b6e4-705054d1f778",
+      "z": 2000045,
+      "name": {
+        "type": "String",
+        "value": "Find Attachments 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "resultLimit": {
+        "type": "String",
+        "value": ""
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find\nAttachments 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_attachments.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_document.svg#Dark",
+        "color": "#2BBCB6"
+      },
+      "id": "d67ccb73-cec7-403e-948d-a6b214fd7e0c",
+      "z": 2000046,
+      "name": {
+        "type": "String",
+        "value": "Find Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find Document 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#2BBCB6",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#2BBCB6"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindDocumentsByFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindDocumentsByFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_documents_by_folder.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "7866fac6-4ae2-442f-a4bb-4c36b3aa0440",
+      "z": 2000047,
+      "name": {
+        "type": "String",
+        "value": "Find Documents by Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "folder": {
+        "type": "Folder",
+        "value": []
+      },
+      "includeSubfolders": {
+        "type": "Bool",
+        "value": false
+      },
+      "resultLimit": {
+        "type": "String",
+        "value": ""
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find Documents\nby Folder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_documents_by_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindDocumentsByMetadataActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindDocumentsByMetadataActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_documents_by_metadata.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "a2169e09-957e-4a7e-b56e-f2a9da30104d",
+      "z": 2000048,
+      "name": {
+        "type": "String",
+        "value": "Find Documents by Metadata 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "folders": {
+        "type": "Folder",
+        "value": []
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "resultLimit": {
+        "type": "String",
+        "value": ""
+      },
+      "metadata": {
+        "type": "MetadataUpdate",
+        "value": []
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find Documents\nby Metadata 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_documents_by_metadata.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindEOSParentFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindEOSParentFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_eos_parent_folder.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "41b96a72-381e-4398-977b-5e6a7a589361",
+      "z": 2000049,
+      "name": {
+        "type": "String",
+        "value": "Find EOS Parent Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "entityType": {
+        "type": "String",
+        "value": "document"
+      },
+      "objectType": {
+        "type": "String",
+        "value": ""
+      },
+      "outputXmlVariable": {
+        "type": "Variable"
+      },
+      "document": {
+        "type": "Document",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find EOS Parent\nFolder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_eos_parent_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_folder.svg#Dark",
+        "color": "#E98824"
+      },
+      "id": "a9cc9e26-0c67-4725-a20d-e934293c1b68",
+      "z": 2000050,
+      "name": {
+        "type": "String",
+        "value": "Find Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "folders": {
+        "type": "Folder",
+        "value": []
+      },
+      "outputFolders": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find Folder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#E98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#E98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindUserActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindUserActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_user.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "0499a6ae-4d38-4d5a-a31b-90c4aa3b5d2a",
+      "z": 2000051,
+      "name": {
+        "type": "String",
+        "value": "Find User 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "searchField": {
+        "type": "String",
+        "value": ""
+      },
+      "searchValue": {
+        "type": "String",
+        "value": ""
+      },
+      "outputActorVariableName": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find User 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_user.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FindOrCreateEOSFolderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FindOrCreateEOSFolderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_or_create_eos_folder.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "4fe31337-f877-4ebe-8e4f-7f8b18b397db",
+      "z": 2000052,
+      "name": {
+        "type": "String",
+        "value": "Find or Create EOS Parent Folder 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "folderId": {
+        "type": "String",
+        "value": ""
+      },
+      "objectType": {
+        "type": "String",
+        "value": ""
+      },
+      "folderName": {
+        "type": "String",
+        "value": ""
+      },
+      "path": {
+        "type": "String",
+        "value": ""
+      },
+      "outputFolders": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Find or Create\nEOS Parent\nFolder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_or_create_eos_folder.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "EndActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Circle",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "EndActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "finish.svg#Dark",
+        "color": "white"
+      },
+      "id": "8eac2a22-1e12-409b-abbe-dfc208c0583c",
+      "z": 2000053,
+      "name": {
+        "type": "String",
+        "value": "Finish 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".circle-container": {
+          "fill": "#29bdbe",
+          "class": "circle-container theme_primary_fill"
+        },
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Finish 1",
+          "lineHeight": "1.4em"
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/finish.svg#Dark"
+        },
+        "svg": {
+          "color": "white"
+        }
+      }
+    },
+    "ForLoopActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ForLoopActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "for_each_loop.svg#Dark",
+        "color": "#29BDBE"
+      },
+      "id": "bf079d2d-0849-4789-96de-66ba4be103c0",
+      "z": 2000054,
+      "name": {
+        "type": "String",
+        "value": "For Loop 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "loopVariable": {
+        "type": "Variable"
+      },
+      "loopMax": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "For Loop 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/for_each_loop.svg#Dark"
+        },
+        "svg": {
+          "color": "#29BDBE",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29BDBE"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "XPathForEachLoopActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "XPathForEachLoopActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "for_each_loop.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "752d26b1-5c44-4726-83bb-c9121c7fe29c",
+      "z": 2000055,
+      "name": {
+        "type": "String",
+        "value": "For-Each Loop 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "xmlIterator": {
+        "type": "Variable"
+      },
+      "execution": {
+        "type": "String",
+        "value": "serial"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "For-Each Loop 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/for_each_loop.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FullPageEditFormActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FullPageEditFormActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "full_page_edit_form.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "2c3cf204-ac41-4516-8c24-cf2aae5c9db9",
+      "z": 2000056,
+      "name": {
+        "type": "String",
+        "value": "Full Page Edit Form 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Full Page Edit\nForm 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/full_page_edit_form.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "FullPageFillFormActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "FullPageFillFormActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "full_page_fill_form.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "17f431c1-8053-407c-9129-fd25e08812a4",
+      "z": 2000057,
+      "name": {
+        "type": "String",
+        "value": "Full Page Fill Form 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Full Page Fill\nForm 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/full_page_fill_form.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "GetNextAutoNumberValueActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "GetNextAutoNumberValueActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#3366cc"
+      },
+      "id": "3804673b-61d7-4a5f-9bbf-d6eb2f78bf3c",
+      "z": 2000058,
+      "name": {
+        "type": "String",
+        "value": "Get Next Autonumber Value 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "autoNumberName": {
+        "type": "String",
+        "value": ""
+      },
+      "valueVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Get Next\nAutonumber\nValue 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#3366cc",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#3366cc"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "GetPathActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "GetPathActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "get_path.svg#Dark",
+        "color": "#3366cc"
+      },
+      "id": "e9f0ed2c-12c4-487d-aa71-b7ce9a94c962",
+      "z": 2000059,
+      "name": {
+        "type": "String",
+        "value": "Get Path 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "entityType": {
+        "type": "String",
+        "value": "document"
+      },
+      "outputVariable": {
+        "type": "Variable"
+      },
+      "document": {
+        "type": "Document",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Get Path 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/get_path.svg#Dark"
+        },
+        "svg": {
+          "color": "#3366cc",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#3366cc"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "GetTrackedContentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "GetTrackedContentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "compare_tracked_content.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "35bf8b99-1372-43e0-a3b6-0432f3945521",
+      "z": 2000060,
+      "name": {
+        "type": "String",
+        "value": "Get Tracked Content 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Get Tracked\nContent 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/compare_tracked_content.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "GroupBoxActivity": {
+      "size": {
+        "width": 150,
+        "height": 150
+      },
+      "content": "",
+      "type": "springcm.Group",
+      "position": {
+        "x": 463,
+        "y": 376
+      },
+      "angle": 0,
+      "activityName": "GroupBoxActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "group.svg#Concepts",
+        "color": "#3366cc"
+      },
+      "id": "1b8a76cd-3810-4ca1-bf6d-ef3ec3629a4f",
+      "z": 1,
+      "name": {
+        "type": "String",
+        "value": "Group 1"
+      },
+      "attrs": {
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/group.svg#Concepts"
+        },
+        "svg": {
+          "color": "#fff",
+          "fill": "#3366cc"
+        },
+        "rect": {
+          "fill": "#3366cc"
+        },
+        "text": {
+          "text": "Group",
+          "ref-x": 0,
+          "ref-y": 0
+        },
+        ".body": {
+          "width": 150,
+          "height": 150,
+          "stroke": "#000000",
+          "stroke-dasharray": "6",
+          "stroke-width": 2,
+          "rx": 1,
+          "ry": 1,
+          "pointer-events": "stroke"
+        },
+        ".label-rect": {
+          "ref": ".body",
+          "ref-width": 1,
+          "ref-x": 0,
+          "ref-y": -30,
+          "height": 25
+        },
+        ".label-group": {
+          "ref": ".label-rect",
+          "ref-x": 0,
+          "ref-y": 0
+        },
+        ".label-wrap": {
+          "ref": ".label-rect",
+          "ref-width": 1,
+          "ref-height": 1
+        },
+        ".label": {
+          "y": "1.3em",
+          "text-anchor": "middle",
+          "font-size": 14,
+          "fill": "#000000",
+          "ref-x": "50%"
+        }
+      }
+    },
+    "HttpClientActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "HttpClientActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "http_client.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "c9768484-0d5e-44d9-b50e-ee452a287c93",
+      "z": 2000061,
+      "name": {
+        "type": "String",
+        "value": "Http Client 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "requestContent": {
+        "type": "String",
+        "value": ""
+      },
+      "contentEncoding": {
+        "type": "String",
+        "value": "us-ascii"
+      },
+      "protocolVersion": {
+        "type": "String",
+        "value": "1.1"
+      },
+      "method": {
+        "type": "String",
+        "value": ""
+      },
+      "url": {
+        "type": "String",
+        "value": ""
+      },
+      "headers": {
+        "type": "InputUpdate",
+        "value": []
+      },
+      "responseEncoding": {
+        "type": "String",
+        "value": "Auto"
+      },
+      "responseVariable": {
+        "type": "Variable"
+      },
+      "responseStatusCodeVariable": {
+        "type": "Variable"
+      },
+      "responseHeadersXmlVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Http Client 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/http_client.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WebServiceActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WebServiceActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "invoke_web_service.svg#Dark",
+        "color": "#99ca3c"
+      },
+      "id": "9417af5b-6bd4-4248-ab21-bac4ab6555c5",
+      "z": 2000062,
+      "name": {
+        "type": "String",
+        "value": "Invoke Web Service 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "webServiceDetails": {
+        "type": "WebServiceDetail",
+        "value": {}
+      },
+      "retryOnFailure": {
+        "type": "Bool",
+        "value": true
+      },
+      "outputVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Invoke Web\nService 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/invoke_web_service.svg#Dark"
+        },
+        "svg": {
+          "color": "#99ca3c",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#99ca3c"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "LaneActivity": {
+      "size": {
+        "width": 500,
+        "height": 150
+      },
+      "content": "",
+      "type": "springcm.Lane",
+      "lanes": {},
+      "position": {
+        "x": 288,
+        "y": 376
+      },
+      "angle": 0,
+      "activityName": "LaneActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "lane.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "f8cc1cd1-5da6-43f4-9417-010e8cb7e24c",
+      "z": 2,
+      "name": {
+        "type": "String",
+        "value": "Lane 1"
+      },
+      "attrs": {
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/lane.svg#Dark"
+        },
+        "svg": {
+          "color": "#fff",
+          "fill": "#d13393"
+        },
+        "rect": {
+          "fill": "#757575"
+        },
+        "text": {
+          "text": "Lane 1",
+          "ref-x": 0,
+          "ref-y": 0
+        },
+        ".body": {
+          "width": 500,
+          "height": 150,
+          "pointer-events": "stroke"
+        },
+        ".header": {
+          "width": 30,
+          "ref": ".body",
+          "ref-height": 1,
+          "pointer-events": "visiblePainted"
+        },
+        ".label": {
+          "transform": "rotate(-90)",
+          "ref": ".header",
+          "ref-x": 15,
+          "ref-y": ".5",
+          "y": "1.2em",
+          "font-size": 14,
+          "x-alignment": "middle",
+          "text-anchor": "middle"
+        }
+      }
+    },
+    "LogActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "LogActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "logger.svg#Dark",
+        "color": "#e0e0e0"
+      },
+      "id": "3e11ff54-21c3-4ea7-89f8-7096979a3fc9",
+      "z": 2000063,
+      "name": {
+        "type": "String",
+        "value": "Logger 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "message": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Logger 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/logger.svg#Dark"
+        },
+        "svg": {
+          "color": "#e0e0e0",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e0e0e0"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "MergeTrackedContentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "MergeTrackedContentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "xml_merge_doc.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "ded1248b-798c-4442-8bd3-e9a82481af9d",
+      "z": 2000064,
+      "name": {
+        "type": "String",
+        "value": "Merge Tracked Content 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "resultDocumentTypeProperty": {
+        "type": "String",
+        "value": "Version"
+      },
+      "updateValues": {
+        "type": "InputUpdate",
+        "value": []
+      },
+      "outputDocumentsProperty": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Merge Tracked\nContent 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/xml_merge_doc.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "NextLoopActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "NextLoopActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "next_loop.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "7b998dec-bff1-43bf-b8c7-73021333723b",
+      "z": 2000065,
+      "name": {
+        "type": "String",
+        "value": "Next Loop 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Next Loop 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/next_loop.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "PoolActivity": {
+      "size": {
+        "width": 500,
+        "height": 150
+      },
+      "content": "",
+      "type": "springcm.Lane",
+      "lanes": {},
+      "position": {
+        "x": 288,
+        "y": 376
+      },
+      "angle": 0,
+      "activityName": "PoolActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "pool.svg#Concepts",
+        "color": "#d13393"
+      },
+      "id": "2dc18af7-6e6a-49b8-9053-7a5d028a1bdd",
+      "z": 3,
+      "name": {
+        "type": "String",
+        "value": "Pool 1"
+      },
+      "attrs": {
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/pool.svg#Concepts"
+        },
+        "svg": {
+          "color": "#fff",
+          "fill": "#d13393"
+        },
+        "rect": {
+          "fill": "#757575"
+        },
+        "text": {
+          "text": "Pool 1",
+          "ref-x": 0,
+          "ref-y": 0
+        },
+        ".body": {
+          "width": 500,
+          "height": 150,
+          "pointer-events": "stroke"
+        },
+        ".header": {
+          "width": 30,
+          "ref": ".body",
+          "ref-height": 1,
+          "pointer-events": "visiblePainted"
+        },
+        ".label": {
+          "transform": "rotate(-90)",
+          "ref": ".header",
+          "ref-x": 15,
+          "ref-y": ".5",
+          "y": "1.2em",
+          "font-size": 14,
+          "x-alignment": "middle",
+          "text-anchor": "middle"
+        }
+      }
+    },
+    "RemoveWatchedDocumentsActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "RemoveWatchedDocumentsActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#757575"
+      },
+      "id": "dab675a9-7ac5-43a0-8fd4-2fffb0bac31d",
+      "z": 2000066,
+      "name": {
+        "type": "String",
+        "value": "Remove Documents from Watched Documents List 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "users": {
+        "type": "Participant",
+        "value": []
+      },
+      "unsubscribeAll": {
+        "type": "Bool",
+        "value": false
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Remove\nDocuments from\nWatch…",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#757575",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#757575"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "RenameDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "RenameDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "a09e7f9a-a4b1-4d20-9879-192fe65c8223",
+      "z": 2000067,
+      "name": {
+        "type": "String",
+        "value": "Rename Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "newDocumentName": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Rename\nDocument 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ResourceVariableActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ResourceVariableActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "resource_variable.svg#Dark",
+        "color": "#3366cc"
+      },
+      "id": "f5527020-bff8-47dd-a294-4a0895a559d6",
+      "z": 2000068,
+      "name": {
+        "type": "String",
+        "value": "Resource Variable 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "to": {
+        "type": "Participant",
+        "value": []
+      },
+      "expandGroups": {
+        "type": "Bool",
+        "value": true
+      },
+      "setVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Resource\nVariable 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/resource_variable.svg#Dark"
+        },
+        "svg": {
+          "color": "#3366cc",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#3366cc"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "DataReviewActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "DataReviewActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "find_documents_by_metadata.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "6a698762-4552-4a91-afce-302d3f0a55d4",
+      "z": 2000069,
+      "name": {
+        "type": "String",
+        "value": "Review Data 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Review Data 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/find_documents_by_metadata.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ReviewAndSendForExternalReviewActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ReviewAndSendForExternalReviewActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#1b9d1d"
+      },
+      "id": "8299bd6e-52da-468f-8c2d-8c5045b761f0",
+      "z": 2000070,
+      "name": {
+        "type": "String",
+        "value": "Review and Send for External Review 1"
+      },
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Review and\nSend for\nExternal Revi…",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#1b9d1d",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#1b9d1d"
+        }
+      }
+    },
+    "ReviewAndSendForSignatureActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ReviewAndSendForSignatureActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "review_and_send_for_signature.svg#Dark",
+        "color": "#ecb900"
+      },
+      "id": "2e7e029c-0a10-4fb4-9ca6-945ab34811c5",
+      "z": 2000071,
+      "name": {
+        "type": "String",
+        "value": "Review and Send for Signature 1"
+      },
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Review and\nSend for\nSignature 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/review_and_send_for_signature.svg#Dark"
+        },
+        "svg": {
+          "color": "#ecb900",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#ecb900"
+        }
+      }
+    },
+    "RoutingActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "RoutingActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "approve_documents.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "8c3aa79f-66b2-4c42-b0bb-aa19c61481f0",
+      "z": 2000072,
+      "name": {
+        "type": "String",
+        "value": "Routing 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Routing 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/approve_documents.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "RuleActivity": {
+      "size": {
+        "width": 93,
+        "height": 93
+      },
+      "type": "springcm.Diamond",
+      "content": "",
+      "position": {
+        "x": 492,
+        "y": 405
+      },
+      "angle": 0,
+      "activityName": "RuleActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "rule.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "a893f6d6-ad3d-4ce2-9079-74bc340c0052",
+      "z": 2000073,
+      "name": {
+        "type": "String",
+        "value": "Rule 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "condition": {
+        "type": "Condition",
+        "value": {}
+      },
+      "errorState": false,
+      "attrs": {
+        ".step-container": {
+          "data-error-state": false
+        },
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Rule 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/rule.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        }
+      }
+    },
+    "SalesforceEtlActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SalesforceEtlActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "salesforce_etl.svg#Dark",
+        "color": "#212121"
+      },
+      "id": "122d721c-5617-4d28-8ac0-8735470b1293",
+      "z": 2000074,
+      "name": {
+        "type": "String",
+        "value": "Salesforce ETL 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "objectType": {
+        "type": "String",
+        "value": ""
+      },
+      "objectId": {
+        "type": "String",
+        "value": ""
+      },
+      "configurationType": {
+        "type": "String",
+        "value": "document"
+      },
+      "outputXmlVariable": {
+        "type": "Variable"
+      },
+      "configDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Salesforce ETL 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/salesforce_etl.svg#Dark"
+        },
+        "svg": {
+          "color": "#212121",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#212121"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "ScheduleDocumentReminderActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "ScheduleDocumentReminderActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "schedule_doc_reminder.svg#Dark",
+        "color": "#99ca3c"
+      },
+      "id": "ba156385-9815-42f3-ac9e-2f346d04d632",
+      "z": 2000075,
+      "name": {
+        "type": "String",
+        "value": "Schedule Document Reminder 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Schedule\nDocument\nReminder 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/schedule_doc_reminder.svg#Dark"
+        },
+        "svg": {
+          "color": "#99ca3c",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#99ca3c"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SearchActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SearchActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "search.svg#Dark",
+        "color": "#607D8B"
+      },
+      "id": "313dabd8-2bb5-4449-8804-ad114cd119f1",
+      "z": 2000076,
+      "name": {
+        "type": "String",
+        "value": "Search 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "withAllWords": {
+        "type": "String",
+        "value": ""
+      },
+      "withAnyWords": {
+        "type": "String",
+        "value": ""
+      },
+      "withoutWords": {
+        "type": "String",
+        "value": ""
+      },
+      "withPhrase": {
+        "type": "String",
+        "value": ""
+      },
+      "title": {
+        "type": "String",
+        "value": ""
+      },
+      "searchContent": {
+        "type": "String",
+        "value": ""
+      },
+      "description": {
+        "type": "String",
+        "value": ""
+      },
+      "attribute": {
+        "type": "String",
+        "value": ""
+      },
+      "searchType": {
+        "type": "String",
+        "value": "Documents and Folders"
+      },
+      "folders": {
+        "type": "Folder",
+        "value": []
+      },
+      "includeSubFolders": {
+        "type": "Bool",
+        "value": false
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Search 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/search.svg#Dark"
+        },
+        "svg": {
+          "color": "#607D8B",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#607D8B"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SendForExternalReviewNewActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SendForExternalReviewNewActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "send_for_external_review.svg#Dark",
+        "color": "#1b9d1d"
+      },
+      "id": "bb2002a8-ac84-4ae8-95c8-5cf612211e69",
+      "z": 2000077,
+      "name": {
+        "type": "String",
+        "value": "Send for External Review 1"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Send for\nExternal Review\n1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/send_for_external_review.svg#Dark"
+        },
+        "svg": {
+          "color": "#1b9d1d",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#1b9d1d"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SendForSignatureActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SendForSignatureActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "send_for_signature.svg#Dark",
+        "color": "#1b9d1d"
+      },
+      "id": "1ba74f1f-2505-4565-95f8-69cce343bdd1",
+      "z": 2000078,
+      "name": {
+        "type": "String",
+        "value": "Send for Signature 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "stageName": {
+        "type": "String",
+        "value": ""
+      },
+      "sender": {
+        "type": "Participant",
+        "value": []
+      },
+      "esignatureRecipients": {
+        "type": "ESignatureParticipant",
+        "value": []
+      },
+      "signatureSubject": {
+        "type": "String",
+        "value": ""
+      },
+      "message": {
+        "type": "String",
+        "value": ""
+      },
+      "useDSTemplates": {
+        "type": "String",
+        "value": "document"
+      },
+      "document": {
+        "type": "Document",
+        "value": []
+      },
+      "esignatureTemplates": {
+        "type": "ESignatureTemplates",
+        "value": []
+      },
+      "expirationDays": {
+        "type": "String",
+        "value": ""
+      },
+      "password": {
+        "type": "String",
+        "value": ""
+      },
+      "signaturesOrdered": {
+        "type": "Bool",
+        "value": false
+      },
+      "writtenRequired": {
+        "type": "Bool",
+        "value": false
+      },
+      "senderSignsToo": {
+        "type": "Bool",
+        "value": false
+      },
+      "signatureAuditEventsText": {
+        "type": "String",
+        "value": "None, Sent, Viewed, Signed, Rejected, Delegated, EmailBounced, Sealed"
+      },
+      "timeoutWarningFromStepExecution": {
+        "type": "Bool",
+        "value": false
+      },
+      "timers": {
+        "type": "Timers",
+        "value": []
+      },
+      "signatureAuditInfoXmlVariable": {
+        "type": "Variable"
+      },
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Send for\nSignature 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/send_for_signature.svg#Dark"
+        },
+        "svg": {
+          "color": "#1b9d1d",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#1b9d1d"
+        }
+      }
+    },
+    "UpdateWorkflowOutputActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateWorkflowOutputActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "set_workflow_output.svg#Dark",
+        "color": "#757575"
+      },
+      "id": "69a945a0-ba34-471d-867f-b88175124486",
+      "z": 2000079,
+      "name": {
+        "type": "String",
+        "value": "Set Workflow Output 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "outputProperty": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Set Workflow\nOutput 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/set_workflow_output.svg#Dark"
+        },
+        "svg": {
+          "color": "#757575",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#757575"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SetWorkflowScopeNameActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SetWorkflowScopeNameActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "set_workflow_process_name.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "fc12c256-5d7a-4663-b66a-02c713cfefa5",
+      "z": 2000080,
+      "name": {
+        "type": "String",
+        "value": "Set Workflow Process Name 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "scopeName": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Set Workflow\nProcess Name 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/set_workflow_process_name.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SplitDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SplitDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "split_document.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "626166c2-f181-4c11-bb23-5e4db6e02395",
+      "z": 2000081,
+      "name": {
+        "type": "String",
+        "value": "Split Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "targetFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "splitMethod": {
+        "type": "String",
+        "value": "pages"
+      },
+      "deleteOriginalDocument": {
+        "type": "Bool",
+        "value": false
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "newFileName": {
+        "type": "String",
+        "value": ""
+      },
+      "pageRanges": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Split Document 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/split_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "SimpleDelayActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "SimpleDelayActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#99ca3c"
+      },
+      "id": "05fb773d-8747-4ce8-80cb-0f05a29fb460",
+      "z": 2000082,
+      "name": {
+        "type": "String",
+        "value": "Timer Trigger 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "timers": {
+        "type": "Timers",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Timer Trigger 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#99ca3c",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#99ca3c"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateDocumentKeywordActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateDocumentKeywordActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "copy_move_document.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "fdae84bc-f2a6-4118-9a30-81820d92123e",
+      "z": 2000083,
+      "name": {
+        "type": "String",
+        "value": "Update Document Keywords 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "keywords": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update\nDocument\nKeywords 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/copy_move_document.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateDocumentMetadataActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateDocumentMetadataActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_metadata.svg#Dark",
+        "color": "#CC3791"
+      },
+      "id": "12dda13d-dae0-4050-9c34-68433b292a4d",
+      "z": 2000084,
+      "name": {
+        "type": "String",
+        "value": "Update Document Metadata Value 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "entityType": {
+        "type": "String",
+        "value": "accordion"
+      },
+      "metadata": {
+        "type": "MetadataUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update\nDocument\nMetadata Val…",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_metadata.svg#Dark"
+        },
+        "svg": {
+          "color": "#CC3791",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#CC3791"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateFolderDescriptionActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateFolderDescriptionActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_folder_description.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "aa1adafe-78e5-4511-88e9-8d75900de633",
+      "z": 2000085,
+      "name": {
+        "type": "String",
+        "value": "Update Folder Description 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "folders": {
+        "type": "Folder",
+        "value": []
+      },
+      "description": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Folder\nDescription 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_folder_description.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateFolderMetadataActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateFolderMetadataActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_folder_metadata_value.svg#Dark",
+        "color": "#e78926"
+      },
+      "id": "1413bc2e-ebdb-406f-9666-c471292469ed",
+      "z": 2000086,
+      "name": {
+        "type": "String",
+        "value": "Update Folder Metadata Value 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "folders": {
+        "type": "Folder",
+        "value": []
+      },
+      "propagateToChildren": {
+        "type": "Bool",
+        "value": false
+      },
+      "entityType": {
+        "type": "String",
+        "value": "accordion"
+      },
+      "metadata": {
+        "type": "MetadataUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Folder\nMetadata Value\n1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_folder_metadata_value.svg#Dark"
+        },
+        "svg": {
+          "color": "#e78926",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e78926"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateStatusActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateStatusActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "status_change.svg#Dark",
+        "color": "#e98824"
+      },
+      "id": "2d21c22e-d02b-495d-a27e-1f2eb84b1def",
+      "z": 2000087,
+      "name": {
+        "type": "String",
+        "value": "Update Information 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "status": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update\nInformation 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/status_change.svg#Dark"
+        },
+        "svg": {
+          "color": "#e98824",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#e98824"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateParentVariableActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateParentVariableActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_parent_variable.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "feb44ba9-a29e-41f7-ac96-c32c651451e3",
+      "z": 2000088,
+      "name": {
+        "type": "String",
+        "value": "Update Parent Variable 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "variableUpdates": {
+        "type": "VariableUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Parent\nVariable 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_parent_variable.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateSalesForceActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateSalesForceActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_salesforce.svg#Dark",
+        "color": "#212121"
+      },
+      "id": "b32b65f8-b037-4328-9306-df540fe51553",
+      "z": 2000089,
+      "name": {
+        "type": "String",
+        "value": "Update Salesforce 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "salesForceObjectType": {
+        "type": "String",
+        "value": ""
+      },
+      "salesForceFindField": {
+        "type": "String",
+        "value": ""
+      },
+      "salesForceFindValue": {
+        "type": "String",
+        "value": ""
+      },
+      "SalesForceUpdateField": {
+        "type": "String",
+        "value": ""
+      },
+      "SalesForceUpdateValue": {
+        "type": "String",
+        "value": ""
+      },
+      "updateValues": {
+        "type": "InputUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update\nSalesforce 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_salesforce.svg#Dark"
+        },
+        "svg": {
+          "color": "#212121",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#212121"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateSecurityActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateSecurityActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_security.svg#Dark",
+        "color": "#1A237E"
+      },
+      "id": "288124ac-93fa-45d5-b717-440482bf8b06",
+      "z": 2000090,
+      "name": {
+        "type": "String",
+        "value": "Update Security 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "folders": {
+        "type": "Folder",
+        "value": []
+      },
+      "users": {
+        "type": "Participant",
+        "value": []
+      },
+      "recalculate": {
+        "type": "Bool",
+        "value": false
+      },
+      "security": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Security\n1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_security.svg#Dark"
+        },
+        "svg": {
+          "color": "#1A237E",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#1A237E"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateVariableFromCSVActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateVariableFromCSVActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_xml_variable_from_csv.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "194becfb-ca9a-4dcc-b1ce-393d70ac7571",
+      "z": 2000091,
+      "name": {
+        "type": "String",
+        "value": "Update Variable From CSV 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "fieldId": {
+        "type": "String",
+        "value": ""
+      },
+      "fieldValue": {
+        "type": "String",
+        "value": ""
+      },
+      "variableUpdates": {
+        "type": "VariableUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Variable\nFrom CSV 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_xml_variable_from_csv.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateVariableFromXMLActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateVariableFromXMLActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_xml_variable_from_csv.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "0163f199-78a5-45ac-93c1-3813f13ead99",
+      "z": 2000092,
+      "name": {
+        "type": "String",
+        "value": "Update Variable From XML 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "xpath": {
+        "type": "String",
+        "value": ""
+      },
+      "outputXmlVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Variable\nFrom XML 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_xml_variable_from_csv.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UpdateVariableActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UpdateVariableActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "update_variable_value.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "40d7e973-dbc0-462d-86ee-3237b61b3290",
+      "z": 2000093,
+      "name": {
+        "type": "String",
+        "value": "Update Variable Value 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "notifyOnException": {
+        "type": "Bool",
+        "value": true
+      },
+      "variableUpdates": {
+        "type": "VariableUpdate",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Update Variable\nValue 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/update_variable_value.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "UseNavigatorAIActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "UseNavigatorAIActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "evaluate_text.svg#Dark",
+        "color": "#d13393"
+      },
+      "id": "6c4c80da-028f-4967-be13-c115b00b336b",
+      "z": 2000094,
+      "name": {
+        "type": "String",
+        "value": "Use AI Data Insights 2"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "document": {
+        "type": "Document",
+        "value": []
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Use AI Data\nInsights 2",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/evaluate_text.svg#Dark"
+        },
+        "svg": {
+          "color": "#d13393",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#d13393"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WaitForExternalReviewActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WaitForExternalReviewActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "wait_for_external_review.svg#Dark",
+        "color": "#1b9d1d"
+      },
+      "id": "6b6b73a0-796a-4171-94a4-d52f60c9f7c1",
+      "z": 2000095,
+      "name": {
+        "type": "String",
+        "value": "Wait for External Review 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "stageName": {
+        "type": "String",
+        "value": ""
+      },
+      "documents": {
+        "type": "Document",
+        "value": []
+      },
+      "timers": {
+        "type": "Timers",
+        "value": []
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "UpdatedDocuments": {
+        "type": "Variable"
+      },
+      "outputComments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Wait for External\nReview 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/wait_for_external_review.svg#Dark"
+        },
+        "svg": {
+          "color": "#1b9d1d",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#1b9d1d"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WaitForSignal": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WaitForSignal",
+      "group": "engineActivities",
+      "icon": {
+        "path": "wait_for_signal.svg#Dark",
+        "color": "#99ca3c"
+      },
+      "id": "73f2984e-d7ea-434e-8020-5ebe0626814e",
+      "z": 2000096,
+      "name": {
+        "type": "String",
+        "value": "Wait for Signal 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "stageName": {
+        "type": "String",
+        "value": ""
+      },
+      "timeout": {
+        "type": "Timers",
+        "value": []
+      },
+      "outputVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Wait for Signal 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/wait_for_signal.svg#Dark"
+        },
+        "svg": {
+          "color": "#99ca3c",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#99ca3c"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WaitForSignatureActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WaitForSignatureActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "wait_for_signature.svg#Dark",
+        "color": "#1b9d1d"
+      },
+      "id": "49bea837-674a-45aa-b4a8-a8d62b6d0767",
+      "z": 2000097,
+      "name": {
+        "type": "String",
+        "value": "Wait for Signature 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "stageName": {
+        "type": "String",
+        "value": ""
+      },
+      "waitType": {
+        "type": "String",
+        "value": "document"
+      },
+      "sender": {
+        "type": "Participant",
+        "value": []
+      },
+      "document": {
+        "type": "Document",
+        "value": []
+      },
+      "signatureAuditEventsText": {
+        "type": "String",
+        "value": "None, Sent, Viewed, Signed, Rejected, Delegated, EmailBounced, Sealed"
+      },
+      "timers": {
+        "type": "Timers",
+        "value": []
+      },
+      "signatureAuditInfoXmlVariable": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Wait for\nSignature 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/wait_for_signature.svg#Dark"
+        },
+        "svg": {
+          "color": "#1b9d1d",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#1b9d1d"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WatermarkDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WatermarkDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "f70e1c6a-9535-409f-bae7-8d3c065b02bc",
+      "z": 2000098,
+      "name": {
+        "type": "String",
+        "value": "Watermark Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "sourceDocument": {
+        "type": "Document",
+        "value": []
+      },
+      "targetFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "documentName": {
+        "type": "String",
+        "value": ""
+      },
+      "watermarkPages": {
+        "type": "String",
+        "value": ""
+      },
+      "watermarkPosition": {
+        "type": "String",
+        "value": ""
+      },
+      "watermarkType": {
+        "type": "String",
+        "value": "text"
+      },
+      "watermarkAlign": {
+        "type": "String",
+        "value": "center"
+      },
+      "watermarkOpacity": {
+        "type": "String",
+        "value": ""
+      },
+      "watermarkPadding": {
+        "type": "String",
+        "value": ""
+      },
+      "watermarkRotation": {
+        "type": "String",
+        "value": ""
+      },
+      "resizeDirection": {
+        "type": "String",
+        "value": "None"
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "watermarkText": {
+        "type": "String",
+        "value": ""
+      },
+      "watermarkTextColor": {
+        "type": "String",
+        "value": "black"
+      },
+      "watermarkTextFont": {
+        "type": "String",
+        "value": "Helvetica-Bold"
+      },
+      "watermarkTextFontSize": {
+        "type": "Number",
+        "value": 14
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Watermark\nDocument 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WorkflowActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WorkflowActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "generic.svg#Dark",
+        "color": "#757575"
+      },
+      "id": "bced65f6-571e-41af-9bbc-59e0af70665c",
+      "z": 2000099,
+      "name": {
+        "type": "String",
+        "value": "Workflow 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "workflow": {
+        "type": "Definition",
+        "value": {}
+      },
+      "variables": {
+        "type": "Variable"
+      },
+      "parameterVariableName": {
+        "type": "Variable"
+      },
+      "waitForChildWorkflow": {
+        "type": "Bool",
+        "value": false
+      },
+      "outputs": {
+        "type": "Outputs",
+        "value": []
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Workflow 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/generic.svg#Dark"
+        },
+        "svg": {
+          "color": "#757575",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#757575"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "WriteTextDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "WriteTextDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "write_text_doc.svg#Dark",
+        "color": "#f7b618"
+      },
+      "id": "b25c1d9f-ce5c-4f65-bec1-696182535079",
+      "z": 2000100,
+      "name": {
+        "type": "String",
+        "value": "Write Text Document 2"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "textSourceType": {
+        "type": "String",
+        "value": "text"
+      },
+      "targetDocumentName": {
+        "type": "String",
+        "value": ""
+      },
+      "targetFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "outputXml": {
+        "type": "Variable"
+      },
+      "sourceText": {
+        "type": "String",
+        "value": ""
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "Write Text\nDocument 2",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/write_text_doc.svg#Dark"
+        },
+        "svg": {
+          "color": "#f7b618",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#f7b618"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    },
+    "XmlMergeDocumentActivity": {
+      "size": {
+        "width": 100,
+        "height": 100
+      },
+      "content": "",
+      "type": "springcm.Step",
+      "position": {
+        "x": 488,
+        "y": 401
+      },
+      "angle": 0,
+      "activityName": "XmlMergeDocumentActivity",
+      "group": "engineActivities",
+      "icon": {
+        "path": "xml_merge_doc.svg#Dark",
+        "color": "#29bdbe"
+      },
+      "id": "81dff79e-3f93-4d53-b591-04c077144f6c",
+      "z": 2000101,
+      "name": {
+        "type": "String",
+        "value": "XML Merge Document 1"
+      },
+      "stepDescription": {
+        "type": "String",
+        "value": ""
+      },
+      "documentName": {
+        "type": "String",
+        "value": ""
+      },
+      "dataSource": {
+        "type": "Variable"
+      },
+      "selectTemplate": {
+        "type": "Document",
+        "value": []
+      },
+      "targetFolder": {
+        "type": "Folder",
+        "value": []
+      },
+      "waitForPdf": {
+        "type": "Bool",
+        "value": false
+      },
+      "outputDocuments": {
+        "type": "Variable"
+      },
+      "errorState": false,
+      "attrs": {
+        ".steptext": {
+          "ref-y": ".66",
+          "y-alignment": "middle",
+          "text": "XML Merge\nDocument 1",
+          "lineHeight": "1.4em"
+        },
+        ".description": {
+          "opacity": 0,
+          "ref": ".step-container",
+          "ref-x": 0.5,
+          "ref-dy": 0
+        },
+        ".descriptionbox": {
+          "width": 0,
+          "height": 0,
+          "rx": 0,
+          "ry": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".descriptiontext": {
+          "text": ""
+        },
+        "use": {
+          "xlink:href": "/atlassupport/scripts/jointjs/svg/xml_merge_doc.svg#Dark"
+        },
+        "svg": {
+          "color": "#29bdbe",
+          "fill": "#fff"
+        },
+        "rect": {
+          "fill": "#29bdbe"
+        },
+        ".step-container": {
+          "data-error-state": false
+        }
+      }
+    }
+  },
+  "failures": []
+}

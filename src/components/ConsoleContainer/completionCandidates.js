@@ -110,7 +110,7 @@ export const getPipelinePropertyCandidates = (
                     args.length > 1 ? args.slice(1) : nodeProperties
                 );
             }
-            if (['create', 'duplicate', 'select', 'update', 'move'].includes(action)) {
+            if (['create', 'duplicate', 'select', 'update', 'patch', 'field', 'move'].includes(action)) {
                 return uniqueCandidates(nodeProperties);
             }
             if (action === 'delete') return uniqueCandidates(allProperties);
@@ -132,7 +132,7 @@ export const getPipelinePropertyCandidates = (
                     args.length > 1 ? args.slice(1) : linkProperties
                 );
             }
-            if (['create', 'delete', 'select', 'update'].includes(action)) {
+            if (['create', 'delete', 'select', 'update', 'patch'].includes(action)) {
                 return uniqueCandidates(linkProperties);
             }
             return [];
@@ -171,6 +171,12 @@ export const getPipelinePropertyCandidates = (
             return [];
         }
 
+        if (name === 'macro') {
+            if (action === 'list') return ['name', 'command'];
+            if (['create', 'delete'].includes(action)) return ['.'];
+            return [];
+        }
+
         if (name === 'workflow') {
             if (action === 'repair-start') {
                 return uniqueCandidates(nodeProperties);
@@ -196,14 +202,14 @@ export const getPipelinePropertyCandidates = (
 export const shouldCompleteNodeReference = (action, argumentIndex) => {
     if (['delete', 'select'].includes(action)) return argumentIndex >= 1;
     return (
-        ['duplicate', 'update', 'move', 'validate', 'trace'].includes(action) &&
+        ['duplicate', 'update', 'patch', 'move', 'validate', 'trace'].includes(action) &&
         argumentIndex === 1
     );
 };
 
 export const shouldCompleteLinkReference = (action, argumentIndex) => {
     if (action === 'delete') return argumentIndex >= 1;
-    return ['update', 'select'].includes(action) && argumentIndex === 1;
+    return ['update', 'patch', 'select'].includes(action) && argumentIndex === 1;
 };
 
 export const collectPropertyPaths = (

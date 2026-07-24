@@ -6,12 +6,29 @@ import {
     Input,
     Flex,
     IconButton,
+    Button,
+    Checkbox,
+    Field,
+    NativeSelect,
     Portal,
+    Text,
 } from '@chakra-ui/react';
 import { FiSettings } from 'react-icons/fi';
-import { varDataMapping } from './varData';
-import { useWorkflowActions } from '../../../contexts/NodeContext';
+import {
+    createDefinedVariableForType,
+    varDataMapping,
+    variableTypeOptions,
+} from './varData';
+import {
+    useWorkflowActions,
+    useWorkflowMetadata,
+} from '../../../contexts/NodeContext';
 import { toaster } from '../../ui/toaster';
+import {
+    flattenVariableSelections,
+    getVariableSerializedType,
+} from '../../../utils/variableSchema';
+import VariableSchemaEditor from './VariableSchemaEditor';
 
 const TreeItem = memo(
     ({
@@ -20,6 +37,7 @@ const TreeItem = memo(
         icon,
         optionsMenu,
         onDelete,
+        onEdit,
         onRename,
         deletable,
         isEditing,
@@ -104,6 +122,15 @@ const TreeItem = memo(
                                 <Menu.Positioner>
                                     <Menu.Content>
                                         <Menu.Item
+                                            value="edit"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                onEdit?.();
+                                            }}
+                                        >
+                                            Edit
+                                        </Menu.Item>
+                                        <Menu.Item
                                             value="delete"
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -155,10 +182,34 @@ TreeItem.displayName = 'TreeItem';
 
 const CollapsibleTree = ({ definedVariable }) => {
     const [isEditing, setIsEditing] = useState(false);
+    const [isEditingDetails, setIsEditingDetails] =
+        useState(false);
     const [newName, setNewName] = useState('');
+    const [description, setDescription] = useState(
+        definedVariable.value.description ?? ''
+    );
+    const [variableType, setVariableType] = useState(
+        definedVariable.value.displayType
+    );
+    const [isSecret, setIsSecret] = useState(
+        definedVariable.value.isSecret === true
+    );
+    const [schema, setSchema] = useState(() =>
+        structuredClone(definedVariable.value.schema || {})
+    );
+    const [iteratorPath, setIteratorPath] = useState(
+        definedVariable.value.path || ''
+    );
+    const [isIncomingContent, setIsIncomingContent] = useState(
+        definedVariable.value.isContent === true
+    );
     const inputRef = useRef(null); // Create a ref for the Input element
-    const { deleteDefinedVariable, renameDefinedVariable } =
-        useWorkflowActions();
+    const {
+        deleteDefinedVariable,
+        renameDefinedVariable,
+        updateDefinedVariable,
+    } = useWorkflowActions();
+    const { definedVariables } = useWorkflowMetadata();
 
     const icon = varDataMapping[definedVariable.value.displayType].icon;
 
@@ -186,6 +237,20 @@ const CollapsibleTree = ({ definedVariable }) => {
             inputRef.current?.focus();
         }
     }, [isEditing]);
+
+    const beginEditingDetails = useCallback(() => {
+        setDescription(definedVariable.value.description ?? '');
+        setVariableType(definedVariable.value.displayType);
+        setIsSecret(definedVariable.value.isSecret === true);
+        setSchema(
+            structuredClone(definedVariable.value.schema || {})
+        );
+        setIteratorPath(definedVariable.value.path || '');
+        setIsIncomingContent(
+            definedVariable.value.isContent === true
+        );
+        setIsEditingDetails(true);
+    }, [definedVariable]);
 
     // Function to handle variable deletion
     const handleDeleteVariable = useCallback(
@@ -236,6 +301,123 @@ const CollapsibleTree = ({ definedVariable }) => {
         [renameDefinedVariable]
     );
 
+    const handleSaveDetails = useCallback(() => {
+        const currentType = definedVariable.value.displayType;
+        let nextVariable =
+            variableType === currentType
+                ? {
+                      ...definedVariable,
+                      value: {
+                          ...definedVariable.value,
+                          description,
+                          isSecret:
+                              variableType === 'Text' &&
+                              isSecret === true,
+                      },
+                  }
+                : createDefinedVariableForType(variableType, {
+                      name: definedVariable.value.name,
+                      description,
+                      isSecret,
+                  });
+        if (!nextVariable) {
+            toaster.create({
+                title: 'Unable to edit variable',
+                description: 'Unsupported variable type.',
+                type: 'error',
+                duration: 5000,
+                closable: true,
+            });
+            return;
+        }
+        nextVariable = {
+            ...nextVariable,
+            type: getVariableSerializedType(variableType),
+            value: {
+                ...nextVariable.value,
+                ...(variableType === 'Iterator'
+                    ? { path: iteratorPath }
+                    : {}),
+                ...([
+                    'Document',
+                    'Folder',
+                    'CustomXml',
+                ].includes(variableType)
+                    ? { schema: structuredClone(schema) }
+                    : {}),
+            },
+        };
+        if (
+            ['Document', 'Folder', 'CustomXml'].includes(
+                variableType
+            )
+        ) {
+            nextVariable = {
+                ...nextVariable,
+                value: {
+                    ...nextVariable.value,
+                    ...(isIncomingContent
+                        ? {
+                              name: 'Params',
+                              displayName: 'Params',
+                              isContent: true,
+                              sortable: false,
+                              editable: true,
+                              editableValue: true,
+                          }
+                        : {
+                              isContent: false,
+                              sortable: true,
+                              editableValue: true,
+                          }),
+                },
+            };
+        }
+        const result = updateDefinedVariable(
+            definedVariable.value.name,
+            nextVariable
+        );
+        if (!result.ok) {
+            toaster.create({
+                title: 'Unable to edit variable',
+                description: result.error,
+                type: 'error',
+                duration: 5000,
+                closable: true,
+            });
+            return;
+        }
+        setIsEditingDetails(false);
+    }, [
+        definedVariable,
+        description,
+        isSecret,
+        isIncomingContent,
+        iteratorPath,
+        schema,
+        updateDefinedVariable,
+        variableType,
+    ]);
+
+    const incomingContentUsedElsewhere = (
+        definedVariables || []
+    ).some(
+        (variable) =>
+            variable.value.name !== definedVariable.value.name &&
+            variable.value.isContent === true
+    );
+    const iteratorSelections = flattenVariableSelections(
+        (definedVariables || []).filter((variable) =>
+            [
+                'Document',
+                'Folder',
+                'CustomXml',
+                'IdList',
+            ].includes(variable.value.displayType)
+        ),
+        { includeRoots: false, schemaOnly: true }
+    );
+
     const treeItemComponent = (
         <TreeItem
             key={`parent-${definedVariable.value.name}`}
@@ -243,6 +425,7 @@ const CollapsibleTree = ({ definedVariable }) => {
             childNodes={definedVariable.value.schema.nodes}
             icon={icon}
             onDelete={handleDeleteVariable}
+            onEdit={beginEditingDetails}
             onRename={handleRenameVariable}
             deletable={definedVariable.value.deletable}
             isEditing={isEditing}
@@ -342,6 +525,15 @@ const CollapsibleTree = ({ definedVariable }) => {
                                         <Menu.Positioner>
                                             <Menu.Content>
                                                 <Menu.Item
+                                                    value="edit"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        beginEditingDetails();
+                                                    }}
+                                                >
+                                                    Edit
+                                                </Menu.Item>
+                                                <Menu.Item
                                                     value="delete"
                                                     onClick={(e) => {
                                                         e.stopPropagation();
@@ -375,6 +567,165 @@ const CollapsibleTree = ({ definedVariable }) => {
                     </Accordion.Item>
                 )}
             </Accordion.Root>
+            {isEditingDetails && (
+                <Box
+                    bg="white"
+                    borderTopWidth="1px"
+                    borderColor="gray.100"
+                    px={3}
+                    py={3}
+                >
+                    <Field.Root mb={3}>
+                        <Field.Label>Description</Field.Label>
+                        <Input
+                            value={description}
+                            onChange={(event) =>
+                                setDescription(event.target.value)
+                            }
+                            placeholder="Describe this variable (optional)"
+                        />
+                    </Field.Root>
+                    <Field.Root mb={3}>
+                        <Field.Label>Type</Field.Label>
+                        <NativeSelect.Root width="100%">
+                            <NativeSelect.Field
+                                value={variableType}
+                                onChange={(event) => {
+                                    const nextType =
+                                        event.target.value;
+                                    setVariableType(nextType);
+                                    if (nextType !== 'Text') {
+                                        setIsSecret(false);
+                                    }
+                                }}
+                            >
+                                {variableTypeOptions.map(
+                                    ([type, label]) => (
+                                        <option
+                                            key={type}
+                                            value={type}
+                                        >
+                                            {label}
+                                        </option>
+                                    )
+                                )}
+                            </NativeSelect.Field>
+                            <NativeSelect.Indicator />
+                        </NativeSelect.Root>
+                    </Field.Root>
+                    <Checkbox.Root
+                        checked={isSecret}
+                        disabled={variableType !== 'Text'}
+                        onCheckedChange={({ checked }) =>
+                            setIsSecret(checked === true)
+                        }
+                        mb={3}
+                    >
+                        <Checkbox.HiddenInput />
+                        <Checkbox.Control />
+                        <Checkbox.Label>
+                            Do not display variable value
+                        </Checkbox.Label>
+                    </Checkbox.Root>
+                    {[
+                        'Document',
+                        'Folder',
+                        'CustomXml',
+                    ].includes(variableType) && (
+                        <Checkbox.Root
+                            checked={isIncomingContent}
+                            disabled={
+                                !isIncomingContent &&
+                                incomingContentUsedElsewhere
+                            }
+                            onCheckedChange={({ checked }) =>
+                                setIsIncomingContent(
+                                    checked === true
+                                )
+                            }
+                            mb={3}
+                        >
+                            <Checkbox.HiddenInput />
+                            <Checkbox.Control />
+                            <Checkbox.Label>
+                                Incoming content
+                            </Checkbox.Label>
+                        </Checkbox.Root>
+                    )}
+                    {variableType === 'Iterator' && (
+                        <Field.Root mb={3}>
+                            <Field.Label>
+                                Source schema path
+                            </Field.Label>
+                            <NativeSelect.Root width="100%">
+                                <NativeSelect.Field
+                                    value={iteratorPath}
+                                    onChange={(event) =>
+                                        setIteratorPath(
+                                            event.target.value
+                                        )
+                                    }
+                                >
+                                    <option value="" />
+                                    {iteratorSelections.map(
+                                        (selection) => (
+                                            <option
+                                                key={
+                                                    selection.value
+                                                }
+                                                value={
+                                                    selection.value
+                                                }
+                                            >
+                                                {selection.label}
+                                            </option>
+                                        )
+                                    )}
+                                </NativeSelect.Field>
+                                <NativeSelect.Indicator />
+                            </NativeSelect.Root>
+                        </Field.Root>
+                    )}
+                    {[
+                        'Document',
+                        'Folder',
+                        'CustomXml',
+                    ].includes(variableType) && (
+                        <Box mb={3}>
+                            <VariableSchemaEditor
+                                schema={schema}
+                                displayType={variableType}
+                                onSave={setSchema}
+                            />
+                        </Box>
+                    )}
+                    {variableType !==
+                        definedVariable.value.displayType && (
+                        <Text color="orange.600" fontSize="xs" mb={3}>
+                            Changing type replaces this variable&apos;s
+                            type-specific schema.
+                        </Text>
+                    )}
+                    <Flex gap={2}>
+                        <Button
+                            size="sm"
+                            colorPalette="blue"
+                            onClick={handleSaveDetails}
+                        >
+                            Save
+                        </Button>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                                setIsEditingDetails(false)
+                            }
+                        >
+                            Cancel
+                        </Button>
+                    </Flex>
+                </Box>
+            )}
         </>
     );
 };

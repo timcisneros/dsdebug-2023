@@ -7,9 +7,11 @@ import {
     getAliasValidationError,
     getHistoryNavigation,
     getProtectedPropertyMessage,
+    isPatchablePropertyValue,
     isUpdatablePropertyValue,
     parseFiniteNumberArgument,
     parsePropertyUpdateValue,
+    parseStructuredPatchValue,
     resolveResourceReference,
     resolveUniqueResourceReferences,
     shouldNavigateHistoryWithArrow,
@@ -159,6 +161,42 @@ test('only treats scalar JSON leaves as directly updatable', () => {
     assert.equal(isUpdatablePropertyValue({}), false);
     assert.equal(isUpdatablePropertyValue([]), false);
     assert.equal(isUpdatablePropertyValue(undefined), false);
+});
+
+test('parses structured patches without changing the target shape', () => {
+    assert.deepEqual(
+        parseStructuredPatchValue([{ name: 'one' }], '[{"name":"two"}]'),
+        { ok: true, value: [{ name: 'two' }] }
+    );
+    assert.deepEqual(
+        parseStructuredPatchValue({ enabled: false }, '{"enabled":true}'),
+        { ok: true, value: { enabled: true } }
+    );
+    assert.match(parseStructuredPatchValue([], '{}').error, /array shape/);
+    assert.match(parseStructuredPatchValue({}, '[]').error, /object shape/);
+    assert.match(parseStructuredPatchValue({}, '{').error, /valid JSON/);
+    assert.match(
+        parseStructuredPatchValue(
+            { type: 'Variable', value: [] },
+            '{"type":"Other","value":[]}'
+        ).error,
+        /\.value/
+    );
+    assert.match(
+        parseStructuredPatchValue('text', '"other"').error,
+        /object or array/
+    );
+});
+
+test('only treats non-wrapper objects and arrays as patchable', () => {
+    assert.equal(isPatchablePropertyValue([]), true);
+    assert.equal(isPatchablePropertyValue({ enabled: true }), true);
+    assert.equal(
+        isPatchablePropertyValue({ type: 'String', value: 'name' }),
+        false
+    );
+    assert.equal(isPatchablePropertyValue(null), false);
+    assert.equal(isPatchablePropertyValue('text'), false);
 });
 
 test('protects identity and structural properties from generic updates', () => {

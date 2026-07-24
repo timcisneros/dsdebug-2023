@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
     getActiveSelectedEdgeId,
     getActiveSelectedNodeIds,
+    inheritDefinedVariableMetadata,
     updateWorkflowNameInData,
 } from '../src/utils/workflowSynchronization.js';
 
@@ -42,4 +43,52 @@ test('selection derives only active items of the requested resource type', () =>
     assert.equal(getActiveSelectedNodeIds(['missing'], cellsById), null);
     assert.equal(getActiveSelectedEdgeId('link', cellsById), 'link');
     assert.equal(getActiveSelectedEdgeId('node', cellsById), null);
+});
+
+test('new variables inherit versioned secret metadata without changing legacy workflows', () => {
+    const newVariable = {
+        type: 'String',
+        value: {
+            name: 'NewValue',
+            displayType: 'Text',
+        },
+    };
+    const modernVariables = [
+        {
+            type: 'String',
+            value: {
+                name: 'Existing',
+                displayType: 'Text',
+                isSecret: false,
+            },
+        },
+    ];
+
+    assert.deepEqual(
+        inheritDefinedVariableMetadata(newVariable, modernVariables),
+        {
+            type: 'String',
+            value: {
+                name: 'NewValue',
+                displayType: 'Text',
+                isSecret: false,
+            },
+        }
+    );
+    assert.equal(inheritDefinedVariableMetadata(newVariable, []), newVariable);
+
+    const explicitSecretVariable = {
+        ...newVariable,
+        value: {
+            ...newVariable.value,
+            isSecret: true,
+        },
+    };
+    assert.equal(
+        inheritDefinedVariableMetadata(
+            explicitSecretVariable,
+            modernVariables
+        ),
+        explicitSecretVariable
+    );
 });

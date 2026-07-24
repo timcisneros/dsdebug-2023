@@ -1,3 +1,15 @@
+import { stepFieldDefaultMapping } from '../SidePanel/Steps/StepData.js';
+import {
+    getFieldControl,
+    getFieldEvidence,
+    resolveFieldSchema,
+} from './FieldControls.js';
+import { getOfficialFieldBehaviorEvidence } from './OfficialActivityReference.js';
+import {
+    getClmContractActivityNames,
+    mergeClmContractFields,
+} from '../../utils/clmEditorContracts.js';
+
 const baseDisplayNameMapping = {
     StartActivity: [
         {
@@ -10,7 +22,8 @@ const baseDisplayNameMapping = {
         {
             path: 'data.sendNotification.value',
             config: {
-                displayName: 'Send Notification',
+                displayName:
+                    'Send a notification when workflow encounters an error',
                 type: 'Bool',
             },
         },
@@ -28,7 +41,7 @@ const baseDisplayNameMapping = {
         {
             path: 'data.trackActivity.value',
             config: {
-                displayName: 'Track Activity',
+                displayName: 'Track and record workflow activity',
                 type: 'Bool',
             },
         },
@@ -451,6 +464,7 @@ const baseDisplayNameMapping = {
                 displayName: 'Open-in Behavior',
                 type: 'String',
                 required: true,
+                editorVisible: false,
                 dependsOn: {
                     path: 'data.addCustomAction',
                     value: true,
@@ -2719,6 +2733,7 @@ const baseDisplayNameMapping = {
             path: 'data.reminderName.value',
             config: {
                 displayName: 'Reminder Name',
+                type: 'String',
                 required: true,
             },
         },
@@ -2788,21 +2803,12 @@ const baseDisplayNameMapping = {
             },
         },
         {
-            path: 'data.updateValues.value.*.inputName',
+            path: 'data.updateValues.value',
             config: {
-                displayName: 'Target Identifier',
-                type: 'String',
-                dependsOn: {
-                    path: 'data.entityType',
-                    value: 'variable',
-                },
-            },
-        },
-        {
-            path: 'data.updateValues.value.*.inputValue',
-            config: {
-                displayName: 'Value',
-                type: 'String',
+                displayName: 'Update Values',
+                type: 'Structured',
+                kind: 'InputUpdates',
+                schemaType: 'InputUpdate',
                 dependsOn: {
                     path: 'data.entityType',
                     value: 'variable',
@@ -4957,6 +4963,14 @@ const baseDisplayNameMapping = {
                 required: true,
             },
         },
+        {
+            path: 'data.color.value',
+            config: {
+                displayName: 'Frame Color',
+                type: 'Color',
+                schemaType: 'String',
+            },
+        },
     ],
     HttpClientActivity: [
         {
@@ -5085,7 +5099,8 @@ const baseDisplayNameMapping = {
             path: 'data.webServiceDetails.value',
             config: {
                 displayName: 'Web Service',
-                type: 'String',
+                type: 'Structured',
+                schemaType: 'WebServiceDetail',
                 required: true,
             },
         },
@@ -5815,6 +5830,7 @@ const baseDisplayNameMapping = {
             config: {
                 displayName: null,
                 type: 'Radio',
+                required: true,
                 choices: [
                     {
                         displayName: 'Documents',
@@ -5830,9 +5846,13 @@ const baseDisplayNameMapping = {
         {
             path: 'data.esignatureDocuments.value',
             config: {
-                displayName: 'DS Templates',
+                displayName: 'Documents and Templates',
                 type: 'String',
                 required: true,
+                dependsOn: {
+                    path: 'data.useDSTemplates',
+                    value: 'esignatureDocuments',
+                },
             },
         },
         {
@@ -6231,6 +6251,7 @@ const baseDisplayNameMapping = {
             config: {
                 displayName: null,
                 type: 'Radio',
+                required: true,
                 choices: [
                     {
                         displayName: 'Configuration Document',
@@ -6276,6 +6297,7 @@ const baseDisplayNameMapping = {
             config: {
                 displayName: 'Document Generation Form',
                 type: 'String',
+                schemaType: 'DocLauncherForm',
                 required: true,
                 dependsOn: {
                     path: 'data.configurationType',
@@ -7034,6 +7056,7 @@ const baseDisplayNameMapping = {
             config: {
                 displayName: null,
                 type: 'Radio',
+                required: true,
                 choices: [
                     {
                         displayName: 'Documents',
@@ -7754,6 +7777,40 @@ const baseDisplayNameMapping = {
         //     },
         // },
     ],
+    UseNavigatorAIActivity: [
+        {
+            path: 'data.name.value',
+            config: {
+                displayName: 'Step Name',
+                type: 'String',
+                required: true,
+            },
+        },
+        {
+            path: 'data.stepDescription.value',
+            config: {
+                displayName: 'Step Description',
+                type: 'String',
+            },
+        },
+        {
+            path: 'data.document.value',
+            config: {
+                displayName: 'Document',
+                type: 'Document',
+                required: true,
+            },
+        },
+        {
+            path: 'data.outputXml.value',
+            config: {
+                displayName: 'Output',
+                type: 'Variable',
+                required: true,
+                isArray: false,
+            },
+        },
+    ],
     WaitForExternalReviewActivity: [
         {
             path: 'data.name.value',
@@ -7871,6 +7928,10 @@ const baseDisplayNameMapping = {
                 displayName: 'Sender',
                 type: 'Variable',
                 required: true,
+                dependsOn: {
+                    path: 'data.waitType',
+                    value: 'document',
+                },
             },
         },
         {
@@ -7879,6 +7940,10 @@ const baseDisplayNameMapping = {
                 displayName: 'Document',
                 type: 'Variable',
                 required: true,
+                dependsOn: {
+                    path: 'data.waitType',
+                    value: 'document',
+                },
             },
         },
         {
@@ -8247,87 +8312,6 @@ const baseDisplayNameMapping = {
             },
         },
         {
-            path: 'data.selectConfigurationDocument.value',
-            config: {
-                displayName: 'Select a Configuration Document?',
-                type: 'Bool',
-                dependsOn: {
-                    path: 'data.textSourceType',
-                    value: 'variable',
-                },
-            },
-        },
-        {
-            path: 'data.configurationType.value',
-            config: {
-                displayName: null,
-                type: 'Radio',
-                choices: [
-                    {
-                        displayName: 'Configuration Document',
-                        value: 'document',
-                    },
-                    {
-                        displayName: 'Configuration Variable',
-                        value: 'variable',
-                    },
-                ],
-                required: true,
-                dependsOn: [
-                    {
-                        path: 'data.textSourceType',
-                        value: 'variable',
-                    },
-                    {
-                        path: 'data.selectConfigurationDocument',
-                        value: true,
-                    },
-                ],
-            },
-        },
-        {
-            path: 'data.etlConfigDocument.value',
-            config: {
-                displayName: 'Document',
-                type: 'Variable',
-                dependsOn: [
-                    {
-                        path: 'data.textSourceType',
-                        value: 'variable',
-                    },
-                    {
-                        path: 'data.selectConfigurationDocument',
-                        value: true,
-                    },
-                    {
-                        path: 'data.configurationType',
-                        value: 'document',
-                    },
-                ],
-            },
-        },
-        {
-            path: 'data.etlConfigXmlVariable.value',
-            config: {
-                displayName: 'Variable',
-                type: 'Variable',
-                dependsOn: [
-                    {
-                        path: 'data.textSourceType',
-                        value: 'variable',
-                    },
-                    {
-                        path: 'data.selectConfigurationDocument',
-                        value: true,
-                    },
-                    {
-                        path: 'data.configurationType',
-                        value: 'variable',
-                    },
-                ],
-            },
-        },
-        {
             path: 'data.outputXml.value',
             config: {
                 displayName: 'Output',
@@ -8430,6 +8414,7 @@ const structuredField = (path, displayName, kind, required = false) => ({
         kind,
         schemaType: {
             VariableUpdates: 'VariableUpdate',
+            ParentVariableUpdates: 'VariableUpdate',
             InputUpdates: 'InputUpdate',
             MetadataUpdates: 'MetadataUpdate',
             Outputs: 'Outputs',
@@ -8453,6 +8438,7 @@ const timersField = structuredField(
 );
 
 const timeoutActivities = new Set([
+    'ApproveDocumentsActivity',
     'ChoiceActivity',
     'ChooseDocumentsActivity',
     'ChooseUsersActivity',
@@ -8491,7 +8477,95 @@ const timersActivities = new Set([
     'WaitForSignatureActivity',
 ]);
 
+const getTimerOptions = (activityName, property) => {
+    const isReminder = property === 'timers';
+    const isDelay = activityName === 'SimpleDelayActivity';
+    return {
+        allowAdd: isReminder,
+        calendar:
+            property === 'timeout' &&
+            activityName !== 'WaitForSignal',
+        recurring: isReminder && !isDelay,
+        showOutput: isReminder,
+        outputDefault: isDelay
+            ? ''
+            : isReminder
+              ? 'Reminder {0}'
+              : 'Timeout - Action',
+    };
+};
+
+const cancellationActivities = new Set([
+    'ApproveDocumentsActivity',
+    'ChoiceActivity',
+    'EditDocumentsActivity',
+    'DataReviewActivity',
+    'ReviewAndSendForExternalReviewActivity',
+    'ReviewAndSendForSignatureActivity',
+    'RoutingActivity',
+]);
+
+const cancellationFields = [
+    {
+        path: 'data.enableStepCancellation.value',
+        config: {
+            displayName: 'Enable Step Cancellation',
+            type: 'Bool',
+            schemaType: 'Bool',
+        },
+    },
+    {
+        path: 'data.enableUserStepCancellation.value',
+        config: {
+            displayName:
+                'Allow additional users or task groups to cancel workflow step',
+            type: 'Bool',
+            schemaType: 'Bool',
+            dependsOn: {
+                path: 'data.enableStepCancellation',
+                value: true,
+            },
+        },
+    },
+];
+
 const additionalFields = {
+    StartActivity: [
+        {
+            path: 'data.displayName.value',
+            config: {
+                displayName: 'Display Name',
+                type: 'String',
+                schemaType: 'String',
+            },
+        },
+        {
+            path: 'data.daysTillPurgeOnSuccess.value',
+            config: {
+                displayName: 'Days Until Purge After Success',
+                type: 'Number',
+                schemaType: 'Number',
+            },
+        },
+        {
+            path: 'data.daysTillPurgeOnFailure.value',
+            config: {
+                displayName: 'Days Until Purge After Failure',
+                type: 'Number',
+                schemaType: 'Number',
+            },
+        },
+    ],
+    CreateDocumentActivity: [
+        {
+            path: 'data.path.value',
+            config: {
+                displayName: 'Path',
+                type: 'String',
+                schemaType: 'String',
+            },
+        },
+    ],
     DecisionActivity: [
         structuredField(
             'data.decisions.value',
@@ -8519,6 +8593,25 @@ const additionalFields = {
         ),
     ],
     UpdateDocumentMetadataActivity: [
+        {
+            path: 'data.entityType.value',
+            config: {
+                displayName: 'Metadata Input',
+                type: 'Radio',
+                schemaType: 'String',
+                choices: [
+                    {
+                        displayName: 'Select Attributes',
+                        value: 'accordion',
+                    },
+                    {
+                        displayName: 'Use XML Variable',
+                        value: 'xml',
+                    },
+                ],
+                required: true,
+            },
+        },
         structuredField(
             'data.metadata.value',
             'Metadata Values',
@@ -8527,6 +8620,25 @@ const additionalFields = {
         ),
     ],
     UpdateFolderMetadataActivity: [
+        {
+            path: 'data.entityType.value',
+            config: {
+                displayName: 'Metadata Input',
+                type: 'Radio',
+                schemaType: 'String',
+                choices: [
+                    {
+                        displayName: 'Select Attributes',
+                        value: 'accordion',
+                    },
+                    {
+                        displayName: 'Use XML Variable',
+                        value: 'xml',
+                    },
+                ],
+                required: true,
+            },
+        },
         structuredField(
             'data.metadata.value',
             'Metadata Values',
@@ -8563,7 +8675,7 @@ const additionalFields = {
         structuredField(
             'data.variableUpdates.value',
             'Variable Updates',
-            'VariableUpdates',
+            'ParentVariableUpdates',
             true
         ),
     ],
@@ -8583,6 +8695,38 @@ const additionalFields = {
             true
         ),
     ],
+    WaitForSignatureActivity: [
+        {
+            path: 'data.waitType.value',
+            config: {
+                displayName: 'Wait For',
+                type: 'Radio',
+                schemaType: 'String',
+                choices: [
+                    {
+                        displayName: 'Document',
+                        value: 'document',
+                    },
+                    {
+                        displayName: 'Envelope ID',
+                        value: 'envelopeId',
+                    },
+                ],
+            },
+        },
+        {
+            path: 'data.envelopeId.value',
+            config: {
+                displayName: 'Envelope ID',
+                type: 'Variable',
+                schemaType: 'Variable',
+                dependsOn: {
+                    path: 'data.waitType',
+                    value: 'envelopeId',
+                },
+            },
+        },
+    ],
     DataReviewActivity: [
         {
             path: 'data.requiredCompletion.value',
@@ -8600,6 +8744,14 @@ const additionalFields = {
                 displayName: 'Required Completions',
                 type: 'Number',
                 required: true,
+            },
+        },
+        {
+            path: 'data.outputFolders.value',
+            config: {
+                displayName: 'Output Folder',
+                type: 'Variable',
+                schemaType: 'Variable',
             },
         },
     ],
@@ -8623,6 +8775,14 @@ const additionalFields = {
                     path: 'data.useDSTemplates',
                     value: 'document',
                 },
+            },
+        },
+        {
+            path: 'data.recipientTabInfo.value',
+            config: {
+                displayName: 'Recipient Tab Information',
+                type: 'Variable',
+                schemaType: 'Variable',
             },
         },
     ],
@@ -8690,66 +8850,63 @@ const fieldTypeOverrides = new Map([
     ['data.watermarkOpacity.value', 'Number'],
     ['data.watermarkPadding.value', 'Number'],
     ['data.watermarkRotation.value', 'Number'],
+    ['data.splitXml.value', 'Variable'],
     ['data.url.value', 'Url'],
     ['data.customActionButtonURL.value', 'Url'],
 ]);
 
 const fieldConfigOverrides = {
+    'data.outputs.value': {
+        type: 'Structured',
+        kind: 'Outputs',
+    },
+    'data.options.value': {
+        type: 'Structured',
+        kind: 'StringCollection',
+    },
+    'data.expirationDays.value': {
+        schemaType: 'String',
+    },
     'data.method.value': {
         type: 'Choice',
         choices: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].map(
             (method) => ({ displayName: method, value: method })
         ),
     },
-};
-
-const schemaTypeByProperty = {
-    assignedWorkerPools: 'Participant',
-    assignedWorkerPoolUsers: 'Participant',
-    configXmlVariable: 'Variable',
-    dataSource: 'Variable',
-    docLauncherForm: 'Document',
-    esignatureDocuments: 'Document',
-    etlConfigDocument: 'Document',
-    etlConfigXmlVariable: 'Variable',
-    folder: 'Folder',
-    includeAttributes: 'Bool',
-    includeComments: 'Bool',
-    outputDocuments: 'Variable',
-    outputFolders: 'Variable',
-    resultDocumentFolderProperty: 'Folder',
-    saveAsPdf: 'Bool',
-    securityVariable: 'Variable',
-    selectConfigurationDocument: 'Bool',
-    sourceXml: 'Variable',
-    sourceXmlVariable: 'Variable',
-    splitXml: 'Variable',
-    watermarkImageDocument: 'Document',
-    watchers: 'Participant',
-    xmlToJsonDocument: 'Document',
-};
-
-const inferSchemaType = (field) => {
-    const property = field.path?.replace(/^data\./, '').split('.')[0];
-    if (schemaTypeByProperty[property]) return schemaTypeByProperty[property];
-    if (field.config.type === 'Bool') return 'Bool';
-    if (field.config.type === 'Number') return 'Number';
-    if (field.config.type === 'Variable') return 'Variable';
-    return 'String';
+    'data.bcclink.value': {
+        type: 'String',
+    },
+    'data.cclink.value': {
+        type: 'String',
+    },
 };
 
 export const displayNameMapping = Object.fromEntries(
     [...new Set([
         ...Object.keys(baseDisplayNameMapping),
         ...Object.keys(additionalFields),
+        ...getClmContractActivityNames(),
     ])].map((activityName) => {
-        const fields = baseDisplayNameMapping[activityName] || [];
-        const activityFields = [
+        const fields = (
+            baseDisplayNameMapping[activityName] || []
+        ).filter(
+            (field) =>
+                !(
+                    activityName === 'ApproveDocumentsActivity' &&
+                    field.path.startsWith(
+                        'data.timeout.value.*.'
+                    )
+                )
+        );
+        const activityFields = mergeClmContractFields(activityName, [
             ...fields,
             ...(additionalFields[activityName] || []),
             ...(timeoutActivities.has(activityName) ? [timeoutField] : []),
             ...(timersActivities.has(activityName) ? [timersField] : []),
-        ];
+            ...(cancellationActivities.has(activityName)
+                ? cancellationFields
+                : []),
+        ]);
         return [
             activityName,
             activityFields.map((field) => {
@@ -8765,18 +8922,96 @@ export const displayNameMapping = Object.fromEntries(
                 const overriddenType = fieldTypeOverrides.get(
                     normalizedField.path
                 );
+                const property = normalizedField.path
+                    ?.replace(/^data\./, '')
+                    .split('.')[0];
+                const serializedField =
+                    stepFieldDefaultMapping[activityName]?.type?.[
+                        property
+                    ];
+                const isBaseline =
+                    serializedField !== undefined;
+                const baseConfig = {
+                    ...normalizedField.config,
+                    ...(fieldConfigOverrides[normalizedField.path] || {}),
+                    ...(overriddenType &&
+                    ![
+                        'springcm-dropdown',
+                        'springcm-dropdown-dynamic-options',
+                        'springcm-radio-group',
+                    ].includes(
+                        normalizedField.config.officialControlType
+                    )
+                        ? { type: overriddenType }
+                        : {}),
+                };
+                const provisionalControl =
+                    baseConfig.control ||
+                    getFieldControl(activityName, {
+                        ...normalizedField,
+                        config: baseConfig,
+                    });
+                const schema = resolveFieldSchema({
+                    serializedField,
+                    config: baseConfig,
+                    control: provisionalControl,
+                });
+                const control =
+                    provisionalControl.kind === 'tenantCatalog'
+                        ? {
+                              ...provisionalControl,
+                              schemaType: schema.schemaType,
+                          }
+                        : provisionalControl;
+                const normalizedConfig = {
+                    ...baseConfig,
+                    schemaType: schema.schemaType,
+                    control,
+                    ...(baseConfig.kind === 'Timers'
+                        ? {
+                              timerOptions: getTimerOptions(
+                                  activityName,
+                                  property
+                              ),
+                          }
+                        : {}),
+                };
                 return {
                     ...normalizedField,
                     config: {
-                        ...normalizedField.config,
-                        ...(fieldConfigOverrides[normalizedField.path] || {}),
-                        ...(overriddenType ? { type: overriddenType } : {}),
-                        schemaType:
-                            normalizedField.config.schemaType ||
-                            inferSchemaType(normalizedField),
+                        ...normalizedConfig,
+                        serialization: {
+                            schemaType: schema.schemaType,
+                            presence: isBaseline
+                                ? 'baseline'
+                                : 'optional',
+                            cardinality:
+                                normalizedConfig.isArray ||
+                                Array.isArray(serializedField?.value)
+                                    ? 'many'
+                                    : 'one',
+                        },
+                        evidence:
+                            normalizedConfig.evidence ||
+                            {
+                                ...getFieldEvidence(
+                                    activityName,
+                                    normalizedField,
+                                    isBaseline
+                                ),
+                                behavior:
+                                    getOfficialFieldBehaviorEvidence(
+                                        activityName,
+                                        property
+                                    ),
+                                schemaSource: schema.source,
+                                schemaVerified: schema.verified,
+                            },
                     },
                 };
             }),
         ];
     })
 );
+
+export const activityFieldManifest = displayNameMapping;

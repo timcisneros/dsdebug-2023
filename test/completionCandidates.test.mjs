@@ -44,6 +44,8 @@ test('offers node references only in arguments that accept them', () => {
     assert.equal(shouldCompleteNodeReference('move', 2), false);
     assert.equal(shouldCompleteNodeReference('duplicate', 1), true);
     assert.equal(shouldCompleteNodeReference('duplicate', 2), false);
+    assert.equal(shouldCompleteNodeReference('patch', 1), true);
+    assert.equal(shouldCompleteNodeReference('patch', 2), false);
     assert.equal(shouldCompleteNodeReference('validate', 1), true);
     assert.equal(shouldCompleteNodeReference('validate', 2), false);
     assert.equal(shouldCompleteNodeReference('trace', 1), true);
@@ -57,6 +59,8 @@ test('offers link references only in arguments that accept them', () => {
     assert.equal(shouldCompleteLinkReference('select', 2), false);
     assert.equal(shouldCompleteLinkReference('update', 1), true);
     assert.equal(shouldCompleteLinkReference('update', 2), false);
+    assert.equal(shouldCompleteLinkReference('patch', 1), true);
+    assert.equal(shouldCompleteLinkReference('patch', 2), false);
     assert.equal(shouldCompleteLinkReference('delete', 3), true);
 });
 
@@ -216,5 +220,20 @@ test('includes active state in alias list output properties', () => {
             { name: 'alias', args: ['list'] },
         ]),
         ['id', 'name', 'active']
+    );
+});
+
+test('describes macro management output properties', () => {
+    assert.deepEqual(
+        getPipelinePropertyCandidates([
+            { name: 'macro', args: ['list'] },
+        ]),
+        ['name', 'command']
+    );
+    assert.deepEqual(
+        getPipelinePropertyCandidates([
+            { name: 'macro', args: ['create', 'saved', 'node list'] },
+        ]),
+        ['.']
     );
 });

@@ -12,7 +12,11 @@ import {
     Text,
 } from '@chakra-ui/react';
 import { FiSearch } from 'react-icons/fi';
-import { varDataMapping } from './Variables/varData';
+import {
+    createDefinedVariableForType,
+    varDataMapping,
+    variableTypeOptions,
+} from './Variables/varData';
 import { useWorkflowActions } from '../../contexts/NodeContext';
 import SvgIcon from '../ui/SvgIcon';
 
@@ -87,26 +91,22 @@ const Search = ({ definedVariables }) => {
                         setError('Variable already exists.'); // Display an error message if the variable already exists
                         return; // Return early to prevent further execution
                     } else {
-                        const newVariable = {
-                            type: varDataMapping[variableType].value.type,
-                            value: {
-                                name: searchTerm,
-                                displayName: searchTerm,
-                                displayType: variableType,
-                                ...varDataMapping[variableType].value.value,
-                            },
-                        };
+                        const newVariable =
+                            createDefinedVariableForType(
+                                variableType,
+                                { name: searchTerm }
+                            );
 
-                        console.log(
-                            'dsdebug-log',
-                            '- Variable Created:',
-                            newVariable
-                        );
                         const result = createDefinedVariable(newVariable);
                         if (!result.ok) {
                             setError(result.error);
                             return;
                         }
+                        console.log(
+                            'dsdebug-log',
+                            '- Variable Created:',
+                            result.variable
+                        );
 
                         setSearchTerm('');
                         setError('');
@@ -127,18 +127,6 @@ const Search = ({ definedVariables }) => {
         }
     };
 
-    const variableTypes = [
-        ['Actor', 'Actor'],
-        ['CustomXml', 'Custom XML'],
-        ['Date', 'Date'],
-        ['Document', 'Document'],
-        ['Folder', 'Folder'],
-        ['IdList', 'ID List'],
-        ['Iterator', 'Iterator'],
-        ['Number', 'Number'],
-        ['Text', 'Text'],
-    ];
-
     const variableTypeMenu = definedVariables ? (
         <Menu.Root>
             <Menu.Trigger asChild>
@@ -154,7 +142,7 @@ const Search = ({ definedVariables }) => {
             <Portal>
                 <Menu.Positioner>
                     <Menu.Content>
-                        {variableTypes.map(([type, label]) => (
+                        {variableTypeOptions.map(([type, label]) => (
                             <Menu.Item
                                 key={type}
                                 value={type}

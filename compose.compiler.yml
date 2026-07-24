@@ -1,0 +1,10 @@
+services:
+  clm-expression-compiler:
+    build:
+      context: ./services/clm-expression-compiler
+    environment:
+      DSDEBUG_COMPILER_TOKEN: ${DSDEBUG_CLM_EXPRESSION_TOKEN:-}
+    ports:
+      - "127.0.0.1:5055:5055"
+    restart: unless-stopped
+

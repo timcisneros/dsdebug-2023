@@ -746,9 +746,18 @@ const WorkflowDiagram = () => {
 
                     // Add a new StepNode to the nodes state
                     const nodeId = generateId();
+                    const nextZ =
+                        data.cells.reduce(
+                            (maximum, cell) =>
+                                Number.isFinite(cell.z)
+                                    ? Math.max(maximum, cell.z)
+                                    : maximum,
+                            2000000
+                        ) + 1;
                     const newNode = {
                         ...stepDefinition,
                         id: nodeId,
+                        z: nextZ,
                         size: { width: 100, height: 100 },
                         position,
                         name: {

@@ -71,6 +71,48 @@ export const parsePropertyUpdateValue = (currentValue, rawValue) => {
 export const isUpdatablePropertyValue = (value) =>
     ['string', 'number', 'boolean'].includes(typeof value);
 
+export const isPatchablePropertyValue = (value) =>
+    value !== null &&
+    typeof value === 'object' &&
+    !(typeof value.type === 'string' && Object.hasOwn(value, 'value'));
+
+export const parseStructuredPatchValue = (currentValue, rawValue) => {
+    if (!isPatchablePropertyValue(currentValue)) {
+        return {
+            ok: false,
+            error:
+                currentValue &&
+                typeof currentValue === 'object' &&
+                typeof currentValue.type === 'string' &&
+                Object.hasOwn(currentValue, 'value')
+                    ? "Patch the wrapper's '.value' property instead."
+                    : 'Only existing object or array properties can be patched.',
+        };
+    }
+
+    let value;
+    try {
+        value = JSON.parse(rawValue);
+    } catch {
+        return { ok: false, error: 'The patch value must be valid JSON.' };
+    }
+
+    const currentIsArray = Array.isArray(currentValue);
+    const nextIsArray = Array.isArray(value);
+    if (
+        currentIsArray !== nextIsArray ||
+        (!currentIsArray &&
+            (value === null || typeof value !== 'object'))
+    ) {
+        return {
+            ok: false,
+            error: `The patch must preserve the property's ${currentIsArray ? 'array' : 'object'} shape.`,
+        };
+    }
+
+    return { ok: true, value };
+};
+
 export const getAliasValidationError = ({ alias, aliases, itemIds }) => {
     if (Object.hasOwn(aliases, alias)) {
         return `Alias '${alias}' already exists.`;

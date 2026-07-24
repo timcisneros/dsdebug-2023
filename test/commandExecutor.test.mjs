@@ -75,3 +75,79 @@ test('makes each command status visible to the next command in a sequence', asyn
     assert.equal(observedStatus, 1);
     assert.equal(status, 0);
 });
+
+test('resolves dynamic standalone commands without breaking conditional groups', async () => {
+    let macroBodyRan = false;
+    const registry = new Map([
+        ['false', { execute: () => ({ ok: false }) }],
+        [
+            'mark',
+            {
+                execute: () => {
+                    macroBodyRan = true;
+                    return { ok: true };
+                },
+            },
+        ],
+    ]);
+    let options;
+    const resolveCommand = (name) =>
+        name === 'saved'
+            ? {
+                  name,
+                  standaloneOnly: true,
+                  execute: () =>
+                      executeParsedCommands({
+                          ...options,
+                          parsedCommands: parseCommandLine('false || mark'),
+                      }).then((status) => ({ ok: status === 0 })),
+              }
+            : undefined;
+    options = {
+        commandRegistry: registry,
+        executeCommand: (command, args) => command.execute(...args),
+        onError: () => {},
+        onStatus: () => {},
+        resolveCommand,
+        setOutputSuppressed: () => {},
+        throwIfAborted: () => {},
+    };
+
+    await executeParsedCommands({
+        ...options,
+        parsedCommands: parseCommandLine('false && saved'),
+    });
+
+    assert.equal(macroBodyRan, false);
+});
+
+test('rejects standalone-only dynamic commands in pipelines', async () => {
+    let macroRan = false;
+    const errors = [];
+    const status = await executeParsedCommands({
+        commandRegistry: new Map([
+            ['count', { acceptsStructuredInput: true, execute: () => 0 }],
+        ]),
+        executeCommand: (command, args) => command.execute(...args),
+        onError: (message) => errors.push(message),
+        onStatus: () => {},
+        parsedCommands: parseCommandLine('saved | count'),
+        resolveCommand: (name) =>
+            name === 'saved'
+                ? {
+                      name,
+                      standaloneOnly: true,
+                      execute: () => {
+                          macroRan = true;
+                          return { ok: true };
+                      },
+                  }
+                : undefined,
+        setOutputSuppressed: () => {},
+        throwIfAborted: () => {},
+    });
+
+    assert.equal(macroRan, false);
+    assert.match(errors[0], /cannot be used in a pipeline/);
+    assert.equal(status, 0);
+});

@@ -472,3 +472,59 @@ export const varDataMapping = {
     Text: { icon: textSvg, value: textVar },
     // Add other displayType-SVG pairs as needed
 };
+
+const regenerateSchemaGuids = (value) => {
+    if (Array.isArray(value)) {
+        return value.map(regenerateSchemaGuids);
+    }
+    if (!value || typeof value !== 'object') return value;
+
+    return Object.fromEntries(
+        Object.entries(value).map(([key, child]) => [
+            key,
+            key === 'guid'
+                ? crypto.randomUUID()
+                : regenerateSchemaGuids(child),
+        ])
+    );
+};
+
+export const variableTypeOptions = [
+    ['Actor', 'Actor'],
+    ['CustomXml', 'Custom XML'],
+    ['Date', 'Date'],
+    ['Document', 'Document'],
+    ['Folder', 'Folder'],
+    ['IdList', 'ID List'],
+    ['Iterator', 'Iterator'],
+    ['Number', 'Number'],
+    ['Text', 'Text'],
+];
+
+export const createDefinedVariableForType = (
+    displayType,
+    {
+        name,
+        description = '',
+        isSecret = false,
+    }
+) => {
+    const template = varDataMapping[displayType]?.value;
+    if (!template) return null;
+
+    const clonedTemplate = regenerateSchemaGuids(
+        structuredClone(template)
+    );
+    return {
+        type: clonedTemplate.type,
+        value: {
+            name,
+            displayName: name,
+            description,
+            displayType,
+            ...clonedTemplate.value,
+            isSecret:
+                displayType === 'Text' ? isSecret === true : false,
+        },
+    };
+};

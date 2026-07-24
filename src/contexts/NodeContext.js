@@ -21,6 +21,7 @@ import {
 import {
     getActiveSelectedEdgeId,
     getActiveSelectedNodeIds,
+    inheritDefinedVariableMetadata,
     updateWorkflowNameInData,
 } from '../utils/workflowSynchronization';
 
@@ -293,6 +294,10 @@ export const NodeProvider = ({ children }) => {
                 return { ok: false, error: 'Variable already exists.' };
             }
 
+            const variableToCreate = inheritDefinedVariableMetadata(
+                newVariable,
+                currentVariables
+            );
             variableRenamesRef.current.delete(variableName);
             updateDefinedVariables((variables) =>
                 variables.some(
@@ -301,9 +306,9 @@ export const NodeProvider = ({ children }) => {
                         variableName.toLowerCase()
                 )
                     ? variables
-                    : [...variables, newVariable]
+                    : [...variables, variableToCreate]
             );
-            return { ok: true };
+            return { ok: true, variable: variableToCreate };
         },
         [updateDefinedVariables]
     );
@@ -393,6 +398,124 @@ export const NodeProvider = ({ children }) => {
         [setData]
     );
 
+    const updateDefinedVariable = useCallback(
+        (variableName, nextVariable) => {
+            const currentStartActivity =
+                workflowIndexRef.current.startActivity;
+            const existingVariable =
+                currentStartActivity?.definedVariables?.value?.find(
+                    (variable) =>
+                        variable.value.name === variableName
+                );
+
+            if (!existingVariable) {
+                return {
+                    ok: false,
+                    error: 'Variable no longer exists.',
+                };
+            }
+            if (!existingVariable.value.editable) {
+                return {
+                    ok: false,
+                    error: 'System variables cannot be edited.',
+                };
+            }
+            if (!nextVariable?.type || !nextVariable?.value) {
+                return {
+                    ok: false,
+                    error: 'The updated variable is invalid.',
+                };
+            }
+            const nextName = nextVariable.value.name;
+            if (!/^[A-Za-z0-9_]+$/.test(nextName)) {
+                return {
+                    ok: false,
+                    error: 'Only letters, numbers, and underscores are allowed.',
+                };
+            }
+            const currentVariables =
+                currentStartActivity?.definedVariables?.value ?? [];
+            if (
+                currentVariables.some(
+                    (variable) =>
+                        variable.value.name !== variableName &&
+                        variable.value.name.toLowerCase() ===
+                            nextName.toLowerCase()
+                )
+            ) {
+                return {
+                    ok: false,
+                    error: 'Variable already exists.',
+                };
+            }
+
+            if (nextName !== variableName) {
+                const renamedVariables = new Map([
+                    [variableName, nextName],
+                ]);
+                for (const [
+                    sourceName,
+                    targetName,
+                ] of variableRenamesRef.current) {
+                    if (targetName === variableName) {
+                        variableRenamesRef.current.set(
+                            sourceName,
+                            nextName
+                        );
+                    }
+                }
+                variableRenamesRef.current.set(
+                    variableName,
+                    nextName
+                );
+                setData((currentData) => ({
+                    ...currentData,
+                    cells: currentData.cells.map((cell) => {
+                        if (
+                            cell.activityName !== 'StartActivity'
+                        ) {
+                            return rewriteVariableReferences(
+                                cell,
+                                renamedVariables
+                            );
+                        }
+                        return {
+                            ...cell,
+                            definedVariables: {
+                                ...cell.definedVariables,
+                                value: (
+                                    cell.definedVariables?.value ?? []
+                                ).map((variable) =>
+                                    variable.value.name ===
+                                    variableName
+                                        ? nextVariable
+                                        : variable
+                                ),
+                            },
+                        };
+                    }),
+                }));
+                setSelectionRevision(
+                    (currentRevision) => currentRevision + 1
+                );
+                return { ok: true, variable: nextVariable };
+            }
+
+            updateDefinedVariables((variables) =>
+                variables.map((variable) =>
+                    variable.value.name === variableName
+                        ? nextVariable
+                        : variable
+                )
+            );
+            setSelectionRevision(
+                (currentRevision) => currentRevision + 1
+            );
+            return { ok: true, variable: nextVariable };
+        },
+        [setData, updateDefinedVariables]
+    );
+
     const deleteDefinedVariable = useCallback(
         (variableName) => {
             const currentStartActivity =
@@ -475,6 +598,7 @@ export const NodeProvider = ({ children }) => {
             updateDefinedVariables,
             createDefinedVariable,
             renameDefinedVariable,
+            updateDefinedVariable,
             deleteDefinedVariable,
         }),
         [
@@ -485,6 +609,7 @@ export const NodeProvider = ({ children }) => {
             getWorkflowIndex,
             handleUpdateNode,
             renameDefinedVariable,
+            updateDefinedVariable,
             replaceData,
             setData,
             updateWorkflowName,

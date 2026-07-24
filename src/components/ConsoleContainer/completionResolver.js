@@ -16,6 +16,7 @@ import {
 import {
     getActiveAliasEntries,
     getProtectedPropertyMessage,
+    isPatchablePropertyValue,
     isUpdatablePropertyValue,
 } from './commandConsistency.js';
 import { getPropertyPathValue } from './propertyPath.js';
@@ -41,6 +42,7 @@ const templateActions = getSubcommandCompletionNames('template');
 const templateVariableModes = ['merge', 'unique'];
 const aliasActions = getSubcommandCompletionNames('alias');
 const aliasPipelineActions = getSubcommandCompletionNames('alias', true);
+const macroActions = getSubcommandCompletionNames('macro');
 const workflowActions = getSubcommandCompletionNames('workflow');
 const canvasActions = getSubcommandCompletionNames('canvas');
 const canvasZoomActions = ['in', 'out'];
@@ -61,7 +63,9 @@ export const resolveConsoleCompletions = (
         activityNames,
         aliases: aliasMap,
         getAvailableTemplates,
+        getNodeFieldNames = () => [],
         getWorkflowIndex,
+        macros = {},
         resolveAlias,
         variableTemplates,
         variableTypes,
@@ -74,6 +78,7 @@ export const resolveConsoleCompletions = (
         new Set(workflowIndex.cellsById.keys())
     );
     const allAliasNames = Object.keys(aliasMap);
+    const allMacroNames = Object.keys(macros);
     const allIds = [...workflowIndex.cellsById.keys()];
     const nodeIds = workflowIndex.nodeCells.map(({ id }) => id);
     const edgeIds = workflowIndex.edgeCells.map(({ id }) => id);
@@ -169,6 +174,7 @@ export const resolveConsoleCompletions = (
     let candidates = [];
     if (completingCommand) {
         candidates = getCommandCompletionNames(hasPipelineInput);
+        if (!hasPipelineInput) candidates = [...candidates, ...allMacroNames];
     } else {
         switch (commandName) {
             case 'history':
@@ -176,7 +182,10 @@ export const resolveConsoleCompletions = (
                 break;
             case 'help':
                 if (argumentIndex === 0) {
-                    candidates = getCommandCompletionNames(false, true);
+                    candidates = [
+                        ...getCommandCompletionNames(false, true),
+                        ...allMacroNames,
+                    ];
                 } else if (argumentIndex === 1) {
                     candidates =
                         commandDefinitions
@@ -208,6 +217,27 @@ export const resolveConsoleCompletions = (
                         : nodeActions;
                 } else if (actionName === 'create' && argumentIndex === 1) {
                     candidates = activityNames;
+                } else if (
+                    actionName === 'field' &&
+                    argumentIndex === 1
+                ) {
+                    candidates = ['set', 'expression', 'unset'];
+                } else if (
+                    actionName === 'field' &&
+                    argumentIndex === 2
+                ) {
+                    candidates = getResourceReferenceCandidates({
+                        aliases: nodeAliases,
+                        ids: nodeIds,
+                    });
+                } else if (
+                    actionName === 'field' &&
+                    argumentIndex === 3
+                ) {
+                    candidates = getNodeFieldNames(
+                        words[3],
+                        words[2]?.toLowerCase()
+                    );
                 } else if (actionName === 'list' && argumentIndex >= 1) {
                     candidates = getNodeProperties();
                 } else if (
@@ -235,7 +265,7 @@ export const resolveConsoleCompletions = (
                         ids: nodeIds,
                     });
                 } else if (
-                    actionName === 'update' &&
+                    ['update', 'patch'].includes(actionName) &&
                     argumentIndex === 2
                 ) {
                     const item = workflowIndex.cellsById.get(
@@ -250,7 +280,9 @@ export const resolveConsoleCompletions = (
                                 'node',
                                 propertyPath
                             ) &&
-                            isUpdatablePropertyValue(
+                            (actionName === 'patch'
+                                ? isPatchablePropertyValue
+                                : isUpdatablePropertyValue)(
                                 getPropertyPathValue(item, propertyPath)
                             )
                     );
@@ -295,7 +327,7 @@ export const resolveConsoleCompletions = (
                         .map(([alias]) => alias);
                     candidates = [...endpointAliases, ...endpointIds];
                 } else if (
-                    actionName === 'update' &&
+                    ['update', 'patch'].includes(actionName) &&
                     argumentIndex === 2
                 ) {
                     const item = workflowIndex.cellsById.get(
@@ -310,7 +342,9 @@ export const resolveConsoleCompletions = (
                                 'link',
                                 propertyPath
                             ) &&
-                            isUpdatablePropertyValue(
+                            (actionName === 'patch'
+                                ? isPatchablePropertyValue
+                                : isUpdatablePropertyValue)(
                                 getPropertyPathValue(item, propertyPath)
                             )
                     );
@@ -354,6 +388,16 @@ export const resolveConsoleCompletions = (
                     actionName === 'delete'
                 ) {
                     candidates = allAliasNames;
+                }
+                break;
+            case 'macro':
+                if (argumentIndex === 0) {
+                    candidates = macroActions;
+                } else if (
+                    argumentIndex === 1 &&
+                    actionName === 'delete'
+                ) {
+                    candidates = allMacroNames;
                 }
                 break;
             case 'workflow':

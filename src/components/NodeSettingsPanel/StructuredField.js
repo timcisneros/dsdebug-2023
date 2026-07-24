@@ -1,5 +1,40 @@
-import { Box, Button, Flex, Input, NativeSelect, Text } from '@chakra-ui/react';
-import { FiPlus, FiTrash2 } from 'react-icons/fi';
+import { useState } from 'react';
+import {
+    Box,
+    Button,
+    Checkbox,
+    Dialog,
+    Flex,
+    Input,
+    NativeSelect,
+    Portal,
+    Text,
+} from '@chakra-ui/react';
+import {
+    FiChevronDown,
+    FiChevronUp,
+    FiPlus,
+    FiTrash2,
+} from 'react-icons/fi';
+import { useWorkflowMetadata } from '../../contexts/NodeContext';
+import ExpressionBuilder from './ExpressionBuilder';
+import TenantCatalogSearch from './TenantCatalogSearch';
+import {
+    createVariableSelection,
+    readTypedValue,
+    replaceTypedValue,
+} from '../../utils/structuredFieldValue';
+import {
+    createSchemaVariableReference,
+    flattenVariableSelections,
+} from '../../utils/variableSchema';
+import {
+    appendConditionItem,
+    getAllowedConditionOperatorValues,
+    removeConditionItem,
+    validateConditionGroup,
+    validateDecisions,
+} from '../../utils/conditionValue';
 
 const createGuid = () =>
     globalThis.crypto?.randomUUID?.() ||
@@ -8,35 +43,6 @@ const createGuid = () =>
         const value = character === 'x' ? random : (random & 0x3) | 0x8;
         return value.toString(16);
     });
-
-const readTypedValue = (value) => {
-    if (value === null || value === undefined) return '';
-    if (typeof value !== 'object') return String(value);
-    if (typeof value.code === 'string') return value.code;
-    if (Object.hasOwn(value, 'value')) return readTypedValue(value.value);
-    return '';
-};
-
-const replaceTypedValue = (currentValue, nextValue) => {
-    if (
-        currentValue &&
-        typeof currentValue === 'object' &&
-        typeof currentValue.code === 'string'
-    ) {
-        return { ...currentValue, code: nextValue };
-    }
-    if (
-        currentValue &&
-        typeof currentValue === 'object' &&
-        Object.hasOwn(currentValue, 'value')
-    ) {
-        return {
-            ...currentValue,
-            value: replaceTypedValue(currentValue.value, nextValue),
-        };
-    }
-    return nextValue;
-};
 
 const replaceAt = (items, index, replacement) =>
     items.map((item, itemIndex) =>
@@ -86,15 +92,162 @@ const AddButton = ({ children, onClick }) => (
     </Button>
 );
 
+const TypedValueInput = ({
+    label,
+    value,
+    onChange,
+    allowExpression = false,
+}) => {
+    const isExpression = value?.type === 'Expression';
+    return (
+        <Box width="100%">
+            <Flex align="center" mb={1}>
+                <Text as="label" flex="1" fontSize="sm">
+                    {label}
+                </Text>
+                {(allowExpression || isExpression) && (
+                    <ExpressionBuilder
+                        label={label}
+                        value={value}
+                        onSave={(expression) =>
+                            onChange(
+                                {
+                                    ...(value || {}),
+                                    type: 'Expression',
+                                    value: expression,
+                                }
+                            )
+                        }
+                        onClear={() =>
+                            onChange({ type: 'String', value: '' })
+                        }
+                    />
+                )}
+            </Flex>
+            {isExpression ? (
+                <Box
+                    borderWidth="1px"
+                    p={2}
+                    whiteSpace="pre-wrap"
+                    fontFamily="mono"
+                    fontSize="sm"
+                >
+                    {value.value?.code || 'Empty expression'}
+                </Box>
+            ) : (
+                <Input
+                    value={readTypedValue(value)}
+                    onChange={(event) =>
+                        onChange(
+                            replaceTypedValue(
+                                value,
+                                event.target.value
+                            )
+                        )
+                    }
+                />
+            )}
+        </Box>
+    );
+};
+
+const LiteralOrVariableInput = ({ label, value, onChange }) => {
+    const { definedVariables } = useWorkflowMetadata();
+    const isVariable = value?.type === 'Variable';
+    return (
+        <Flex direction="column" gap={2}>
+            <NativeSelect.Root width="100%">
+                <NativeSelect.Field
+                    aria-label={`${label} source`}
+                    value={isVariable ? 'variable' : 'literal'}
+                    onChange={(event) =>
+                        onChange(
+                            event.target.value === 'variable'
+                                ? {
+                                      type: 'Variable',
+                                      value: {
+                                          type: 'String',
+                                          value: '',
+                                      },
+                                  }
+                                : { type: 'String', value: '' }
+                        )
+                    }
+                >
+                    <option value="literal">Value</option>
+                    <option value="variable">Variable</option>
+                </NativeSelect.Field>
+                <NativeSelect.Indicator />
+            </NativeSelect.Root>
+            {isVariable ? (
+                <NativeSelect.Root width="100%">
+                    <NativeSelect.Field
+                        aria-label={`${label} variable`}
+                        value={value.value?.value || ''}
+                        onChange={(event) => {
+                            const variable = (
+                                definedVariables || []
+                            ).find(
+                                (candidate) =>
+                                    candidate.value?.name ===
+                                    event.target.value
+                            );
+                            if (variable) {
+                                onChange(
+                                    createVariableSelection(
+                                        value,
+                                        variable
+                                    )
+                                );
+                            }
+                        }}
+                    >
+                        <option value="" />
+                        {(definedVariables || []).map(
+                            (variable) => (
+                                <option
+                                    key={variable.value.name}
+                                    value={variable.value.name}
+                                >
+                                    {variable.value.name}
+                                </option>
+                            )
+                        )}
+                    </NativeSelect.Field>
+                    <NativeSelect.Indicator />
+                </NativeSelect.Root>
+            ) : (
+                <TypedValueInput
+                    label={label}
+                    value={value}
+                    onChange={onChange}
+                />
+            )}
+        </Flex>
+    );
+};
+
 const createInputUpdate = () => ({
     inputName: '',
-    inputValue: { type: 'String', value: '' },
+    inputValue: '',
 });
 
 const createVariableUpdate = () => ({
     variableToConfigure: {
         type: 'Variable',
         value: { type: 'String', value: '' },
+    },
+    variableValue: { type: 'String', value: '' },
+});
+
+const createParentVariableUpdate = () => ({
+    variableToConfigure: {
+        type: 'Definition',
+        value: {
+            name: '',
+            version: '',
+            variable: { type: 'String', value: '' },
+        },
     },
     variableValue: { type: 'String', value: '' },
 });
@@ -117,12 +270,7 @@ const createOutput = () => ({
     value: { name: 'New Output', referenceKey: createGuid() },
 });
 
-const createCondition = () => ({
-    leftOperand: { type: 'Variable', value: { type: 'String', value: '' } },
-    comparisonOperator: 'equals',
-    rightOperand: { type: 'String', value: '' },
-    guid: createGuid(),
-});
+const createCondition = () => ({ guid: createGuid() });
 
 const createConditionGroup = () => ({
     conditions: [createCondition()],
@@ -132,10 +280,13 @@ const createConditionGroup = () => ({
 
 const createDecision = () => ({
     condition: createConditionGroup(),
-    output: createOutput(),
+    output: {
+        type: 'Output',
+        value: { name: '', referenceKey: createGuid() },
+    },
 });
 
-const createTimer = () => ({
+const createTimer = (options = {}, index = 0) => ({
     initial: {
         type: 'Period',
         value: {
@@ -147,15 +298,190 @@ const createTimer = () => ({
             seconds: 0,
         },
     },
-    calendar: { type: 'String', value: 'Business Hour' },
+    calendar: { type: 'String', value: '' },
     recurring: '',
     output: {
         type: 'Output',
-        value: { name: 'Timeout - Action', referenceKey: createGuid() },
+        value: {
+            name: (options.outputDefault || 'Timeout - Action').replace(
+                '{0}',
+                String(index + 1)
+            ),
+            referenceKey: createGuid(),
+        },
     },
 });
 
+const emptyPeriod = () => ({
+    type: 'Period',
+    value: {
+        months: 0,
+        weeks: 0,
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+    },
+});
+
+const conditionOperators = [
+    { value: 'equals', label: '=' },
+    { value: 'notequals', label: '<>' },
+    { value: 'containsdata', label: 'Contains data', unary: true },
+    {
+        value: 'doesnotcontaindata',
+        label: 'Does not contain data',
+        unary: true,
+    },
+    { value: 'gt', label: '>' },
+    { value: 'gtoet', label: '>=' },
+    { value: 'lt', label: '<' },
+    { value: 'ltoet', label: '<=' },
+    { value: 'in', label: 'In' },
+    { value: 'notin', label: 'Not in' },
+    { value: 'contains', label: 'Contains' },
+    { value: 'notcontains', label: 'Does not contain' },
+    { value: 'beginswith', label: 'Begins with' },
+    { value: 'doesnotbeginwith', label: 'Does not begin with' },
+    { value: 'endswith', label: 'Ends with' },
+    { value: 'doesnotendwith', label: 'Does not end with' },
+    { value: 'lastxdays', label: 'Last X days' },
+];
+
+const ConditionOperand = ({
+    label,
+    value,
+    onChange,
+    allowLiteral = true,
+    allowExpression = false,
+}) => {
+    const { definedVariables } = useWorkflowMetadata();
+    const variableSelections = flattenVariableSelections(
+        definedVariables
+    );
+    const mode =
+        value?.type === 'Variable'
+            ? 'variable'
+            : value?.type === 'Expression'
+              ? 'expression'
+              : 'literal';
+    return (
+        <Flex direction="column" gap={2}>
+            <NativeSelect.Root width="100%">
+                <NativeSelect.Field
+                    aria-label={`${label} source`}
+                    value={mode}
+                    onChange={(event) => {
+                        if (event.target.value === 'variable') {
+                            onChange({
+                                type: 'Variable',
+                                value: { type: 'String', value: '' },
+                            });
+                        } else if (event.target.value === 'literal') {
+                            onChange({ type: 'String', value: '' });
+                        } else if (
+                            event.target.value === 'expression'
+                        ) {
+                            onChange({
+                                type: 'Expression',
+                                value: {
+                                    code: '',
+                                    additionalCode: '',
+                                },
+                            });
+                        }
+                    }}
+                >
+                    <option value="variable">Variable</option>
+                    {(allowLiteral || mode === 'literal') && (
+                        <option value="literal">Value</option>
+                    )}
+                    {(allowExpression || mode === 'expression') && (
+                        <option value="expression">Expression</option>
+                    )}
+                </NativeSelect.Field>
+                <NativeSelect.Indicator />
+            </NativeSelect.Root>
+            {mode === 'variable' ? (
+                <NativeSelect.Root width="100%">
+                    <NativeSelect.Field
+                        aria-label={`${label} variable`}
+                        value={value.value?.value || ''}
+                        onChange={(event) => {
+                            const selection =
+                                variableSelections.find(
+                                    (candidate) =>
+                                        candidate.value ===
+                                        event.target.value
+                                );
+                            if (selection) {
+                                onChange(
+                                    createSchemaVariableReference(
+                                        selection
+                                    )
+                                );
+                            }
+                        }}
+                    >
+                        <option value="" />
+                        {variableSelections.map((selection) => (
+                            <option
+                                key={selection.value}
+                                value={selection.value}
+                            >
+                                {selection.label}
+                            </option>
+                        ))}
+                    </NativeSelect.Field>
+                    <NativeSelect.Indicator />
+                </NativeSelect.Root>
+            ) : mode === 'expression' ? (
+                <Flex direction="column" gap={2}>
+                    <Box
+                        borderWidth="1px"
+                        p={2}
+                        whiteSpace="pre-wrap"
+                        fontFamily="mono"
+                        fontSize="sm"
+                    >
+                        {value.value?.code || 'Empty expression'}
+                    </Box>
+                    <ExpressionBuilder
+                        label={label}
+                        value={value}
+                        onSave={(expression) =>
+                            onChange({
+                                ...(value || {}),
+                                type: 'Expression',
+                                value: expression,
+                            })
+                        }
+                        onClear={() =>
+                            onChange({
+                                type: 'Variable',
+                                value: {
+                                    type: 'String',
+                                    value: '',
+                                },
+                            })
+                        }
+                    />
+                </Flex>
+            ) : (
+                <TypedValueInput
+                    label={label}
+                    value={value}
+                    allowExpression={allowExpression}
+                    onChange={onChange}
+                />
+            )}
+        </Flex>
+    );
+};
+
 const PairList = ({ value, onChange, variableUpdates = false }) => {
+    const { definedVariables } = useWorkflowMetadata();
+    const variables = definedVariables || [];
     const items = Array.isArray(value) ? value : [];
     const createItem = variableUpdates
         ? createVariableUpdate
@@ -177,32 +503,103 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
                             onChange(items.filter((_, itemIndex) => itemIndex !== index))
                         }
                     >
-                        <LabeledInput
-                            label={variableUpdates ? 'Variable' : 'Target Identifier'}
-                            value={readTypedValue(item[nameKey])}
-                            onChange={(nextValue) =>
-                                onChange(
-                                    replaceAt(items, index, {
-                                        ...item,
-                                        [nameKey]: replaceTypedValue(
-                                            item[nameKey],
-                                            nextValue
-                                        ),
-                                    })
-                                )
-                            }
-                        />
-                        <LabeledInput
+                        {variableUpdates ? (
+                            <Box width="100%">
+                                <Text
+                                    as="label"
+                                    display="block"
+                                    fontSize="sm"
+                                    mb={1}
+                                >
+                                    Variable
+                                </Text>
+                                <NativeSelect.Root width="100%">
+                                    <NativeSelect.Field
+                                        aria-label="Variable"
+                                        value={readTypedValue(
+                                            item[nameKey]
+                                        )}
+                                        onChange={(event) => {
+                                            const variable =
+                                                variables.find(
+                                                    (candidate) =>
+                                                        candidate.value
+                                                            .name ===
+                                                        event.target
+                                                            .value
+                                                );
+                                            if (!variable) return;
+                                            onChange(
+                                                replaceAt(
+                                                    items,
+                                                    index,
+                                                    {
+                                                        ...item,
+                                                        [nameKey]:
+                                                            createVariableSelection(
+                                                                item[
+                                                                    nameKey
+                                                                ],
+                                                                variable
+                                                            ),
+                                                    }
+                                                )
+                                            );
+                                        }}
+                                    >
+                                        <option value="" />
+                                        {variables.map(
+                                            (variable) => (
+                                                <option
+                                                    key={
+                                                        variable.value
+                                                            .name
+                                                    }
+                                                    value={
+                                                        variable.value
+                                                            .name
+                                                    }
+                                                >
+                                                    {
+                                                        variable.value
+                                                            .name
+                                                    }
+                                                </option>
+                                            )
+                                        )}
+                                    </NativeSelect.Field>
+                                    <NativeSelect.Indicator />
+                                </NativeSelect.Root>
+                            </Box>
+                        ) : (
+                            <LabeledInput
+                                label="Target Identifier"
+                                value={readTypedValue(
+                                    item[nameKey]
+                                )}
+                                onChange={(nextValue) =>
+                                    onChange(
+                                        replaceAt(items, index, {
+                                            ...item,
+                                            [nameKey]:
+                                                replaceTypedValue(
+                                                    item[nameKey],
+                                                    nextValue
+                                                ),
+                                        })
+                                    )
+                                }
+                            />
+                        )}
+                        <TypedValueInput
                             label="Value"
-                            value={readTypedValue(item[valueKey])}
+                            value={item[valueKey]}
+                            allowExpression={variableUpdates}
                             onChange={(nextValue) =>
                                 onChange(
                                     replaceAt(items, index, {
                                         ...item,
-                                        [valueKey]: replaceTypedValue(
-                                            item[valueKey],
-                                            nextValue
-                                        ),
+                                        [valueKey]: nextValue,
                                     })
                                 )
                             }
@@ -219,30 +616,6 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
 
 const MetadataList = ({ value, onChange }) => {
     const items = Array.isArray(value) ? value : [];
-    const updateMetadataProperty = (item, property, nextValue) => {
-        const metadataValues = item.metadataToConfigure?.value || [];
-        const firstMetadata = metadataValues[0] || {
-            type: 'Object',
-            value: { name: '', groupName: '', setName: null },
-        };
-        return {
-            ...item,
-            metadataToConfigure: {
-                ...(item.metadataToConfigure || { type: 'MetadataField' }),
-                value: [
-                    {
-                        ...firstMetadata,
-                        value: {
-                            ...(firstMetadata.value || {}),
-                            [property]: nextValue ||
-                                (property === 'setName' ? null : ''),
-                        },
-                    },
-                    ...metadataValues.slice(1),
-                ],
-            },
-        };
-    };
     return (
         <Flex direction="column" gap={3} width="100%">
             {items.map((item, index) => {
@@ -256,41 +629,34 @@ const MetadataList = ({ value, onChange }) => {
                             onChange(items.filter((_, itemIndex) => itemIndex !== index))
                         }
                     >
-                        {['groupName', 'setName', 'name'].map((property) => (
-                            <LabeledInput
-                                key={property}
-                                label={{
-                                    groupName: 'Group',
-                                    setName: 'Set',
-                                    name: 'Field',
-                                }[property]}
-                                value={metadata[property] ?? ''}
-                                onChange={(nextValue) =>
-                                    onChange(
-                                        replaceAt(
-                                            items,
-                                            index,
-                                            updateMetadataProperty(
-                                                item,
-                                                property,
-                                                nextValue
-                                            )
-                                        )
-                                    )
-                                }
-                            />
-                        ))}
-                        <LabeledInput
-                            label="Value"
-                            value={readTypedValue(item.variableValue)}
-                            onChange={(nextValue) =>
+                        <Text fontSize="sm">
+                            {metadata.groupName}
+                            {metadata.setName
+                                ? ` / ${metadata.setName}`
+                                : ''}
+                            {metadata.name
+                                ? ` / ${metadata.name}`
+                                : 'No attribute selected'}
+                        </Text>
+                        <TenantCatalogSearch
+                            kind="metadataField"
+                            onSelect={(metadataToConfigure) =>
                                 onChange(
                                     replaceAt(items, index, {
                                         ...item,
-                                        variableValue: replaceTypedValue(
-                                            item.variableValue,
-                                            nextValue
-                                        ),
+                                        metadataToConfigure,
+                                    })
+                                )
+                            }
+                        />
+                        <LiteralOrVariableInput
+                            label="New Variable Value"
+                            value={item.variableValue}
+                            onChange={(variableValue) =>
+                                onChange(
+                                    replaceAt(items, index, {
+                                        ...item,
+                                        variableValue,
                                     })
                                 )
                             }
@@ -305,16 +671,113 @@ const MetadataList = ({ value, onChange }) => {
     );
 };
 
-const OutputList = ({ value, onChange }) => {
+const ParentVariableList = ({ value, onChange }) => {
     const items = Array.isArray(value) ? value : [];
     return (
         <Flex direction="column" gap={3} width="100%">
             {items.map((item, index) => (
                 <Section
+                    key={index}
+                    title={`Variable ${index + 1}`}
+                    onRemove={() =>
+                        onChange(
+                            items.filter(
+                                (_, itemIndex) =>
+                                    itemIndex !== index
+                            )
+                        )
+                    }
+                >
+                    <Text fontSize="sm">
+                        {item.variableToConfigure?.value?.name
+                            ? `${item.variableToConfigure.value.name} — V${item.variableToConfigure.value.version} — ${item.variableToConfigure.value.variable?.value}`
+                            : 'No parent workflow variable selected'}
+                    </Text>
+                    <TenantCatalogSearch
+                        kind="workflowVariable"
+                        onSelect={(variableToConfigure) =>
+                            onChange(
+                                replaceAt(items, index, {
+                                    ...item,
+                                    variableToConfigure,
+                                })
+                            )
+                        }
+                    />
+                    <ConditionOperand
+                        label="New Variable Value"
+                        value={item.variableValue}
+                        onChange={(variableValue) =>
+                            onChange(
+                                replaceAt(items, index, {
+                                    ...item,
+                                    variableValue,
+                                })
+                            )
+                        }
+                    />
+                </Section>
+            ))}
+            <AddButton
+                onClick={() =>
+                    onChange([
+                        ...items,
+                        createParentVariableUpdate(),
+                    ])
+                }
+            >
+                Add Variable
+            </AddButton>
+        </Flex>
+    );
+};
+
+const isStepCancelledOutput = (item) =>
+    item?.value?.name?.trim().toLowerCase() === 'step cancelled';
+
+const isSystemOutput = (item, options) =>
+    options.enableStepCancellation &&
+    options.systemOutputKeys?.has(item?.value?.referenceKey);
+
+const getOutputError = (items, options) => {
+    const editableItems = options.enableStepCancellation
+        ? items.filter((item) => !isSystemOutput(item, options))
+        : items;
+    const names = editableItems
+        .map((item) => item?.value?.name)
+        .filter(Boolean);
+    if (
+        options.enableStepCancellation &&
+        editableItems.some(isStepCancelledOutput)
+    ) {
+        return '"Step Cancelled" is reserved by the workflow system.';
+    }
+    if (new Set(names).size !== names.length) {
+        return 'All output names must be unique.';
+    }
+    return '';
+};
+
+const OutputList = ({ value, onChange, options = {} }) => {
+    const items = Array.isArray(value) ? value : [];
+    const editableItems = options.enableStepCancellation
+        ? items.filter((item) => !isSystemOutput(item, options))
+        : items;
+    return (
+        <Flex direction="column" gap={3} width="100%">
+            {editableItems.map((item, index) => {
+                const sourceIndex = items.indexOf(item);
+                return (
+                <Section
                     key={item.value?.referenceKey || index}
                     title={`Output ${index + 1}`}
                     onRemove={() =>
-                        onChange(items.filter((_, itemIndex) => itemIndex !== index))
+                        onChange(
+                            items.filter(
+                                (_, itemIndex) =>
+                                    itemIndex !== sourceIndex
+                            )
+                        )
                     }
                 >
                     <LabeledInput
@@ -322,7 +785,7 @@ const OutputList = ({ value, onChange }) => {
                         value={item.value?.name}
                         onChange={(name) =>
                             onChange(
-                                replaceAt(items, index, {
+                                replaceAt(items, sourceIndex, {
                                     ...item,
                                     value: { ...item.value, name },
                                 })
@@ -330,7 +793,8 @@ const OutputList = ({ value, onChange }) => {
                         }
                     />
                 </Section>
-            ))}
+                );
+            })}
             <AddButton onClick={() => onChange([...items, createOutput()])}>
                 Add Output
             </AddButton>
@@ -338,17 +802,97 @@ const OutputList = ({ value, onChange }) => {
     );
 };
 
-const ConditionGroup = ({ value, onChange }) => {
+const StringCollection = ({ value, onChange }) => {
+    const items = Array.isArray(value) ? value : [];
+    const move = (index, offset) => {
+        const target = index + offset;
+        if (target < 0 || target >= items.length) return;
+        const nextItems = [...items];
+        [nextItems[index], nextItems[target]] = [
+            nextItems[target],
+            nextItems[index],
+        ];
+        onChange(nextItems);
+    };
+    return (
+        <Flex direction="column" gap={3} width="100%">
+            {items.map((item, index) => (
+                <Flex key={index} align="center" gap={2}>
+                    <Input
+                        aria-label={`Option ${index + 1}`}
+                        value={item?.value ?? ''}
+                        onChange={(event) =>
+                            onChange(
+                                replaceAt(items, index, {
+                                    ...(item || {}),
+                                    type: item?.type || 'String',
+                                    value: event.target.value,
+                                })
+                            )
+                        }
+                    />
+                    <Button
+                        aria-label={`Move option ${index + 1} up`}
+                        size="xs"
+                        variant="ghost"
+                        disabled={index === 0}
+                        onClick={() => move(index, -1)}
+                    >
+                        <FiChevronUp />
+                    </Button>
+                    <Button
+                        aria-label={`Move option ${index + 1} down`}
+                        size="xs"
+                        variant="ghost"
+                        disabled={index === items.length - 1}
+                        onClick={() => move(index, 1)}
+                    >
+                        <FiChevronDown />
+                    </Button>
+                    <Button
+                        aria-label={`Remove option ${index + 1}`}
+                        size="xs"
+                        variant="ghost"
+                        onClick={() =>
+                            onChange(
+                                items.filter(
+                                    (_, itemIndex) =>
+                                        itemIndex !== index
+                                )
+                            )
+                        }
+                    >
+                        <FiTrash2 />
+                    </Button>
+                </Flex>
+            ))}
+            <AddButton
+                onClick={() =>
+                    onChange([
+                        ...items,
+                        { type: 'String', value: '' },
+                    ])
+                }
+            >
+                Add Option
+            </AddButton>
+        </Flex>
+    );
+};
+
+const ConditionGroup = ({
+    value,
+    onChange,
+    allowExpression = false,
+}) => {
     const group = value || createConditionGroup();
     const conditions = Array.isArray(group.conditions) ? group.conditions : [];
     const updateCondition = (index, property, nextValue) => {
         const condition = conditions[index];
-        const updatedCondition = ['leftOperand', 'rightOperand'].includes(property)
-            ? {
-                  ...condition,
-                  [property]: replaceTypedValue(condition[property], nextValue),
-              }
-            : { ...condition, [property]: nextValue };
+        const updatedCondition = {
+            ...condition,
+            [property]: nextValue,
+        };
         onChange({
             ...group,
             conditions: replaceAt(conditions, index, updatedCondition),
@@ -356,108 +900,195 @@ const ConditionGroup = ({ value, onChange }) => {
     };
     return (
         <Flex direction="column" gap={3} width="100%">
-            {conditions.length > 1 && (
-                <NativeSelect.Root width="100%">
-                    <NativeSelect.Field
-                        aria-label="Logical operator"
-                        value={group.logicalOperator || 'and'}
-                        onChange={(event) =>
-                            onChange({
-                                ...group,
-                                logicalOperator: event.target.value,
-                            })
-                        }
-                    >
-                        <option value="and">All conditions (AND)</option>
-                        <option value="or">Any condition (OR)</option>
-                    </NativeSelect.Field>
-                    <NativeSelect.Indicator />
-                </NativeSelect.Root>
-            )}
             {conditions.map((condition, index) => (
-                <Section
-                    key={condition.guid || index}
-                    title={`Condition ${index + 1}`}
-                    onRemove={
-                        conditions.length > 1
-                            ? () =>
-                                  onChange({
-                                      ...group,
-                                      conditions: conditions.filter(
-                                          (_, itemIndex) => itemIndex !== index
-                                      ),
-                                  })
-                            : undefined
-                    }
-                >
-                    <LabeledInput
-                        label="Left operand"
-                        value={readTypedValue(condition.leftOperand)}
-                        onChange={(nextValue) =>
-                            updateCondition(index, 'leftOperand', nextValue)
-                        }
-                    />
-                    <NativeSelect.Root width="100%">
+                <Box key={condition.guid || index}>
+                    {Array.isArray(condition.conditions) ? (
+                        <Section
+                            title={`Condition Group ${index + 1}`}
+                            onRemove={() =>
+                                onChange({
+                                    ...group,
+                                    conditions: removeConditionItem(
+                                        conditions,
+                                        index
+                                    ),
+                                })
+                            }
+                        >
+                            <ConditionGroup
+                                value={condition}
+                                allowExpression={allowExpression}
+                                onChange={(nextCondition) =>
+                                    onChange({
+                                        ...group,
+                                        conditions: replaceAt(
+                                            conditions,
+                                            index,
+                                            nextCondition
+                                        ),
+                                    })
+                                }
+                            />
+                        </Section>
+                    ) : (
+                        <Section
+                            title={`Condition ${index + 1}`}
+                            onRemove={
+                                conditions.length > 1
+                                    ? () =>
+                                          onChange({
+                                              ...group,
+                                              conditions:
+                                                  removeConditionItem(
+                                                      conditions,
+                                                      index
+                                                  ),
+                                          })
+                                    : undefined
+                            }
+                        >
+                            <ConditionOperand
+                                label="Left operand"
+                                value={condition.leftOperand}
+                                allowLiteral={false}
+                                allowExpression={allowExpression}
+                                onChange={(nextValue) =>
+                                    updateCondition(
+                                        index,
+                                        'leftOperand',
+                                        nextValue
+                                    )
+                                }
+                            />
+                            <NativeSelect.Root width="100%">
+                                <NativeSelect.Field
+                                    aria-label="Comparison operator"
+                                    value={
+                                        condition.comparisonOperator ||
+                                        ''
+                                    }
+                                    onChange={(event) =>
+                                        updateCondition(
+                                            index,
+                                            'comparisonOperator',
+                                            event.target.value
+                                        )
+                                    }
+                                >
+                                    <option value="">
+                                        Make a selection
+                                    </option>
+                                    {conditionOperators
+                                        .filter(
+                                            (operator) =>
+                                                getAllowedConditionOperatorValues(
+                                                    condition.leftOperand
+                                                ).includes(
+                                                    operator.value
+                                                ) ||
+                                                operator.value ===
+                                                    condition.comparisonOperator
+                                        )
+                                        .map((operator) => (
+                                            <option
+                                                key={
+                                                    operator.value
+                                                }
+                                                value={
+                                                    operator.value
+                                                }
+                                            >
+                                                {operator.label}
+                                            </option>
+                                        ))}
+                                </NativeSelect.Field>
+                                <NativeSelect.Indicator />
+                            </NativeSelect.Root>
+                            {!conditionOperators.find(
+                                (operator) =>
+                                    operator.value ===
+                                        condition.comparisonOperator &&
+                                    operator.unary
+                            ) && (
+                                <ConditionOperand
+                                    label="Right operand"
+                                    value={
+                                        condition.rightOperand
+                                    }
+                                    allowExpression={
+                                        allowExpression
+                                    }
+                                    onChange={(nextValue) =>
+                                        updateCondition(
+                                            index,
+                                            'rightOperand',
+                                            nextValue
+                                        )
+                                    }
+                                />
+                            )}
+                        </Section>
+                    )}
+                {index < conditions.length - 1 && (
+                    <NativeSelect.Root width="100%" mt={3}>
                         <NativeSelect.Field
-                            aria-label="Comparison operator"
-                            value={condition.comparisonOperator || 'equals'}
+                            aria-label={`Logical operator ${index + 1}`}
+                            value={
+                                condition.logicalOperator || 'and'
+                            }
                             onChange={(event) =>
                                 updateCondition(
                                     index,
-                                    'comparisonOperator',
+                                    'logicalOperator',
                                     event.target.value
                                 )
                             }
                         >
-                            {[
-                                'equals',
-                                'notEquals',
-                                'contains',
-                                'doesNotContain',
-                                'startsWith',
-                                'endsWith',
-                                'greaterThan',
-                                'greaterThanOrEqual',
-                                'lessThan',
-                                'lessThanOrEqual',
-                                'isEmpty',
-                                'isNotEmpty',
-                            ].map((operator) => (
-                                <option key={operator} value={operator}>
-                                    {operator}
-                                </option>
-                            ))}
+                            <option value="and">and</option>
+                            <option value="or">or</option>
                         </NativeSelect.Field>
                         <NativeSelect.Indicator />
                     </NativeSelect.Root>
-                    {!['isEmpty', 'isNotEmpty'].includes(
-                        condition.comparisonOperator
-                    ) && (
-                        <LabeledInput
-                            label="Right operand"
-                            value={readTypedValue(condition.rightOperand)}
-                            onChange={(nextValue) =>
-                                updateCondition(index, 'rightOperand', nextValue)
-                            }
-                        />
-                    )}
-                </Section>
+                )}
+                </Box>
             ))}
-            <AddButton
-                onClick={() =>
-                    onChange({
-                        ...group,
-                        conditions: [...conditions, createCondition()],
-                    })
-                }
-            >
-                Add Condition
-            </AddButton>
+            <Flex gap={2}>
+                <AddButton
+                    onClick={() =>
+                        onChange({
+                            ...group,
+                            conditions: appendConditionItem(
+                                conditions,
+                                createCondition()
+                            ),
+                        })
+                    }
+                >
+                    Add Condition
+                </AddButton>
+                <AddButton
+                    onClick={() =>
+                        onChange({
+                            ...group,
+                            conditions: appendConditionItem(
+                                conditions,
+                                createConditionGroup()
+                            ),
+                        })
+                    }
+                >
+                    Add Group
+                </AddButton>
+            </Flex>
         </Flex>
     );
 };
 
-const DecisionList = ({ value, onChange }) => {
+const DecisionList = ({
+    value,
+    onChange,
+    allowExpression = true,
+}) => {
     const decisionValue = value || {};
     const decisions = Array.isArray(decisionValue.decisions)
         ? decisionValue.decisions
@@ -498,6 +1129,7 @@ const DecisionList = ({ value, onChange }) => {
                     />
                     <ConditionGroup
                         value={decision.condition}
+                        allowExpression={allowExpression}
                         onChange={(condition) =>
                             onChange({
                                 ...decisionValue,
@@ -527,10 +1159,19 @@ const DecisionList = ({ value, onChange }) => {
                     onChange({
                         ...decisionValue,
                         elseOutput: {
-                            ...(decisionValue.elseOutput || createOutput()),
+                            ...(decisionValue.elseOutput || {
+                                type: 'Output',
+                                value: {
+                                    name: '',
+                                    referenceKey: createGuid(),
+                                },
+                            }),
                             value: {
                                 ...(decisionValue.elseOutput?.value ||
-                                    createOutput().value),
+                                    {
+                                        name: '',
+                                        referenceKey: createGuid(),
+                                    }),
                                 name,
                             },
                         },
@@ -541,9 +1182,30 @@ const DecisionList = ({ value, onChange }) => {
     );
 };
 
-const TimerList = ({ value, onChange }) => {
-    const timers = Array.isArray(value) ? value : [];
+const PeriodInputs = ({ value, onChange }) => {
     const units = ['months', 'weeks', 'days', 'hours', 'minutes', 'seconds'];
+    return units.map((unit) => (
+        <LabeledInput
+            key={unit}
+            label={unit[0].toUpperCase() + unit.slice(1)}
+            type="number"
+            value={value?.value?.[unit] ?? 0}
+            onChange={(nextValue) =>
+                onChange({
+                    ...(value?.type ? value : emptyPeriod()),
+                    type: 'Period',
+                    value: {
+                        ...(value?.value || emptyPeriod().value),
+                        [unit]: Number(nextValue),
+                    },
+                })
+            }
+        />
+    ));
+};
+
+const TimerList = ({ value, onChange, options = {} }) => {
+    const timers = Array.isArray(value) ? value : [];
     return (
         <Flex direction="column" gap={3} width="100%">
             {timers.map((timer, index) => (
@@ -554,59 +1216,132 @@ const TimerList = ({ value, onChange }) => {
                         onChange(timers.filter((_, itemIndex) => itemIndex !== index))
                     }
                 >
-                    {units.map((unit) => (
-                        <LabeledInput
-                            key={unit}
-                            label={unit[0].toUpperCase() + unit.slice(1)}
-                            type="number"
-                            value={timer.initial?.value?.[unit] ?? 0}
-                            onChange={(nextValue) =>
+                    <Flex align="center">
+                        <Text flex="1" fontSize="sm">
+                            Timeout
+                        </Text>
+                        <ExpressionBuilder
+                            label="Timeout"
+                            value={timer.initial}
+                            onSave={(expression) =>
                                 onChange(
                                     replaceAt(timers, index, {
                                         ...timer,
                                         initial: {
-                                            ...timer.initial,
-                                            value: {
-                                                ...timer.initial?.value,
-                                                [unit]: Number(nextValue),
-                                            },
+                                            ...(timer.initial || {}),
+                                            type: 'Expression',
+                                            value: expression,
                                         },
                                     })
                                 )
                             }
+                            onClear={() =>
+                                onChange(
+                                    replaceAt(timers, index, {
+                                        ...timer,
+                                    initial: createTimer(options, index)
+                                        .initial,
+                                    })
+                                )
+                            }
                         />
-                    ))}
-                    <LabeledInput
-                        label="Calendar"
-                        value={timer.calendar?.value}
-                        onChange={(nextValue) =>
+                    </Flex>
+                    {timer.initial?.type === 'Expression' ? (
+                        <Box
+                            borderWidth="1px"
+                            p={2}
+                            whiteSpace="pre-wrap"
+                            fontFamily="mono"
+                            fontSize="sm"
+                        >
+                            {timer.initial.value?.code ||
+                                'Empty expression'}
+                        </Box>
+                    ) : (
+                        <PeriodInputs
+                            value={timer.initial}
+                            onChange={(initial) =>
+                                onChange(
+                                    replaceAt(timers, index, {
+                                        ...timer,
+                                        initial,
+                                    })
+                                )
+                            }
+                        />
+                    )}
+                    {options.calendar && <Checkbox.Root
+                        checked={
+                            timer.calendar?.value === 'Business Hour'
+                        }
+                        onCheckedChange={({ checked }) =>
                             onChange(
                                 replaceAt(timers, index, {
                                     ...timer,
                                     calendar: {
-                                        ...(timer.calendar || { type: 'String' }),
-                                        value: nextValue,
+                                        type: 'String',
+                                        value:
+                                            checked === true
+                                                ? 'Business Hour'
+                                                : '',
                                     },
                                 })
                             )
                         }
-                    />
-                    <LabeledInput
-                        label="Recurring"
-                        value={readTypedValue(timer.recurring)}
-                        onChange={(nextValue) =>
+                    >
+                        <Checkbox.HiddenInput />
+                        <Checkbox.Control />
+                        <Checkbox.Label>
+                            Use business days only
+                        </Checkbox.Label>
+                    </Checkbox.Root>}
+                    {options.recurring && <Checkbox.Root
+                        checked={
+                            timer.recurringChecked === true ||
+                            (timer.recurring !== '' &&
+                                timer.recurring != null)
+                        }
+                        onCheckedChange={({ checked }) =>
                             onChange(
                                 replaceAt(timers, index, {
                                     ...timer,
-                                    recurring: replaceTypedValue(
-                                        timer.recurring,
-                                        nextValue
-                                    ),
+                                    recurringChecked:
+                                        checked === true,
+                                    recurring:
+                                        checked === true
+                                            ? timer.recurring &&
+                                              timer.recurring !== ''
+                                                ? timer.recurring
+                                                : emptyPeriod()
+                                            : '',
                                 })
                             )
                         }
-                    />
-                    <LabeledInput
+                    >
+                        <Checkbox.HiddenInput />
+                        <Checkbox.Control />
+                        <Checkbox.Label>
+                            This is a recurring reminder
+                        </Checkbox.Label>
+                    </Checkbox.Root>}
+                    {options.recurring &&
+                        (timer.recurringChecked === true ||
+                        (timer.recurring !== '' &&
+                            timer.recurring != null)) && (
+                        <PeriodInputs
+                            value={timer.recurring}
+                            onChange={(recurring) =>
+                                onChange(
+                                    replaceAt(timers, index, {
+                                        ...timer,
+                                        recurring,
+                                        recurringChecked: true,
+                                    })
+                                )
+                            }
+                        />
+                    )}
+                    {options.showOutput && <LabeledInput
                         label="Output name"
                         value={timer.output?.value?.name}
                         onChange={(name) =>
@@ -620,39 +1355,213 @@ const TimerList = ({ value, onChange }) => {
                                 })
                             )
                         }
-                    />
+                    />}
                 </Section>
             ))}
-            <AddButton onClick={() => onChange([...timers, createTimer()])}>
-                Add Timer
-            </AddButton>
+            {options.allowAdd && (
+                <AddButton
+                    onClick={() =>
+                        onChange([
+                            ...timers,
+                            createTimer(options, timers.length),
+                        ])
+                    }
+                >
+                    Add Timer
+                </AddButton>
+            )}
         </Flex>
     );
 };
 
-export default function StructuredField({ kind, value, onChange }) {
+const renderStructuredEditor = (kind, value, onChange, options) => {
     if (kind === 'VariableUpdates') {
         return <PairList value={value} onChange={onChange} variableUpdates />;
     }
     if (kind === 'InputUpdates') {
         return <PairList value={value} onChange={onChange} />;
     }
+    if (kind === 'ParentVariableUpdates') {
+        return (
+            <ParentVariableList
+                value={value}
+                onChange={onChange}
+            />
+        );
+    }
     if (kind === 'MetadataUpdates') {
         return <MetadataList value={value} onChange={onChange} />;
     }
     if (kind === 'Outputs') {
-        return <OutputList value={value} onChange={onChange} />;
+        return (
+            <OutputList
+                value={value}
+                onChange={onChange}
+                options={options}
+            />
+        );
     }
     if (kind === 'Condition') {
-        return <ConditionGroup value={value} onChange={onChange} />;
+        return (
+            <ConditionGroup
+                value={value}
+                onChange={onChange}
+                allowExpression={options.allowExpression === true}
+            />
+        );
     }
     if (kind === 'Decisions') {
-        return <DecisionList value={value} onChange={onChange} />;
+        return (
+            <DecisionList
+                value={value}
+                onChange={onChange}
+                allowExpression
+            />
+        );
     }
     if (kind === 'Timers') {
-        return <TimerList value={value} onChange={onChange} />;
+        return (
+            <TimerList
+                value={value}
+                onChange={onChange}
+                options={options}
+            />
+        );
+    }
+    if (kind === 'StringCollection') {
+        return (
+            <StringCollection value={value} onChange={onChange} />
+        );
     }
     return null;
+};
+
+const structuredTitles = {
+    VariableUpdates: 'Configure Variable Updates',
+    ParentVariableUpdates: 'Configure Parent Variable Updates',
+    InputUpdates: 'Configure Input Updates',
+    MetadataUpdates: 'Configure Metadata Updates',
+    Outputs: 'Configure Outputs',
+    Condition: 'Configure Conditions',
+    Decisions: 'Configure Decisions',
+    Timers: 'Configure Timers',
+    StringCollection: 'Configure Options',
+};
+
+export default function StructuredField({ kind, options, value, onChange }) {
+    const [open, setOpen] = useState(false);
+    const [draft, setDraft] = useState(() =>
+        value === undefined ? undefined : structuredClone(value)
+    );
+    const title = structuredTitles[kind] || `Configure ${kind}`;
+    const resolvedOptions = {
+        ...options,
+        systemOutputKeys: new Set(
+            options?.enableStepCancellation && Array.isArray(value)
+                ? value
+                      .filter(isStepCancelledOutput)
+                      .map((item) => item?.value?.referenceKey)
+                : []
+        ),
+    };
+    const validationErrors =
+        kind === 'Outputs'
+            ? [
+                  getOutputError(
+                  Array.isArray(draft) ? draft : [],
+                  resolvedOptions
+                  ),
+              ].filter(Boolean)
+            : kind === 'Condition'
+              ? validateConditionGroup(draft)
+              : kind === 'Decisions'
+                ? validateDecisions(draft)
+                : [];
+    if (!structuredTitles[kind]) return null;
+
+    return (
+        <>
+            <Button
+                width="100%"
+                variant="outline"
+                onClick={() => {
+                    setDraft(
+                        value === undefined
+                            ? undefined
+                            : structuredClone(value)
+                    );
+                    setOpen(true);
+                }}
+            >
+                {title}
+            </Button>
+            <Dialog.Root
+                open={open}
+                onOpenChange={({ open: nextOpen }) =>
+                    setOpen(nextOpen)
+                }
+                size="xl"
+                placement="center"
+            >
+                <Portal>
+                    <Dialog.Backdrop />
+                    <Dialog.Positioner>
+                        <Dialog.Content>
+                            <Dialog.Header>
+                                <Dialog.Title>{title}</Dialog.Title>
+                            </Dialog.Header>
+                            <Dialog.Body>
+                                {renderStructuredEditor(
+                                    kind,
+                                    draft,
+                                    setDraft,
+                                    resolvedOptions
+                                )}
+                                {validationErrors.map((error) => (
+                                    <Text
+                                        key={error}
+                                        color="red.600"
+                                        fontSize="sm"
+                                        mt={3}
+                                    >
+                                        {error}
+                                    </Text>
+                                ))}
+                            </Dialog.Body>
+                            <Dialog.Footer>
+                                <Button
+                                    disabled={
+                                        validationErrors.length > 0
+                                    }
+                                    onClick={() => {
+                                        onChange(
+                                            kind === 'Outputs' &&
+                                                Array.isArray(draft)
+                                                ? draft.filter(
+                                                      (item) =>
+                                                          item?.value
+                                                              ?.name
+                                                  )
+                                                : draft
+                                        );
+                                        setOpen(false);
+                                    }}
+                                >
+                                    Save
+                                </Button>
+                                <Button
+                                    variant="outline"
+                                    onClick={() => setOpen(false)}
+                                >
+                                    Cancel
+                                </Button>
+                            </Dialog.Footer>
+                        </Dialog.Content>
+                    </Dialog.Positioner>
+                </Portal>
+            </Dialog.Root>
+        </>
+    );
 }
 
 export {
@@ -663,8 +1572,7 @@ export {
     createInputUpdate,
     createMetadataUpdate,
     createOutput,
+    createParentVariableUpdate,
     createTimer,
     createVariableUpdate,
-    readTypedValue,
-    replaceTypedValue,
 };

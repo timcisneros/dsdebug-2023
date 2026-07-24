@@ -1,4 +1,8 @@
 import { Checkbox } from '@chakra-ui/react';
+import {
+    readBooleanFieldValue,
+    serializeBooleanFieldValue,
+} from '../../../utils/booleanFieldValue';
 
 const CustomCheckbox = ({
     editedNode,
@@ -7,36 +11,22 @@ const CustomCheckbox = ({
     field,
     getDisplayName,
     currentActivityName,
+    wrapperType,
 }) => {
-    // Function to interpret value as boolean
-    function interpretAsBoolean(value, boolValues) {
-        if (boolValues) {
-            return value === boolValues[0];
-        }
-        return value === true || value === 'true'; // Handle standard boolean values
-    }
-
-    // Function to convert boolean back to value
-    function convertToCustomValue(boolValue, boolValues) {
-        if (boolValues) {
-            return boolValue ? boolValues[0] : boolValues[1];
-        }
-        return boolValue; // Handle standard boolean values
-    }
-
-    // Check if field has custom boolean values defined
     const boolValues = field.config?.boolValues;
-
-    // Interpret the current value as boolean for checkbox state
-    const isChecked = interpretAsBoolean(
+    const isChecked = readBooleanFieldValue(
         getNestedValue(editedNode, field.path),
         boolValues
     );
 
-    // Handle checkbox change
     const handleChange = ({ checked }) => {
-        // Convert the new checkbox state back to value
-        const newValue = convertToCustomValue(checked === true, boolValues);
+        const newValue = serializeBooleanFieldValue(
+            checked === true,
+            {
+                boolValues,
+                wrapperType,
+            }
+        );
         handleInputChange(
             field.path,
             newValue,

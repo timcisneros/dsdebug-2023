@@ -27,3 +27,31 @@ export const updateWorkflowNameInData = (data, nextName) => ({
             : cell
     ),
 });
+
+export const inheritDefinedVariableMetadata = (
+    newVariable,
+    existingVariables
+) => {
+    if (
+        !newVariable?.value ||
+        Object.hasOwn(newVariable.value, 'isSecret')
+    ) {
+        return newVariable;
+    }
+
+    const workflowUsesSecretMetadata = (existingVariables ?? []).some(
+        (variable) =>
+            variable?.value &&
+            Object.hasOwn(variable.value, 'isSecret')
+    );
+
+    return workflowUsesSecretMetadata
+        ? {
+              ...newVariable,
+              value: {
+                  ...newVariable.value,
+                  isSecret: false,
+              },
+          }
+        : newVariable;
+};

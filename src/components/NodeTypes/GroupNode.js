@@ -7,7 +7,7 @@ const resizeHandleStyle = { pointerEvents: 'all', zIndex: 1001 };
 const resizeLineStyle = { pointerEvents: 'all', zIndex: 1000 };
 
 const GroupNode = ({ id, data, selected }) => {
-    const { name, attrs } = data;
+    const { name, attrs, color } = data;
     const displayName = name?.value || '';
     const { setData } = useWorkflowActions();
 
@@ -47,7 +47,9 @@ const GroupNode = ({ id, data, selected }) => {
                 width="100%"
                 height="100%"
                 border="2px dashed"
-                borderColor={selected ? 'black' : '#757575'}
+                borderColor={
+                    selected ? 'black' : color?.value || '#757575'
+                }
                 cursor="move"
                 pointerEvents="none"
             >

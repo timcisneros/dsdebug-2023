@@ -1,0 +1,2928 @@
+{
+  "format": "dsdebug.clm-designer-presentation",
+  "version": 1,
+  "sourcePath": "$.designerPresentation",
+  "activities": {
+    "StartActivity": {
+      "model": {
+        "activityName": "StartActivity",
+        "type": "springcm.Circle",
+        "group": "hidden",
+        "position": {
+          "x": 86,
+          "y": 70
+        },
+        "icon": {
+          "path": "start.svg#Dark",
+          "color": "white"
+        },
+        "attrs": {
+          "circle": {
+            "fill": "#A0CC23"
+          },
+          "text": {
+            "text": "Start"
+          },
+          "rect": {
+            "fill": "#A0CC23"
+          }
+        }
+      }
+    },
+    "EndActivity": {
+      "model": {
+        "activityName": "EndActivity",
+        "type": "springcm.Circle",
+        "group": "engineActivities",
+        "icon": {
+          "path": "finish.svg#Dark",
+          "color": "white"
+        },
+        "attrs": {
+          ".circle-container": {
+            "fill": "#29bdbe",
+            "class": "circle-container theme_primary_fill"
+          },
+          "text": {
+            "text": "Finish"
+          },
+          "rect": {
+            "fill": "#29bdbe",
+            "class": "theme_primary_fill"
+          }
+        }
+      }
+    },
+    "GroupBoxActivity": {
+      "model": {
+        "activityName": "GroupBoxActivity",
+        "type": "springcm.Group",
+        "group": "engineActivities",
+        "icon": {
+          "path": "group.svg#Concepts",
+          "color": "#3366cc"
+        },
+        "attrs": {
+          "text": {
+            "text": "Group"
+          },
+          ".body": {
+            "width": 150,
+            "height": 150,
+            "stroke": "#000000",
+            "stroke-dasharray": "6",
+            "stroke-width": 2,
+            "rx": 1,
+            "ry": 1,
+            "pointer-events": "stroke"
+          },
+          ".label-rect": {
+            "ref": ".body",
+            "ref-width": 1,
+            "ref-x": 0,
+            "ref-y": -30,
+            "height": 25
+          },
+          ".label-group": {
+            "ref": ".label-rect",
+            "ref-x": 0,
+            "ref-y": 0
+          },
+          ".label-wrap": {
+            "ref": ".label-rect",
+            "ref-width": 1,
+            "ref-height": 1
+          },
+          ".label": {
+            "x": "50%",
+            "y": "1.3em",
+            "text-anchor": "middle",
+            "font-family": "Arial",
+            "font-size": 14,
+            "fill": "#000000"
+          }
+        }
+      }
+    },
+    "LaneActivity": {
+      "model": {
+        "activityName": "LaneActivity",
+        "type": "springcm.Lane",
+        "group": "engineActivities",
+        "icon": {
+          "path": "lane.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Lane"
+          },
+          ".body": {
+            "width": 500,
+            "height": 150,
+            "pointer-events": "stroke"
+          },
+          ".header": {
+            "width": 30,
+            "ref": ".body",
+            "ref-height": 1,
+            "pointer-events": "visiblePainted"
+          },
+          ".label": {
+            "transform": "rotate(-90)",
+            "ref": ".header",
+            "ref-x": 10,
+            "ref-y": ".5",
+            "y": "1.2em",
+            "font-family": "Arial",
+            "font-size": 14,
+            "x-alignment": "middle",
+            "text-anchor": "middle"
+          }
+        }
+      }
+    },
+    "PoolActivity": {
+      "model": {
+        "activityName": "PoolActivity",
+        "type": "springcm.Lane",
+        "group": "engineActivities",
+        "icon": {
+          "path": "pool.svg#Concepts",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Pool"
+          },
+          ".body": {
+            "width": 500,
+            "height": 150,
+            "pointer-events": "stroke"
+          },
+          ".header": {
+            "width": 30,
+            "ref": ".body",
+            "ref-height": 1,
+            "pointer-events": "visiblePainted"
+          },
+          ".label": {
+            "transform": "rotate(-90)",
+            "ref": ".header",
+            "ref-x": 10,
+            "ref-y": ".5",
+            "y": "1.2em",
+            "font-family": "Arial",
+            "font-size": 14,
+            "x-alignment": "middle",
+            "text-anchor": "middle"
+          }
+        }
+      }
+    },
+    "CreateFolderActivity": {
+      "model": {
+        "activityName": "CreateFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "create_folder.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Create Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateFolderDescriptionActivity": {
+      "model": {
+        "activityName": "UpdateFolderDescriptionActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_folder_description.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Folder Description"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "SendEmailActivity": {
+      "model": {
+        "activityName": "SendEmailActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "email.svg#Dark",
+          "color": "#f15a22"
+        },
+        "attrs": {
+          "text": {
+            "text": "Email"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CopyFolderActivity": {
+      "model": {
+        "activityName": "CopyFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "copy_folder.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Copy or Move Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CopyMoveDocumentActivity": {
+      "model": {
+        "activityName": "CopyMoveDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "copy_move_document.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Copy or Move Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "ApproveDocumentsActivity": {
+      "model": {
+        "activityName": "ApproveDocumentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "approve_documents.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Approve"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "approved",
+          "name": "Approved"
+        },
+        {
+          "value": "rejected",
+          "name": "Rejected"
+        },
+        {
+          "value": "action canceled",
+          "name": "Cancel"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "EditDocumentsActivity": {
+      "model": {
+        "activityName": "EditDocumentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "edit_document.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Edit Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Action Rejected",
+          "name": "ActionRejected"
+        },
+        {
+          "value": "Failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "EditFormActivity": {
+      "model": {
+        "activityName": "EditFormActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "edit_form.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Edit Form"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateDocumentKeywordActivity": {
+      "model": {
+        "activityName": "UpdateDocumentKeywordActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "copy_move_document.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Document Keywords"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "FullPageEditFormActivity": {
+      "model": {
+        "activityName": "FullPageEditFormActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "full_page_edit_form.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Full Page Edit Form"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "FullPageFillFormActivity": {
+      "model": {
+        "activityName": "FullPageFillFormActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "full_page_fill_form.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Full Page Fill Form"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "FillFormActivity": {
+      "model": {
+        "activityName": "FillFormActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "fill_form.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Fill Form"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateStatusActivity": {
+      "model": {
+        "activityName": "UpdateStatusActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "status_change.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Information"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateVariableActivity": {
+      "model": {
+        "activityName": "UpdateVariableActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_variable_value.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Variable Value"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "updated",
+          "name": "Updated"
+        },
+        {
+          "value": "not updated",
+          "name": "Not Updated"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ResourceVariableActivity": {
+      "model": {
+        "activityName": "ResourceVariableActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "resource_variable.svg#Dark",
+          "color": "#3366cc"
+        },
+        "attrs": {
+          "text": {
+            "text": "Resource Variable"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "not enough resources",
+          "name": "Not Enough Resources"
+        },
+        {
+          "value": "action executed",
+          "name": "Action Executed"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "RuleActivity": {
+      "model": {
+        "activityName": "RuleActivity",
+        "type": "springcm.Diamond",
+        "group": "engineActivities",
+        "icon": {
+          "path": "rule.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Rule"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "true",
+          "name": "True"
+        },
+        {
+          "value": "false",
+          "name": "False"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ChoiceActivity": {
+      "model": {
+        "activityName": "ChoiceActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "approve_documents.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Choice"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "RoutingActivity": {
+      "model": {
+        "activityName": "RoutingActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "approve_documents.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Routing"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "XPathForEachLoopActivity": {
+      "model": {
+        "activityName": "XPathForEachLoopActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "for_each_loop.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "For-Each Loop"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "step",
+          "name": "Step",
+          "display": "Step"
+        },
+        {
+          "value": "loop end",
+          "name": "Loop End",
+          "display": "Loop End"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "NextLoopActivity": {
+      "model": {
+        "activityName": "NextLoopActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "next_loop.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Next Loop"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "next step",
+          "name": "Next Step"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateDocumentMetadataActivity": {
+      "model": {
+        "activityName": "UpdateDocumentMetadataActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_metadata.svg#Dark",
+          "color": "#CC3791"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Document Metadata Value"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateFolderMetadataActivity": {
+      "model": {
+        "activityName": "UpdateFolderMetadataActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_folder_metadata_value.svg#Dark",
+          "color": "#e78926"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Folder Metadata Value"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "FindDocumentActivity": {
+      "model": {
+        "activityName": "FindDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_document.svg#Dark",
+          "color": "#2BBCB6"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateXMLVariableFromCSVActivity": {
+      "model": {
+        "activityName": "UpdateXMLVariableFromCSVActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_xml_variable_from_csv.svg#Dark",
+          "color": "#e78926"
+        },
+        "attrs": {
+          "text": {
+            "text": "Create Variable from CSV"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateVariableFromCSVActivity": {
+      "model": {
+        "activityName": "UpdateVariableFromCSVActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_xml_variable_from_csv.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Variable From CSV"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateVariableFromXMLActivity": {
+      "model": {
+        "activityName": "UpdateVariableFromXMLActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_xml_variable_from_csv.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Variable From XML"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ChooseDocumentsActivity": {
+      "model": {
+        "activityName": "ChooseDocumentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "choose_documents.svg#Dark",
+          "color": "#ecb900"
+        },
+        "attrs": {
+          "text": {
+            "text": "Choose Documents"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Action Rejected",
+          "name": "ActionRejected"
+        }
+      ]
+    },
+    "ForLoopActivity": {
+      "model": {
+        "activityName": "ForLoopActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "for_each_loop.svg#Dark",
+          "color": "#29BDBE"
+        },
+        "attrs": {
+          "text": {
+            "text": "For Loop"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "step",
+          "name": "Step",
+          "display": "Step"
+        },
+        {
+          "value": "loop end",
+          "name": "Loop End",
+          "display": "Loop End"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "EmailDocumentActivity": {
+      "model": {
+        "activityName": "EmailDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "email_document.svg#Dark",
+          "color": "#E06109"
+        },
+        "attrs": {
+          "text": {
+            "text": "Email Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "CheckInDocumentActivity": {
+      "model": {
+        "activityName": "CheckInDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "check_in_document.svg#Dark",
+          "color": "#29BDBE"
+        },
+        "attrs": {
+          "text": {
+            "text": "Check In Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CheckOutDocumentCancelActivity": {
+      "model": {
+        "activityName": "CheckOutDocumentCancelActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "check_out_document_cancellation.svg#Dark",
+          "color": "#CA2D2E"
+        },
+        "attrs": {
+          "text": {
+            "text": "Check Out Document Cancellation"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CheckOutDocumentActivity": {
+      "model": {
+        "activityName": "CheckOutDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "check_out_document.svg#Dark",
+          "color": "#29BDBE"
+        },
+        "attrs": {
+          "text": {
+            "text": "Check Out Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "FindFolderActivity": {
+      "model": {
+        "activityName": "FindFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_folder.svg#Dark",
+          "color": "#E98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "RenameDocumentActivity": {
+      "model": {
+        "activityName": "RenameDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Rename Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CancelElectronicSignatureActivity": {
+      "model": {
+        "activityName": "CancelElectronicSignatureActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "cancel_electronic_signature.svg#Dark",
+          "color": "#ca2d2e"
+        },
+        "attrs": {
+          "text": {
+            "text": "Cancel Electronic Signature"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CompareDocumentVersionsActivity": {
+      "model": {
+        "activityName": "CompareDocumentVersionsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "compare_document_versions.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Compare Document Versions"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        },
+        {
+          "value": "compare timeout",
+          "name": "Compare Timeout"
+        },
+        {
+          "value": "no version",
+          "name": "No Version"
+        }
+      ]
+    },
+    "CreateLinkActivity": {
+      "model": {
+        "activityName": "CreateLinkActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "create_link.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Create Link"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ChooseUsersActivity": {
+      "model": {
+        "activityName": "ChooseUsersActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "choose_users.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Choose Users"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "Action Completed",
+          "name": "ActionCompleted"
+        },
+        {
+          "value": "Action Rejected",
+          "name": "ActionRejected"
+        }
+      ]
+    },
+    "ReviewAndSendForSignatureActivity": {
+      "model": {
+        "activityName": "ReviewAndSendForSignatureActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "review_and_send_for_signature.svg#Dark",
+          "color": "#ecb900"
+        },
+        "attrs": {
+          "text": {
+            "text": "Review and Send for Signature"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "action Completed - Sent by Sender",
+          "name": "Action Completed - Sent by Sender"
+        },
+        {
+          "value": "action Completed - Rejected by Sender",
+          "name": "Action Completed - Rejected by Sender"
+        },
+        {
+          "value": "action canceled",
+          "name": "Action Canceled"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "SendForSignatureActivity": {
+      "model": {
+        "activityName": "SendForSignatureActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "send_for_signature.svg#Dark",
+          "color": "#1b9d1d"
+        },
+        "attrs": {
+          "text": {
+            "text": "Send for Signature"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "cancelled",
+          "name": "Cancelled"
+        },
+        {
+          "value": "signed",
+          "name": "Signed"
+        },
+        {
+          "value": "rejected",
+          "name": "Rejected"
+        },
+        {
+          "value": "updated",
+          "name": "Updated"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "CompareDocumentsActivity": {
+      "model": {
+        "activityName": "CompareDocumentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "compare_documents.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Compare Documents"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        },
+        {
+          "value": "compare timeout",
+          "name": "Compare Timeout"
+        }
+      ]
+    },
+    "ReviewAndSendForExternalReviewActivity": {
+      "model": {
+        "activityName": "ReviewAndSendForExternalReviewActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#1b9d1d"
+        },
+        "attrs": {
+          "text": {
+            "text": "Review and Send for External Review"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "action Completed - External Review Rejected by Sender",
+          "name": "Action Completed - External Review Rejected by Sender"
+        },
+        {
+          "value": "action Completed - External Review Sent by Sender",
+          "name": "Action Completed - External Review Sent by Sender"
+        },
+        {
+          "value": "action canceled",
+          "name": "Action Canceled"
+        },
+        {
+          "value": "canceled",
+          "name": "Canceled"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "EvaluateXPathActivity": {
+      "model": {
+        "activityName": "EvaluateXPathActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "evaluate_xpath.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Evaluate an XPath"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "match",
+          "name": "Match"
+        },
+        {
+          "value": "no match",
+          "name": "No Match"
+        }
+      ]
+    },
+    "SendForExternalReviewNewActivity": {
+      "model": {
+        "activityName": "SendForExternalReviewNewActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "send_for_external_review.svg#Dark",
+          "color": "#1b9d1d"
+        },
+        "attrs": {
+          "text": {
+            "text": "Send for External Review"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "cancelled - Invalid Recipient",
+          "name": "Cancelled - Invalid Recipient"
+        },
+        {
+          "value": "cancelled - Manual Override",
+          "name": "Cancelled - Manual Override"
+        },
+        {
+          "value": "completed without Document",
+          "name": "Completed without Document"
+        },
+        {
+          "value": "completed with Document",
+          "name": "Completed with Document"
+        },
+        {
+          "value": "expired",
+          "name": "Expired"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateSalesForceActivity": {
+      "model": {
+        "activityName": "UpdateSalesForceActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_salesforce.svg#Dark",
+          "color": "#212121"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Salesforce"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "Timed Out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "WaitForSignatureActivity": {
+      "model": {
+        "activityName": "WaitForSignatureActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "wait_for_signature.svg#Dark",
+          "color": "#1b9d1d"
+        },
+        "attrs": {
+          "text": {
+            "text": "Wait for Signature"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "cancelled",
+          "name": "Cancelled"
+        },
+        {
+          "value": "signed",
+          "name": "Signed"
+        },
+        {
+          "value": "rejected",
+          "name": "Rejected"
+        },
+        {
+          "value": "updated",
+          "name": "Updated"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "WaitForExternalReviewActivity": {
+      "model": {
+        "activityName": "WaitForExternalReviewActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "wait_for_external_review.svg#Dark",
+          "color": "#1b9d1d"
+        },
+        "attrs": {
+          "text": {
+            "text": "Wait for External Review"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "cancelled - Invalid Recipient",
+          "name": "Cancelled - Invalid Recipient"
+        },
+        {
+          "value": "cancelled - Manual Override",
+          "name": "Cancelled - Manual Override"
+        },
+        {
+          "value": "completed without Document",
+          "name": "Completed without Document"
+        },
+        {
+          "value": "completed with Document",
+          "name": "Completed with Document"
+        },
+        {
+          "value": "expired",
+          "name": "Expired"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "WriteTextDocumentActivity": {
+      "model": {
+        "activityName": "WriteTextDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "write_text_doc.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Write Text Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "WorkflowActivity": {
+      "model": {
+        "activityName": "WorkflowActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#757575"
+        },
+        "attrs": {
+          "text": {
+            "text": "Workflow"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "child workflow aborted",
+          "name": "Child Workflow Aborted"
+        },
+        {
+          "value": "child workflow failure",
+          "name": "Child Workflow Failure"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "success",
+          "name": "Success"
+        }
+      ]
+    },
+    "GetDocumentAttachmentsActivity": {
+      "model": {
+        "activityName": "GetDocumentAttachmentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_attachments.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find Attachments"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "has attachments",
+          "name": "Has Attachments"
+        },
+        {
+          "value": "no attachments",
+          "name": "No Attachments"
+        }
+      ]
+    },
+    "FindDocumentsByFolderActivity": {
+      "model": {
+        "activityName": "FindDocumentsByFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_documents_by_folder.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find Documents by Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "match",
+          "name": "Match"
+        },
+        {
+          "value": "no match",
+          "name": "No Match"
+        }
+      ]
+    },
+    "FindDocumentsByMetadataActivity": {
+      "model": {
+        "activityName": "FindDocumentsByMetadataActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_documents_by_metadata.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find Documents by Metadata"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "match",
+          "name": "Match"
+        },
+        {
+          "value": "no match",
+          "name": "No Match"
+        }
+      ]
+    },
+    "SetWorkflowScopeNameActivity": {
+      "model": {
+        "activityName": "SetWorkflowScopeNameActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "set_workflow_process_name.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Set Workflow Process Name"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "AddWatchedDocumentsActivity": {
+      "model": {
+        "activityName": "AddWatchedDocumentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "add_documents_to_watchlist.svg#Dark",
+          "color": "#757575"
+        },
+        "attrs": {
+          "text": {
+            "text": "Add Documents to Watched Documents List"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "XmlMergeDocumentActivity": {
+      "model": {
+        "activityName": "XmlMergeDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "xml_merge_doc.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "XML Merge Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "SplitDocumentActivity": {
+      "model": {
+        "activityName": "SplitDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "split_document.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Split Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "MergePdfDocumentActivity": {
+      "model": {
+        "activityName": "MergePdfDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "merge_pdf_document.svg#Dark",
+          "color": "#3366cc"
+        },
+        "attrs": {
+          "text": {
+            "text": "Combine Documents"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "UpdateParentVariableActivity": {
+      "model": {
+        "activityName": "UpdateParentVariableActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_parent_variable.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Parent Variable"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "updated",
+          "name": "Updated"
+        },
+        {
+          "value": "not updated",
+          "name": "Not Updated"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "LogActivity": {
+      "model": {
+        "activityName": "LogActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "logger.svg#Dark",
+          "color": "#e0e0e0"
+        },
+        "attrs": {
+          "text": {
+            "text": "Logger"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "RemoveWatchedDocumentsActivity": {
+      "model": {
+        "activityName": "RemoveWatchedDocumentsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#757575"
+        },
+        "attrs": {
+          "text": {
+            "text": "Remove Documents from Watched Documents List"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ExtractPdfFieldsActivity": {
+      "model": {
+        "activityName": "ExtractPdfFieldsActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "extract_pdf_fields.svg#Dark",
+          "color": "#511e36"
+        },
+        "attrs": {
+          "text": {
+            "text": "Extract PDF Fields"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "FindOrCreateSalesForceFolderActivity": {
+      "model": {
+        "activityName": "FindOrCreateSalesForceFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "create_salesforce_folder.svg#Dark",
+          "color": "#212121"
+        },
+        "attrs": {
+          "text": {
+            "text": "Create Salesforce Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "SalesforceEtlActivity": {
+      "model": {
+        "activityName": "SalesforceEtlActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "salesforce_etl.svg#Dark",
+          "color": "#212121"
+        },
+        "attrs": {
+          "text": {
+            "text": "Salesforce ETL"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "InsertSalesforceActivity": {
+      "model": {
+        "activityName": "InsertSalesforceActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "create_new_salesforce_object.svg#Dark",
+          "color": "#212121"
+        },
+        "attrs": {
+          "text": {
+            "text": "Create New Salesforce Object"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "Timed Out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "DocLauncherActivity": {
+      "model": {
+        "activityName": "DocLauncherActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "doc_launcher.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Document Generation"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "conditional success",
+          "name": "Conditional Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "GetNextAutoNumberValueActivity": {
+      "model": {
+        "activityName": "GetNextAutoNumberValueActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#3366cc"
+        },
+        "attrs": {
+          "text": {
+            "text": "Get Next Autonumber Value"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "AddSalesForceTaskActivity": {
+      "model": {
+        "activityName": "AddSalesForceTaskActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "add_salesforce_task.svg#Dark",
+          "color": "#212121"
+        },
+        "attrs": {
+          "text": {
+            "text": "Add Salesforce Task"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "Timed Out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "AddSalesForceActivityHistoryActivity": {
+      "model": {
+        "activityName": "AddSalesForceActivityHistoryActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "add_salesforce_activity_history.svg#Dark",
+          "color": "#212121"
+        },
+        "attrs": {
+          "text": {
+            "text": "Add Salesforce Activity History"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "Timed Out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "FindEOSParentFolderActivity": {
+      "model": {
+        "activityName": "FindEOSParentFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_eos_parent_folder.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find EOS Parent Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "found",
+          "name": "Found"
+        },
+        {
+          "value": "not found",
+          "name": "Not Found"
+        }
+      ]
+    },
+    "FindOrCreateEOSFolderActivity": {
+      "model": {
+        "activityName": "FindOrCreateEOSFolderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_or_create_eos_folder.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find or Create EOS Parent Folder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "GetPathActivity": {
+      "model": {
+        "activityName": "GetPathActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "get_path.svg#Dark",
+          "color": "#3366cc"
+        },
+        "attrs": {
+          "text": {
+            "text": "Get Path"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ExcelEtlActivity": {
+      "model": {
+        "activityName": "ExcelEtlActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "excel_etl.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Excel ETL"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "HttpClientActivity": {
+      "model": {
+        "activityName": "HttpClientActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "http_client.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Http Client"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "response failure",
+          "name": "Response Failure"
+        }
+      ]
+    },
+    "UpdateWorkflowOutputActivity": {
+      "model": {
+        "activityName": "UpdateWorkflowOutputActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "set_workflow_output.svg#Dark",
+          "color": "#757575"
+        },
+        "attrs": {
+          "text": {
+            "text": "Set Workflow Output"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "set",
+          "name": "Set"
+        },
+        {
+          "value": "not set",
+          "name": "Not Set"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "DecisionActivity": {
+      "model": {
+        "activityName": "DecisionActivity",
+        "type": "springcm.Diamond",
+        "group": "engineActivities",
+        "icon": {
+          "path": "rule.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Decision"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "UpdateSecurityActivity": {
+      "model": {
+        "activityName": "UpdateSecurityActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "update_security.svg#Dark",
+          "color": "#1A237E"
+        },
+        "attrs": {
+          "text": {
+            "text": "Update Security"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "WaitForSignal": {
+      "model": {
+        "activityName": "WaitForSignal",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "wait_for_signal.svg#Dark",
+          "color": "#99ca3c"
+        },
+        "attrs": {
+          "text": {
+            "text": "Wait for Signal"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "timeout",
+          "name": "Timeout"
+        },
+        {
+          "value": "signalled",
+          "name": "Signalled"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "SimpleDelayActivity": {
+      "model": {
+        "activityName": "SimpleDelayActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#99ca3c"
+        },
+        "attrs": {
+          "text": {
+            "text": "Timer Trigger"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "AppendTextDocumentActivity": {
+      "model": {
+        "activityName": "AppendTextDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Append Text Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "WatermarkDocumentActivity": {
+      "model": {
+        "activityName": "WatermarkDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Watermark Document"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "SearchActivity": {
+      "model": {
+        "activityName": "SearchActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "search.svg#Dark",
+          "color": "#607D8B"
+        },
+        "attrs": {
+          "text": {
+            "text": "Search"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CreateDocumentActivity": {
+      "model": {
+        "activityName": "CreateDocumentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Create or Upload Doc"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "action canceled",
+          "name": "Action Canceled"
+        },
+        {
+          "value": "action completed",
+          "name": "Action Completed"
+        },
+        {
+          "value": "failure",
+          "name": "Failure "
+        }
+      ]
+    },
+    "EvaluateDocumentText": {
+      "model": {
+        "activityName": "EvaluateDocumentText",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "evaluate_text.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Evaluate Document Text"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "match",
+          "name": "Match"
+        },
+        {
+          "value": "no match",
+          "name": "No Match"
+        }
+      ]
+    },
+    "DataReconciliationActivity": {
+      "model": {
+        "activityName": "DataReconciliationActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "xml_merge_doc.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Data Reconciliation"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "WebServiceActivity": {
+      "model": {
+        "activityName": "WebServiceActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "invoke_web_service.svg#Dark",
+          "color": "#99ca3c"
+        },
+        "attrs": {
+          "text": {
+            "text": "Invoke Web Service"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "webservice execution failed",
+          "name": "Webservice Execution Failed"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "ScheduleDocumentReminderActivity": {
+      "model": {
+        "activityName": "ScheduleDocumentReminderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "schedule_doc_reminder.svg#Dark",
+          "color": "#99ca3c"
+        },
+        "attrs": {
+          "text": {
+            "text": "Schedule Document Reminder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "duplicate reminder",
+          "name": "Duplicate Reminder"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "DeleteDocumentReminderActivity": {
+      "model": {
+        "activityName": "DeleteDocumentReminderActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#99ca3c"
+        },
+        "attrs": {
+          "text": {
+            "text": "Delete Document Reminder"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure reminder not found",
+          "name": "Failure Reminder Not Found"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "CompareTrackedContentActivity": {
+      "model": {
+        "activityName": "CompareTrackedContentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "compare_tracked_content.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Compare Tracked Content"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "GetTrackedContentActivity": {
+      "model": {
+        "activityName": "GetTrackedContentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "compare_tracked_content.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Get Tracked Content"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "MergeTrackedContentActivity": {
+      "model": {
+        "activityName": "MergeTrackedContentActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "xml_merge_doc.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Merge Tracked Content"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "UseNavigatorAIActivity": {
+      "model": {
+        "activityName": "UseNavigatorAIActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "evaluate_text.svg#Dark",
+          "color": "#d13393"
+        },
+        "attrs": {
+          "text": {
+            "text": "Use AI Data Insights"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "FindUserActivity": {
+      "model": {
+        "activityName": "FindUserActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_user.svg#Dark",
+          "color": "#29bdbe"
+        },
+        "attrs": {
+          "text": {
+            "text": "Find User"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    },
+    "ConvertJsonToXmlActivity": {
+      "model": {
+        "activityName": "ConvertJsonToXmlActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "generic.svg#Dark",
+          "color": "#f7b618"
+        },
+        "attrs": {
+          "text": {
+            "text": "Convert Json to Xml"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        },
+        {
+          "value": "timed out",
+          "name": "Timed Out"
+        }
+      ]
+    },
+    "UnsupportedActivity": {
+      "model": {
+        "activityName": "UnsupportedActivity",
+        "type": "springcm.Step",
+        "group": "hidden",
+        "icon": {
+          "path": "unsupported.svg#Dark",
+          "color": "#ff4f19"
+        },
+        "attrs": {
+          "text": {
+            "text": "Unsupported Step"
+          }
+        }
+      }
+    },
+    "DataReviewActivity": {
+      "model": {
+        "activityName": "DataReviewActivity",
+        "type": "springcm.Step",
+        "group": "engineActivities",
+        "icon": {
+          "path": "find_documents_by_metadata.svg#Dark",
+          "color": "#e98824"
+        },
+        "attrs": {
+          "text": {
+            "text": "Review Data"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "value": "success",
+          "name": "Success"
+        },
+        {
+          "value": "failure",
+          "name": "Failure"
+        }
+      ]
+    }
+  }
+}

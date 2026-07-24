@@ -846,6 +846,15 @@ const StepList = () => {
                 </GridItem>
                 <GridItem>
                     <Step
+                        stepName="Use AI Data Insights"
+                        stepImage="evaluate_text.svg"
+                        stepImageColor="#d13393"
+                        stepType="StepNode"
+                        activityName="UseNavigatorAIActivity"
+                    />
+                </GridItem>
+                <GridItem>
+                    <Step
                         stepName="Wait for External Review"
                         stepImage="wait_for_external_review.svg"
                         stepImageColor="#1b9d1d"

@@ -33,6 +33,7 @@ test('documents resource command trees', () => {
     assert.equal(definitions.has('node'), true);
     assert.equal(definitions.has('link'), true);
     assert.equal(definitions.has('workflow'), true);
+    assert.equal(definitions.has('macro'), true);
 
     const actionNames = (command) =>
         definitions.get(command).subcommands.map(({ name }) => name);
@@ -64,6 +65,21 @@ test('documents resource command trees', () => {
     assert.doesNotMatch(nodeCreate.usage, /alias/);
     assert.equal(nodeCreate.usage, '<activityName> [x y]');
 
+    const nodePatch = definitions
+        .get('node')
+        .subcommands.find(({ name }) => name === 'patch');
+    assert.match(nodePatch.usage, /<json>/);
+
+    const nodeField = definitions
+        .get('node')
+        .subcommands.find(({ name }) => name === 'field');
+    assert.match(nodeField.usage, /set\|expression\|unset/);
+
+    const linkPatch = definitions
+        .get('link')
+        .subcommands.find(({ name }) => name === 'patch');
+    assert.match(linkPatch.usage, /<json>/);
+
     const variableCreate = definitions
         .get('variable')
         .subcommands.find(({ name }) => name === 'create');
@@ -78,6 +94,11 @@ test('documents resource command trees', () => {
         .get('alias')
         .subcommands.find(({ name }) => name === 'create');
     assert.equal(aliasCreate.pipelineInput, 'a single item containing id');
+
+    const macroCreate = definitions
+        .get('macro')
+        .subcommands.find(({ name }) => name === 'create');
+    assert.match(macroCreate.usage, /<command>/);
 });
 
 test("documents primitive pipeline values with '.'", () => {

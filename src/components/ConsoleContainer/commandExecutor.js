@@ -9,6 +9,7 @@ export const executeParsedCommands = async ({
     onError,
     onStatus,
     parsedCommands,
+    resolveCommand,
     setOutputSuppressed,
     throwIfAborted,
 }) => {
@@ -35,12 +36,26 @@ export const executeParsedCommands = async ({
         for (let index = 0; index < commandGroup.pipeline.length; index++) {
             throwIfAborted();
             const parsedCommand = commandGroup.pipeline[index];
-            const command = commandRegistry.get(parsedCommand.name);
+            const command =
+                commandRegistry.get(parsedCommand.name) ??
+                resolveCommand?.(parsedCommand.name);
             if (!command?.execute) {
                 onError(`Command not found: ${parsedCommand.name}`);
                 previousSucceeded = false;
                 pipelineValue = [];
                 setStatus(127);
+                continue;
+            }
+            if (
+                command.standaloneOnly &&
+                commandGroup.pipeline.length > 1
+            ) {
+                onError(
+                    `Command '${parsedCommand.name}' cannot be used in a pipeline.`
+                );
+                previousSucceeded = false;
+                pipelineValue = [];
+                setStatus(2);
                 continue;
             }
 
