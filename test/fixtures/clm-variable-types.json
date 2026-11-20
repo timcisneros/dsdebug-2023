@@ -1,0 +1,1233 @@
+{
+  "format": "dsdebug.clm-variable-type-contracts",
+  "version": 1,
+  "verifiedDate": "2026-10-20",
+  "designerVersion": "26.6.0.2062",
+  "provenance": "Synthetic names passed to the live CLM variable factory, chooser serializer, schema path generator, and merge-tag formatter. No workflow was modified. Random schema GUIDs omitted. Content and System are internal types, not creatable dropdown options. Built-ins and renamed incoming content use the live defaults and incoming-content factory on detached objects.",
+  "creatableTypes": [
+    "Document",
+    "Folder",
+    "Actor",
+    "Date",
+    "Number",
+    "Text",
+    "CustomXml",
+    "Iterator",
+    "IdList"
+  ],
+  "types": {
+    "Document": {
+      "declaration": {
+        "type": "Xml",
+        "value": {
+          "name": "ExampleDocument",
+          "displayName": "ExampleDocument",
+          "description": "",
+          "displayType": "Document",
+          "schema": {
+            "nodes": [
+              {
+                "name": "Documents",
+                "nodes": [
+                  {
+                    "name": "Document",
+                    "nodes": [
+                      {
+                        "name": "Id",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "Description",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "Name",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "ParentFolderId",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "CreatedBy",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "CreatedDate",
+                        "dataType": "dateTime",
+                        "type": "element"
+                      },
+                      {
+                        "name": "ParentFolderName",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "UpdatedBy",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "UpdatedDate",
+                        "dataType": "dateTime",
+                        "type": "element"
+                      },
+                      {
+                        "name": "IsFormDocument",
+                        "dataType": "boolean",
+                        "type": "element"
+                      },
+                      {
+                        "name": "IsTermDocument",
+                        "dataType": "boolean",
+                        "type": "element"
+                      },
+                      {
+                        "name": "EditDocumentURL",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "IsCheckedOut",
+                        "dataType": "boolean",
+                        "type": "element"
+                      },
+                      {
+                        "name": "PageCount",
+                        "dataType": "string",
+                        "type": "element"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false,
+          "isContent": false,
+          "isLocal": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleDocument",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument%>"
+        },
+        {
+          "path": "ExampleDocument.Documents",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.Id",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.Id"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.Id%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.Description",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.Description"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.Description%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.Name",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.Name"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.Name%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.ParentFolderId",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.ParentFolderId"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.ParentFolderId%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.CreatedBy",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.CreatedBy"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.CreatedBy%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.CreatedDate",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.CreatedDate"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.CreatedDate%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.ParentFolderName",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.ParentFolderName"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.ParentFolderName%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.UpdatedBy",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.UpdatedBy"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.UpdatedBy%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.UpdatedDate",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.UpdatedDate"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.UpdatedDate%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.IsFormDocument",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.IsFormDocument"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.IsFormDocument%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.IsTermDocument",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.IsTermDocument"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.IsTermDocument%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.EditDocumentURL",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.EditDocumentURL"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.EditDocumentURL%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.IsCheckedOut",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.IsCheckedOut"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.IsCheckedOut%>"
+        },
+        {
+          "path": "ExampleDocument.Documents.Document.PageCount",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleDocument.Documents.Document.PageCount"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleDocument.Documents.Document.PageCount%>"
+        }
+      ]
+    },
+    "Folder": {
+      "declaration": {
+        "type": "Xml",
+        "value": {
+          "name": "ExampleFolder",
+          "displayName": "ExampleFolder",
+          "description": "",
+          "displayType": "Folder",
+          "schema": {
+            "nodes": [
+              {
+                "name": "Folders",
+                "nodes": [
+                  {
+                    "name": "Folder",
+                    "nodes": [
+                      {
+                        "name": "Id",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "Description",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "Name",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "ParentFolderId",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "CreatedBy",
+                        "dataType": "string",
+                        "type": "element"
+                      },
+                      {
+                        "name": "CreatedDate",
+                        "dataType": "dateTime",
+                        "type": "element"
+                      },
+                      {
+                        "name": "BrowseFolderURL",
+                        "dataType": "string",
+                        "type": "element"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false,
+          "isContent": false,
+          "isLocal": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleFolder",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder%>"
+        },
+        {
+          "path": "ExampleFolder.Folders",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.Id",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.Id"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.Id%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.Description",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.Description"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.Description%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.Name",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.Name"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.Name%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.ParentFolderId",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.ParentFolderId"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.ParentFolderId%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.CreatedBy",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.CreatedBy"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.CreatedBy%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.CreatedDate",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.CreatedDate"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.CreatedDate%>"
+        },
+        {
+          "path": "ExampleFolder.Folders.Folder.BrowseFolderURL",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleFolder.Folders.Folder.BrowseFolderURL"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleFolder.Folders.Folder.BrowseFolderURL%>"
+        }
+      ]
+    },
+    "Actor": {
+      "declaration": {
+        "type": "User",
+        "value": {
+          "name": "ExampleActor",
+          "displayName": "ExampleActor",
+          "description": "",
+          "displayType": "Actor",
+          "schema": {
+            "name": "UserAccount",
+            "nodes": [
+              {
+                "name": "Name",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "CreatedDate",
+                "dataType": "dateTime",
+                "type": "element"
+              },
+              {
+                "name": "Email",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "FirstName",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "LastName",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "ManagerUid",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "Role",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "Uid",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "Language",
+                "dataType": "string",
+                "type": "element"
+              },
+              {
+                "name": "Region",
+                "dataType": "string",
+                "type": "element"
+              }
+            ]
+          },
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleActor",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor"
+            }
+          },
+          "template": "<%#Variable.ExampleActor%>"
+        },
+        {
+          "path": "ExampleActor.Name",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.Name"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.Name%>"
+        },
+        {
+          "path": "ExampleActor.CreatedDate",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.CreatedDate"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.CreatedDate%>"
+        },
+        {
+          "path": "ExampleActor.Email",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.Email"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.Email%>"
+        },
+        {
+          "path": "ExampleActor.FirstName",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.FirstName"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.FirstName%>"
+        },
+        {
+          "path": "ExampleActor.LastName",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.LastName"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.LastName%>"
+        },
+        {
+          "path": "ExampleActor.ManagerUid",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.ManagerUid"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.ManagerUid%>"
+        },
+        {
+          "path": "ExampleActor.Role",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.Role"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.Role%>"
+        },
+        {
+          "path": "ExampleActor.Uid",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.Uid"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.Uid%>"
+        },
+        {
+          "path": "ExampleActor.Language",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.Language"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.Language%>"
+        },
+        {
+          "path": "ExampleActor.Region",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "ExampleActor.Region"
+            }
+          },
+          "template": "<%#Variable.ExampleActor.Region%>"
+        }
+      ]
+    },
+    "Date": {
+      "declaration": {
+        "type": "Date",
+        "value": {
+          "name": "ExampleDate",
+          "displayName": "ExampleDate",
+          "description": "",
+          "displayType": "Date",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleDate",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Date",
+              "value": "ExampleDate"
+            }
+          },
+          "template": "<%#Variable.ExampleDate%>"
+        }
+      ]
+    },
+    "Number": {
+      "declaration": {
+        "type": "Number",
+        "value": {
+          "name": "ExampleNumber",
+          "displayName": "ExampleNumber",
+          "description": "",
+          "displayType": "Number",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleNumber",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Number",
+              "value": "ExampleNumber"
+            }
+          },
+          "template": "<%#Variable.ExampleNumber%>"
+        }
+      ]
+    },
+    "Text": {
+      "declaration": {
+        "type": "String",
+        "value": {
+          "name": "ExampleText",
+          "displayName": "ExampleText",
+          "description": "",
+          "displayType": "Text",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleText",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "ExampleText"
+            }
+          },
+          "template": "<%#Variable.ExampleText%>"
+        }
+      ]
+    },
+    "System": {
+      "declaration": {
+        "type": "System",
+        "value": {
+          "name": "ExampleSystem",
+          "displayName": "ExampleSystem",
+          "description": "",
+          "displayType": "System",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleSystem",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "System",
+              "value": "ExampleSystem"
+            }
+          },
+          "template": "<%#System.ExampleSystem%>"
+        }
+      ]
+    },
+    "CustomXml": {
+      "declaration": {
+        "type": "Xml",
+        "value": {
+          "name": "ExampleCustomXml",
+          "displayName": "ExampleCustomXml",
+          "description": "",
+          "displayType": "CustomXml",
+          "schema": {
+            "nodes": [
+              {
+                "name": "root",
+                "type": "element",
+                "dataType": "string",
+                "isRoot": true
+              }
+            ]
+          },
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false,
+          "isContent": false,
+          "isLocal": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleCustomXml",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleCustomXml"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleCustomXml%>"
+        },
+        {
+          "path": "ExampleCustomXml.root",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ExampleCustomXml.root"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleCustomXml.root%>"
+        }
+      ]
+    },
+    "Iterator": {
+      "declaration": {
+        "type": "Iterator",
+        "value": {
+          "name": "ExampleIterator",
+          "displayName": "ExampleIterator",
+          "description": "",
+          "displayType": "Iterator",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false,
+          "isLocal": false,
+          "path": "ExampleDocument.Documents.Document"
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleIterator",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "ExampleIterator"
+            }
+          },
+          "template": "<%#XmlVariables.ExampleIterator%>"
+        }
+      ]
+    },
+    "IdList": {
+      "declaration": {
+        "type": "IdList",
+        "value": {
+          "name": "ExampleIdList",
+          "displayName": "ExampleIdList",
+          "description": "",
+          "displayType": "IdList",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false,
+          "isContent": false,
+          "isLocal": false,
+          "isIdList": true
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleIdList",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "IdList",
+              "value": "ExampleIdList"
+            }
+          },
+          "template": "<%#Variable.ExampleIdList%>"
+        }
+      ]
+    },
+    "Content": {
+      "declaration": {
+        "type": "Content",
+        "value": {
+          "name": "ExampleContent",
+          "displayName": "ExampleContent",
+          "description": "",
+          "displayType": "Content",
+          "schema": {},
+          "sortable": true,
+          "editable": true,
+          "editableValue": true,
+          "deletable": true,
+          "draggable": true,
+          "preDefined": false,
+          "isSecret": false
+        }
+      },
+      "references": [
+        {
+          "path": "ExampleContent",
+          "configured": {
+            "type": "Variable",
+            "value": {
+              "type": "Content",
+              "value": "ExampleContent"
+            }
+          },
+          "template": "<%#Variable.ExampleContent%>"
+        }
+      ]
+    }
+  },
+  "builtins": [
+    {
+      "type": "User",
+      "value": {
+        "name": "SubmittedBy",
+        "displayName": "SubmittedBy",
+        "description": "",
+        "displayType": "Actor",
+        "schema": {
+          "name": "UserAccount",
+          "nodes": [
+            {
+              "name": "Name",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "CreatedDate",
+              "dataType": "dateTime",
+              "type": "element"
+            },
+            {
+              "name": "Email",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "FirstName",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "LastName",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "ManagerUid",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "Role",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "Uid",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "Language",
+              "dataType": "string",
+              "type": "element"
+            },
+            {
+              "name": "Region",
+              "dataType": "string",
+              "type": "element"
+            }
+          ]
+        },
+        "sortable": false,
+        "editable": false,
+        "editableValue": false,
+        "deletable": false,
+        "draggable": true,
+        "preDefined": true,
+        "isSecret": false
+      }
+    },
+    {
+      "type": "String",
+      "value": {
+        "name": "Comments",
+        "displayName": "Comments",
+        "description": "",
+        "displayType": "Text",
+        "schema": {},
+        "sortable": false,
+        "editable": false,
+        "editableValue": true,
+        "deletable": false,
+        "draggable": true,
+        "preDefined": false,
+        "isSecret": false
+      }
+    },
+    {
+      "type": "System",
+      "value": {
+        "name": "Date",
+        "displayName": "Date",
+        "description": "",
+        "displayType": "System",
+        "schema": {},
+        "sortable": false,
+        "editable": false,
+        "editableValue": false,
+        "deletable": false,
+        "draggable": true,
+        "preDefined": true,
+        "isSecret": false
+      }
+    },
+    {
+      "type": "System",
+      "value": {
+        "name": "Time",
+        "displayName": "Time",
+        "description": "",
+        "displayType": "System",
+        "schema": {},
+        "sortable": false,
+        "editable": false,
+        "editableValue": false,
+        "deletable": false,
+        "draggable": true,
+        "preDefined": true,
+        "isSecret": false
+      }
+    },
+    {
+      "type": "System",
+      "value": {
+        "name": "Link",
+        "displayName": "Link",
+        "description": "",
+        "displayType": "System",
+        "schema": {},
+        "sortable": false,
+        "editable": false,
+        "editableValue": false,
+        "deletable": false,
+        "draggable": true,
+        "preDefined": true,
+        "isSecret": false
+      }
+    },
+    {
+      "type": "System",
+      "value": {
+        "name": "LastAbortEmail",
+        "displayName": "LastAbortEmail",
+        "description": "",
+        "displayType": "System",
+        "schema": {},
+        "sortable": false,
+        "editable": false,
+        "editableValue": false,
+        "deletable": false,
+        "draggable": true,
+        "preDefined": true,
+        "isSecret": false
+      }
+    }
+  ],
+  "incoming": {
+    "type": "Xml",
+    "value": {
+      "name": "RenamedIncoming",
+      "displayName": "RenamedIncoming",
+      "description": "",
+      "displayType": "Document",
+      "schema": {
+        "nodes": [
+          {
+            "name": "Documents",
+            "nodes": [
+              {
+                "name": "Document",
+                "nodes": [
+                  {
+                    "name": "Id",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "Description",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "Name",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "ParentFolderId",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "CreatedBy",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "CreatedDate",
+                    "dataType": "dateTime",
+                    "type": "element"
+                  },
+                  {
+                    "name": "ParentFolderName",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "UpdatedBy",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "UpdatedDate",
+                    "dataType": "dateTime",
+                    "type": "element"
+                  },
+                  {
+                    "name": "IsFormDocument",
+                    "dataType": "boolean",
+                    "type": "element"
+                  },
+                  {
+                    "name": "IsTermDocument",
+                    "dataType": "boolean",
+                    "type": "element"
+                  },
+                  {
+                    "name": "EditDocumentURL",
+                    "dataType": "string",
+                    "type": "element"
+                  },
+                  {
+                    "name": "IsCheckedOut",
+                    "dataType": "boolean",
+                    "type": "element"
+                  },
+                  {
+                    "name": "PageCount",
+                    "dataType": "string",
+                    "type": "element"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sortable": false,
+      "editable": true,
+      "editableValue": true,
+      "deletable": true,
+      "draggable": true,
+      "preDefined": false,
+      "isSecret": false,
+      "isContent": true,
+      "isLocal": false
+    }
+  }
+}

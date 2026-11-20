@@ -1,0 +1,376 @@
+{
+  "format": "dsdebug.clm-expression-value-flow-observations",
+  "version": 1,
+  "verifiedOn": "2026-10-20",
+  "clmVersion": "26.6.0.2062",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM browser. Acceptance verifies compilation only; no runtime persistence is inferred.",
+  "valueTypes": {
+    "Variables": "System.Object",
+    "XmlVariables": "System.Xml.XmlElement"
+  },
+  "expressions": [
+    {
+      "name": "Value missing property",
+      "code": "return _context.Variables[\"Payload\"].Value.Missing;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "Value addition",
+      "code": "return _context.Variables[\"Payload\"].Value + 1;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "ValueString setter",
+      "code": "_context.Variables[\"Payload\"].ValueString=\"x\"; return null;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 0,
+        "operation": "assignment",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "Variable ValueString",
+      "code": "return _context.Variables[\"Payload\"].ValueString;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "XmlVariables Value",
+      "code": "return _context.XmlVariables[\"Payload\"].Value;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "XmlVariables missing property",
+      "code": "return _context.XmlVariables[\"Payload\"].Value.Missing;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "XmlVariables direct InnerXml",
+      "code": "return _context.XmlVariables[\"Payload\"].Value.InnerXml;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "computed invalid",
+      "code": "var text=GetVariableValue(\"Payload\") + \"x\"; return text.Missing;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-use",
+        "referenceText": "text.Missing"
+      }
+    },
+    {
+      "name": "call invalid",
+      "code": "var text=GetVariableValue(\"Payload\").Trim(); return text.Missing;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-use",
+        "referenceText": "text.Missing"
+      }
+    },
+    {
+      "name": "assignment expression alias",
+      "code": "System.Xml.XmlDocument b; var a=(b=(System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value); a.InnerXml=\"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "a.InnerXml"
+      }
+    },
+    {
+      "name": "switch statement pattern",
+      "code": "switch (_context.Variables[\"Payload\"].Value) { case System.Xml.XmlDocument a: a.InnerXml=\"<Root/>\"; break; } return null;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "a.InnerXml",
+        "conditional": true
+      }
+    },
+    {
+      "name": "field storage",
+      "code": "Stored=(System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; Stored.InnerXml=\"<Root/>\"; return null;",
+      "additionalCode": "System.Xml.XmlDocument Stored;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "Stored.InnerXml"
+      }
+    },
+    {
+      "name": "Object increment",
+      "code": "++_context.Variables[\"Payload\"].Value; return null;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "Object compound addition",
+      "code": "_context.Variables[\"Payload\"].Value += 1; return null;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "Object decrement",
+      "code": "_context.Variables[\"Payload\"].Value--; return null;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "Object missing property mutation",
+      "code": "_context.Variables[\"Payload\"].Value.Total++; return null;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "XML element assignment",
+      "code": "_context.XmlVariables[\"Payload\"].Value = new System.Xml.XmlDocument().CreateElement(\"Root\"); return null;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 0,
+        "operation": "assignment",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "XML document assignment",
+      "code": "_context.XmlVariables[\"Payload\"].Value = new System.Xml.XmlDocument(); return null;",
+      "clmAccepted": false,
+      "expected": {
+        "reads": 0,
+        "operation": "unresolved",
+        "referenceText": "_context"
+      }
+    },
+    {
+      "name": "XML string value read",
+      "code": "return _context.XmlVariables[\"Payload\"].ValueString;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Stored property mutation",
+      "code": "Stored=(System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; Stored.InnerXml=\"<Root/>\"; return null;",
+      "additionalCode": "System.Xml.XmlDocument Stored { get; set; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "Stored.InnerXml"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Fresh property result",
+      "code": "var a=(Container)_context.Variables[\"Payload\"].Value; var copy=a.Fresh; copy.InnerXml=\"<Root/>\"; return null;",
+      "additionalCode": "class Container { public System.Xml.XmlDocument Fresh => new System.Xml.XmlDocument(); }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "a.Fresh"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Local string update",
+      "code": "var a = GetVariableValue(\"Payload\"); a += \"suffix\"; return a;",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Local numeric update",
+      "code": "var a = (int)_context.Variables[\"Payload\"].Value; a++; return a;",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Unrelated tuple field",
+      "code": "var box=new Box(); (box.Fresh,box.Original)=(new System.Xml.XmlDocument(),(System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value); box.Fresh.InnerXml=\"<Root/>\"; return null;",
+      "additionalCode": "class Box { public System.Xml.XmlDocument Fresh, Original; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Array length read",
+      "code": "var value = (string[])_context.Variables[\"Payload\"].Value; return value.Length;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Array dimension reads",
+      "code": "var value = (string[,])_context.Variables[\"Payload\"].Value; return value.Rank + value.LongLength;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Date property read",
+      "code": "var value = (DateTime)_context.Variables[\"Payload\"].Value; return value.Date.Year;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Date offset read",
+      "code": "var value = (DateTimeOffset)_context.Variables[\"Payload\"].Value; return value.Offset.TotalMinutes;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Time span property read",
+      "code": "var value = (TimeSpan)_context.Variables[\"Payload\"].Value; return value.TotalHours;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "String character read",
+      "code": "return _context.Variables[\"Payload\"].ValueString[0];",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Nullable presence read",
+      "code": "var value = (int?)_context.Variables[\"Payload\"].Value; return value.HasValue;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Nullable value read",
+      "code": "var value = (int?)_context.Variables[\"Payload\"].Value; return value.Value;",
+      "clmAccepted": true,
+      "expected": {
+        "reads": 1
+      }
+    },
+    {
+      "name": "Copied struct field update",
+      "code": "var value = (Counter)_context.Variables[\"Payload\"].Value; value.Total++; return value;",
+      "additionalCode": "struct Counter { public int Total; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Instance field alias",
+      "code": "var value = (Container)_context.Variables[\"Payload\"].Value; var child = value.Child; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "class Container { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "child.InnerXml"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Inline instance field",
+      "code": "var value = (Container)_context.Variables[\"Payload\"].Value; value.Child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "class Container { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.Child"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Inline XML text result",
+      "code": "var value = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; return value.InnerText.Trim();",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "XML text result alias",
+      "code": "var value = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; var text = value.InnerText; return text.Trim();",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Inline array length result",
+      "code": "var value = (string[])_context.Variables[\"Payload\"].Value; return value.Length.ToString();",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Boxed numeric copy",
+      "code": "var value = (int)_context.Variables[\"Payload\"].Value; object copy = value; return copy.ToString();",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    }
+  ],
+  "compilerRecheck": {
+    "verifiedAt": "2026-10-21T02:43:48.337Z",
+    "clmVersion": "26.7.0.2131",
+    "matchedExpressions": 39
+  }
+}

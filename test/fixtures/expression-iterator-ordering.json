@@ -1,0 +1,685 @@
+{
+  "description": "Synthetic expressions executed in standalone .NET with a local XML element replacing the workflow lookup. Live CLM compiler acceptance is recorded separately. No CLM workflow persistence assertion.",
+  "cases": [
+    {
+      "name": "events a/a/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:01.876Z"
+    },
+    {
+      "name": "events a/a/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:02.432Z"
+    },
+    {
+      "name": "events a/a/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:02.842Z"
+    },
+    {
+      "name": "events a/a/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:03.255Z"
+    },
+    {
+      "name": "events a/b/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();b.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:03.661Z"
+    },
+    {
+      "name": "events a/b/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();b.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:04.076Z"
+    },
+    {
+      "name": "events a/b/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:04.481Z"
+    },
+    {
+      "name": "events a/b/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();b.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:04.889Z"
+    },
+    {
+      "name": "events a/fresh/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:05.301Z"
+    },
+    {
+      "name": "events a/fresh/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:05.711Z"
+    },
+    {
+      "name": "events a/fresh/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:06.117Z"
+    },
+    {
+      "name": "events a/fresh/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:06.528Z"
+    },
+    {
+      "name": "events a/input/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=input;a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:06.937Z"
+    },
+    {
+      "name": "events a/input/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=input;b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:07.282Z"
+    },
+    {
+      "name": "events a/input/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:07.859Z"
+    },
+    {
+      "name": "events a/input/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=input;holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:08.269Z"
+    },
+    {
+      "name": "events b/a/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();a.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:08.678Z"
+    },
+    {
+      "name": "events b/a/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();a.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:09.091Z"
+    },
+    {
+      "name": "events b/a/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:09.497Z"
+    },
+    {
+      "name": "events b/a/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();a.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:09.825Z"
+    },
+    {
+      "name": "events b/b/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();b.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:10.163Z"
+    },
+    {
+      "name": "events b/b/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();b.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:10.521Z"
+    },
+    {
+      "name": "events b/b/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:10.872Z"
+    },
+    {
+      "name": "events b/b/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();b.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:11.218Z"
+    },
+    {
+      "name": "events b/fresh/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:11.695Z"
+    },
+    {
+      "name": "events b/fresh/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:12.159Z"
+    },
+    {
+      "name": "events b/fresh/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:12.490Z"
+    },
+    {
+      "name": "events b/fresh/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:12.979Z"
+    },
+    {
+      "name": "events b/input/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=input;a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:13.388Z"
+    },
+    {
+      "name": "events b/input/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=input;b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:13.800Z"
+    },
+    {
+      "name": "events b/input/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:14.207Z"
+    },
+    {
+      "name": "events b/input/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);b.MoveNext();holder.Value=input;holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:14.616Z"
+    },
+    {
+      "name": "events fresh/a/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:15.026Z"
+    },
+    {
+      "name": "events fresh/a/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:15.440Z"
+    },
+    {
+      "name": "events fresh/a/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:15.847Z"
+    },
+    {
+      "name": "events fresh/a/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:16.218Z"
+    },
+    {
+      "name": "events fresh/b/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:16.567Z"
+    },
+    {
+      "name": "events fresh/b/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:16.973Z"
+    },
+    {
+      "name": "events fresh/b/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:17.381Z"
+    },
+    {
+      "name": "events fresh/b/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:17.723Z"
+    },
+    {
+      "name": "events fresh/fresh/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:18.099Z"
+    },
+    {
+      "name": "events fresh/fresh/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:18.510Z"
+    },
+    {
+      "name": "events fresh/fresh/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:18.917Z"
+    },
+    {
+      "name": "events fresh/fresh/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:19.332Z"
+    },
+    {
+      "name": "events fresh/input/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:19.662Z"
+    },
+    {
+      "name": "events fresh/input/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:20.008Z"
+    },
+    {
+      "name": "events fresh/input/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:20.393Z"
+    },
+    {
+      "name": "events fresh/input/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:20.762Z"
+    },
+    {
+      "name": "events input/a/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;a.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:21.099Z"
+    },
+    {
+      "name": "events input/a/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;a.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:21.479Z"
+    },
+    {
+      "name": "events input/a/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:21.887Z"
+    },
+    {
+      "name": "events input/a/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;a.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:22.220Z"
+    },
+    {
+      "name": "events input/b/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;b.MoveNext();a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:22.604Z"
+    },
+    {
+      "name": "events input/b/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;b.MoveNext();b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:23.016Z"
+    },
+    {
+      "name": "events input/b/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;b.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:23.424Z"
+    },
+    {
+      "name": "events input/b/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;b.MoveNext();holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:23.775Z"
+    },
+    {
+      "name": "events input/fresh/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:24.141Z"
+    },
+    {
+      "name": "events input/fresh/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:24.550Z"
+    },
+    {
+      "name": "events input/fresh/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:24.960Z"
+    },
+    {
+      "name": "events input/fresh/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:25.369Z"
+    },
+    {
+      "name": "events input/input/a",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=input;a.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:26.393Z"
+    },
+    {
+      "name": "events input/input/b",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=input;b.MoveNext();var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:26.700Z"
+    },
+    {
+      "name": "events input/input/fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=input;holder.Value=new XmlDocument().CreateElement(\"Fresh\");var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:27.069Z"
+    },
+    {
+      "name": "events input/input/input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;holder.Value=input;holder.Value=input;var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:27.417Z"
+    },
+    {
+      "name": "finish after 0 advances and input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:27.829Z"
+    },
+    {
+      "name": "finish after 0 advances and fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=new XmlDocument().CreateElement(\"Fresh\");while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:28.338Z"
+    },
+    {
+      "name": "finish after 1 advances and input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=input;while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:28.748Z"
+    },
+    {
+      "name": "finish after 1 advances and fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:29.070Z"
+    },
+    {
+      "name": "finish after 2 advances and input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();holder.Value=input;while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:29.426Z"
+    },
+    {
+      "name": "finish after 2 advances and fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:29.772Z"
+    },
+    {
+      "name": "finish after 3 advances and input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();a.MoveNext();holder.Value=input;while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:30.181Z"
+    },
+    {
+      "name": "finish after 3 advances and fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:30.519Z"
+    },
+    {
+      "name": "finish after 4 advances and input",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();a.MoveNext();a.MoveNext();holder.Value=input;while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:30.874Z"
+    },
+    {
+      "name": "finish after 4 advances and fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);a.MoveNext();a.MoveNext();a.MoveNext();a.MoveNext();holder.Value=new XmlDocument().CreateElement(\"Fresh\");while(a.MoveNext()) {}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:31.308Z"
+    },
+    {
+      "name": "foreach empty",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:31.719Z"
+    },
+    {
+      "name": "foreach reset",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){holder.Value=new XmlDocument().CreateElement(\"Fresh\");}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:32.079Z"
+    },
+    {
+      "name": "foreach store",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){holder.Value=input;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:32.435Z"
+    },
+    {
+      "name": "foreach break first reset",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){holder.Value=new XmlDocument().CreateElement(\"Fresh\");break;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:32.844Z"
+    },
+    {
+      "name": "foreach break first store",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){holder.Value=input;break;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:33.250Z"
+    },
+    {
+      "name": "foreach break second reset",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){holder.Value=new XmlDocument().CreateElement(\"Fresh\");if(item==2)break;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:33.484Z"
+    },
+    {
+      "name": "foreach break second store",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){holder.Value=input;if(item==2)break;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:33.830Z"
+    },
+    {
+      "name": "foreach continue unreachable store",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){continue;holder.Value=input;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:34.385Z"
+    },
+    {
+      "name": "foreach break unreachable store",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);foreach(var item in Sequence(holder,input)){break;holder.Value=input;}var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:34.790Z"
+    },
+    {
+      "name": "known list callback resets holder",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder {Value=input};Action<XmlElement> reset=ignored=>holder.Value=new XmlDocument().CreateElement(\"Fresh\");var actions=new System.Collections.Generic.List<Action<XmlElement>> {reset};actions[0](input);var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:35.098Z"
+    },
+    {
+      "name": "known array callback resets holder",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value;var holder=new Holder{Value=new XmlDocument().CreateElement(\"Fresh\")};var a=Steps(holder,input);var b=Steps(holder,input);holder.Value=input;Action<XmlElement> reset=ignored=>holder.Value=new XmlDocument().CreateElement(\"Fresh\");Action<XmlElement>[] actions={reset};actions[0](input);var value=holder.Value;value.InnerText=\"changed\";return null;",
+      "additionalCode": "class Holder {public XmlElement Value;}\nSystem.Collections.Generic.IEnumerator<int> Steps(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nSystem.Collections.Generic.IEnumerable<int> Sequence(Holder holder,XmlElement value) {holder.Value=value;yield return 1;holder.Value=new XmlDocument().CreateElement(\"Fresh\");yield return 2;holder.Value=value;}\nvoid Advance(System.Collections.Generic.IEnumerator<int> cursor) {cursor.MoveNext();}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T00:49:35.508Z"
+    }
+  ]
+}

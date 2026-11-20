@@ -1,0 +1,217 @@
+{
+  "description": "Live CLM name-input validation and merge-tag formatting on detached controls; the exact live findByName function evaluated against detached declarations. Compiler type errors expose collection types without executing expressions. No workflow or variable values were changed.",
+  "verifiedAt": "2026-10-27T04:52:35.889Z",
+  "scriptPath": "https://ux.springcm.com/CLMRes/AppResources.26.7.0.2148/Web/scripts/atlasworkflow.js?v=2148f",
+  "validNamePattern": "^[^@#$^&*()<>?'\";:.+\\-\\/\\s]+$",
+  "resolverSource": "function s(b){var D=void 0;if(b)for(var R=0;R<a.model.variables.length;R++){var H=b.split(\".\");if(a.model.variables[R].value.name===H[0]){D=a.model.variables[R];break}}return D}",
+  "declarations": [
+    {
+      "type": "String",
+      "value": {
+        "name": "A"
+      }
+    },
+    {
+      "type": "String",
+      "value": {
+        "name": "A.B"
+      }
+    },
+    {
+      "type": "String",
+      "value": {
+        "name": "System"
+      }
+    },
+    {
+      "type": "String",
+      "value": {
+        "name": "System.uid"
+      }
+    },
+    {
+      "type": "String",
+      "value": {
+        "name": "Discount%"
+      }
+    },
+    {
+      "type": "String",
+      "value": {
+        "name": "Date"
+      }
+    }
+  ],
+  "nameCases": [
+    {
+      "name": "A",
+      "valid": true,
+      "textTag": "<%#Variable.A%>",
+      "xmlTag": "<%#XmlVariables.A.Root.Item%>"
+    },
+    {
+      "name": "A.B",
+      "valid": false,
+      "textTag": "<%#Variable.A.B%>",
+      "xmlTag": "<%#XmlVariables.A.B.Root.Item%>"
+    },
+    {
+      "name": "Discount%",
+      "valid": true,
+      "textTag": "<%#Variable.Discount%%>",
+      "xmlTag": "<%#XmlVariables.Discount%.Root.Item%>"
+    },
+    {
+      "name": "A%B",
+      "valid": true,
+      "textTag": "<%#Variable.A%B%>",
+      "xmlTag": "<%#XmlVariables.A%B.Root.Item%>"
+    },
+    {
+      "name": "%",
+      "valid": true,
+      "textTag": "<%#Variable.%%>",
+      "xmlTag": "<%#XmlVariables.%.Root.Item%>"
+    },
+    {
+      "name": "A-B",
+      "valid": false,
+      "textTag": "<%#Variable.A-B%>",
+      "xmlTag": "<%#XmlVariables.A-B.Root.Item%>"
+    },
+    {
+      "name": "A+B",
+      "valid": false,
+      "textTag": "<%#Variable.A+B%>",
+      "xmlTag": "<%#XmlVariables.A+B.Root.Item%>"
+    },
+    {
+      "name": "A B",
+      "valid": false,
+      "textTag": "<%#Variable.A B%>",
+      "xmlTag": "<%#XmlVariables.A B.Root.Item%>"
+    },
+    {
+      "name": "A/B",
+      "valid": false,
+      "textTag": "<%#Variable.A/B%>",
+      "xmlTag": "<%#XmlVariables.A/B.Root.Item%>"
+    },
+    {
+      "name": "A!B",
+      "valid": true,
+      "textTag": "<%#Variable.A!B%>",
+      "xmlTag": "<%#XmlVariables.A!B.Root.Item%>"
+    },
+    {
+      "name": "A=B",
+      "valid": true,
+      "textTag": "<%#Variable.A=B%>",
+      "xmlTag": "<%#XmlVariables.A=B.Root.Item%>"
+    },
+    {
+      "name": "A,B",
+      "valid": true,
+      "textTag": "<%#Variable.A,B%>",
+      "xmlTag": "<%#XmlVariables.A,B.Root.Item%>"
+    },
+    {
+      "name": "A|B",
+      "valid": true,
+      "textTag": "<%#Variable.A|B%>",
+      "xmlTag": "<%#XmlVariables.A|B.Root.Item%>"
+    },
+    {
+      "name": "A[B]",
+      "valid": true,
+      "textTag": "<%#Variable.A[B]%>",
+      "xmlTag": "<%#XmlVariables.A[B].Root.Item%>"
+    },
+    {
+      "name": "A{B}",
+      "valid": true,
+      "textTag": "<%#Variable.A{B}%>",
+      "xmlTag": "<%#XmlVariables.A{B}.Root.Item%>"
+    },
+    {
+      "name": "A`B",
+      "valid": true,
+      "textTag": "<%#Variable.A`B%>",
+      "xmlTag": "<%#XmlVariables.A`B.Root.Item%>"
+    },
+    {
+      "name": "A\\B",
+      "valid": true,
+      "textTag": "<%#Variable.A\\B%>",
+      "xmlTag": "<%#XmlVariables.A\\B.Root.Item%>"
+    },
+    {
+      "name": "1",
+      "valid": true,
+      "textTag": "<%#Variable.1%>",
+      "xmlTag": "<%#XmlVariables.1.Root.Item%>"
+    },
+    {
+      "name": "é",
+      "valid": true,
+      "textTag": "<%#Variable.é%>",
+      "xmlTag": "<%#XmlVariables.é.Root.Item%>"
+    },
+    {
+      "name": "日",
+      "valid": true,
+      "textTag": "<%#Variable.日%>",
+      "xmlTag": "<%#XmlVariables.日.Root.Item%>"
+    }
+  ],
+  "pathCases": [
+    {
+      "path": "A",
+      "resolved": "A"
+    },
+    {
+      "path": "A.B",
+      "resolved": "A"
+    },
+    {
+      "path": "A.B.Name",
+      "resolved": "A"
+    },
+    {
+      "path": "A.C.Name",
+      "resolved": "A"
+    },
+    {
+      "path": "System.uid",
+      "resolved": "System"
+    },
+    {
+      "path": "System.uid.Child",
+      "resolved": "System"
+    },
+    {
+      "path": "Discount%.Root.Item",
+      "resolved": "Discount%"
+    },
+    {
+      "path": "Missing.Child",
+      "resolved": null
+    },
+    {
+      "path": "Date",
+      "resolved": "Date"
+    }
+  ],
+  "compileCases": [
+    {
+      "code": "int value = _context.Variables; return value;",
+      "success": false,
+      "error": "Compilation failed: (1:13) Cannot implicitly convert type 'ADEXS.ExpressionCompilationService.Templates.Model.WorkflowVariables' to 'int'"
+    },
+    {
+      "code": "int value = _context.XmlVariables; return value;",
+      "success": false,
+      "error": "Compilation failed: (1:13) Cannot implicitly convert type 'ADEXS.ExpressionCompilationService.Templates.Model.WorkflowXmlVariables' to 'int'"
+    }
+  ]
+}

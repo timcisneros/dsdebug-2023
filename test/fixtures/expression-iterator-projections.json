@@ -1,0 +1,629 @@
+{
+  "description": "Synthetic expressions executed in standalone .NET with a local XML element replacing the workflow lookup. Live CLM compiler acceptance is recorded separately. These checks do not assert CLM runtime persistence.",
+  "cases": [
+    {
+      "name": "select transformed first value breaks first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+1)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:00.217Z"
+    },
+    {
+      "name": "select transformed second value breaks second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+1)) { if(item==3) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:00.514Z"
+    },
+    {
+      "name": "stored projection transformed first value",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var sequence=System.Linq.Enumerable.Select(Steps(holder,input), x=>x+1); foreach(var item in sequence) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:00.772Z"
+    },
+    {
+      "name": "select constant changes loop assignment",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Take(System.Linq.Enumerable.Select(Steps(holder,input), x=>7),1)) { if(item==7) holder.Value=new XmlDocument().CreateElement(\"Fresh\"); } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:01.039Z"
+    },
+    {
+      "name": "identity select break control",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:01.330Z"
+    },
+    {
+      "name": "direct break first control",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in Steps(holder,input)) { if(item==1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:01.639Z"
+    },
+    {
+      "name": "direct break second control",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in Steps(holder,input)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:01.945Z"
+    },
+    {
+      "name": "byte iteration conversion breaks first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(byte item in WideSteps(holder,input)) { if(item==1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:02.456Z"
+    },
+    {
+      "name": "byte iteration conversion breaks second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(byte item in WideSteps(holder,input)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:02.765Z"
+    },
+    {
+      "name": "integer iteration control",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(int item in WideSteps(holder,input)) { if(item==258) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:03.072Z"
+    },
+    {
+      "name": "chained selectors break first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(System.Linq.Enumerable.Select(Steps(holder,input), x=>x+1), y=>y*2)) { if(item==4) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:03.380Z"
+    },
+    {
+      "name": "chained selectors break second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(System.Linq.Enumerable.Select(Steps(holder,input), x=>x+1), y=>y*2)) { if(item==6) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:03.688Z"
+    },
+    {
+      "name": "indexed selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), (x,i)=>i+10)) { if(item==10) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:03.940Z"
+    },
+    {
+      "name": "indexed selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), (x,i)=>i+10)) { if(item==11) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:04.233Z"
+    },
+    {
+      "name": "boolean selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1)) { if(item) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:04.618Z"
+    },
+    {
+      "name": "boolean selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1)) { if(!item) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:04.874Z"
+    },
+    {
+      "name": "decimal selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x/10m)) { if(item==0.1m) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:05.110Z"
+    },
+    {
+      "name": "decimal selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x/10m)) { if(item==0.2m) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:05.437Z"
+    },
+    {
+      "name": "unsigned selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>(uint)x+4294967295u)) { if(item==0u) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:05.847Z"
+    },
+    {
+      "name": "unsigned selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>(uint)x+4294967295u)) { if(item==1u) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:06.144Z"
+    },
+    {
+      "name": "character selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>(char)(x+64))) { if(item=='A') break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:06.452Z"
+    },
+    {
+      "name": "character selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>(char)(x+64))) { if(item=='B') break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:06.686Z"
+    },
+    {
+      "name": "string selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1 ? \"first\" : \"second\")) { if(item==\"first\") break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:06.929Z"
+    },
+    {
+      "name": "string selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1 ? \"first\" : \"second\")) { if(item==\"second\") break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:07.155Z"
+    },
+    {
+      "name": "method group selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), Increment)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:07.474Z"
+    },
+    {
+      "name": "method group selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), Increment)) { if(item==3) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:07.781Z"
+    },
+    {
+      "name": "negative selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>-x)) { if(item==-1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:08.089Z"
+    },
+    {
+      "name": "negative selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>-x)) { if(item==-2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:08.350Z"
+    },
+    {
+      "name": "floating selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x/10.0)) { if(item==0.1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:08.602Z"
+    },
+    {
+      "name": "floating selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x/10.0)) { if(item==0.2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:08.861Z"
+    },
+    {
+      "name": "boolean conjunction first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x)) { if(item==1 && item<2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:09.112Z"
+    },
+    {
+      "name": "boolean conjunction second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x)) { if(item==2 && item>1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:09.447Z"
+    },
+    {
+      "name": "overflow selector first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+int.MaxValue)) { if(item==int.MinValue) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:09.730Z"
+    },
+    {
+      "name": "overflow selector second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+int.MaxValue)) { if(item==int.MinValue+1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:09.977Z"
+    },
+    {
+      "name": "byte selector conversion first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(WideSteps(holder,input), x=>(byte)x)) { if(item==1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:10.239Z"
+    },
+    {
+      "name": "byte selector conversion second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(WideSteps(holder,input), x=>(byte)x)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:10.549Z"
+    },
+    {
+      "name": "reused selector item==3",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Func<int,int> transform=x=>x+1; foreach(var item in System.Linq.Enumerable.Select(System.Linq.Enumerable.Select(Steps(holder,input), transform), transform)) { if(item==3) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:10.956Z"
+    },
+    {
+      "name": "reused selector item==4",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Func<int,int> transform=x=>x+1; foreach(var item in System.Linq.Enumerable.Select(System.Linq.Enumerable.Select(Steps(holder,input), transform), transform)) { if(item==4) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:11.292Z"
+    },
+    {
+      "name": "foreach yield conversion retained",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(double item in FloatSteps(holder,input)) { if(item==16777216d) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:11.672Z"
+    },
+    {
+      "name": "foreach projection conversion first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(byte item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+256)) { if(item==1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:11.982Z"
+    },
+    {
+      "name": "foreach projection conversion second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(byte item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+256)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:12.288Z"
+    },
+    {
+      "name": "checked in-range conversion",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; checked { foreach(byte item in Steps(holder,input)) { if(item==2) break; } } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:12.595Z"
+    },
+    {
+      "name": "unchecked loop inside checked",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; checked { unchecked { foreach(byte item in WideSteps(holder,input)) { if(item==2) break; } } } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:12.901Z"
+    },
+    {
+      "name": "select side effect sets fresh before break",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})) { if(item==1) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:13.209Z"
+    },
+    {
+      "name": "select side effect retains input before break",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;})) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:13.516Z"
+    },
+    {
+      "name": "select reference identity",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(XmlSteps(holder,input), x=>x)) { holder.Value=item; break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:13.823Z"
+    },
+    {
+      "name": "select reference fresh",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(XmlSteps(holder,input), x=>new XmlDocument().CreateElement(\"Fresh\"))) { holder.Value=item; break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:14.132Z"
+    },
+    {
+      "name": "select fresh reference reused",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Func<XmlElement,XmlElement> transform=x=>new XmlDocument().CreateElement(\"Fresh\"); foreach(var item in System.Linq.Enumerable.Select(System.Linq.Enumerable.Select(XmlSteps(holder,input), transform), transform)) { holder.Value=item; break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:14.438Z"
+    },
+    {
+      "name": "First runs fresh selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.First(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),1), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:14.748Z"
+    },
+    {
+      "name": "First runs retained selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.First(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),1), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:14.987Z"
+    },
+    {
+      "name": "FirstOrDefault runs fresh selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),1), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:15.256Z"
+    },
+    {
+      "name": "FirstOrDefault runs retained selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),1), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:15.547Z"
+    },
+    {
+      "name": "Last runs fresh selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.Last(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:15.768Z"
+    },
+    {
+      "name": "Last runs retained selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.Last(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:16.016Z"
+    },
+    {
+      "name": "LastOrDefault runs fresh selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.LastOrDefault(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:16.261Z"
+    },
+    {
+      "name": "LastOrDefault runs retained selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.LastOrDefault(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:16.588Z"
+    },
+    {
+      "name": "ToArray runs fresh selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:16.816Z"
+    },
+    {
+      "name": "ToArray runs retained selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:17.099Z"
+    },
+    {
+      "name": "ToList runs fresh selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\"); return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:17.407Z"
+    },
+    {
+      "name": "ToList runs retained selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(System.Linq.Enumerable.Take(Steps(holder,input),2), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:17.820Z"
+    },
+    {
+      "name": "mixed signed unsigned promotion first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+4294967295u)) { if(item==4294967296L) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:18.125Z"
+    },
+    {
+      "name": "mixed signed unsigned promotion second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x+4294967295u)) { if(item==4294967297L) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:18.414Z"
+    },
+    {
+      "name": "conditional type conversion first",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1 ? (byte)255 : x)) { if(item==255) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:18.649Z"
+    },
+    {
+      "name": "conditional type conversion second",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1 ? (byte)255 : x)) { if(item==2) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:18.943Z"
+    },
+    {
+      "name": "floating NaN comparison",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1 ? (0d/0d) : 2d)) { if(item==2d) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:19.268Z"
+    },
+    {
+      "name": "floating positive infinity",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>1d/(x-1))) { if(item==(1d/0d)) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:19.660Z"
+    },
+    {
+      "name": "floating signed zero",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>x==1 ? -0.0d : 0.0d)) { if(1d/item<0d) break; } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\n",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:19.966Z"
+    },
+    {
+      "name": "completed selector foreach then source clears",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;})) { } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:20.276Z"
+    },
+    {
+      "name": "completed selector ToList then source clears",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:20.582Z"
+    },
+    {
+      "name": "completed selector Count then source clears",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; System.Linq.Enumerable.Count(System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;})); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:20.894Z"
+    },
+    {
+      "name": "stored completed selector foreach then source clears",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var query=System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;}); foreach(var item in query) { } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:21.304Z"
+    },
+    {
+      "name": "stored completed selector ToList then source clears",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var query=System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;}); System.Linq.Enumerable.ToList(query); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:21.708Z"
+    },
+    {
+      "name": "stored completed selector Count then source clears",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var query=System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input; return x;}); System.Linq.Enumerable.Count(query); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=new XmlDocument().CreateElement(\"Fresh\");\n}\n",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:22.117Z"
+    },
+    {
+      "name": "collection factory effect before loop",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in Factory(holder,input)) { } var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n\nint Increment(int item) { return item+1; }\nSystem.Collections.Generic.IEnumerable<float> FloatSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 16777216;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 16777217;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<XmlElement> XmlSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return value;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return new XmlDocument().CreateElement(\"Fresh\");\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> Factory(Holder holder,XmlElement value) { holder.Value=value; return Empty(); } System.Collections.Generic.IEnumerable<int> Empty() { yield break; }",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:18:22.464Z"
+    },
+    {
+      "name": "selector behind take zero",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Take(System.Linq.Enumerable.Select(Steps(holder,input), x=>{holder.Value=input;return x;}),0)) {} var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n System.Collections.Generic.IEnumerable<int> Empty(){yield break;}",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:26:57.900Z"
+    },
+    {
+      "name": "unused selector from empty iterator",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(Empty(), x=>{holder.Value=input;return x;})) {} var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n System.Collections.Generic.IEnumerable<int> Empty(){yield break;}",
+      "standalonePayloadChanged": false,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:26:58.425Z"
+    },
+    {
+      "name": "empty source executes while selector does not",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(EmptyStore(holder,input), x=>{holder.Value=new XmlDocument().CreateElement(\"Fresh\");return x;})) {} var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n System.Collections.Generic.IEnumerable<int> Empty(){yield break;} System.Collections.Generic.IEnumerable<int> EmptyStore(Holder holder,XmlElement value) {holder.Value=value;yield break;}",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:26:58.760Z"
+    },
+    {
+      "name": "default element still invokes selector",
+      "code": "var input=_context.XmlVariables[\"Payload\"].Value; var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; foreach(var item in System.Linq.Enumerable.Select(System.Linq.Enumerable.DefaultIfEmpty(Empty()), x=>{holder.Value=input;return x;})) {} var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nSystem.Collections.Generic.IEnumerable<int> Steps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 1;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 2;\n holder.Value=value;\n}\nSystem.Collections.Generic.IEnumerable<int> WideSteps(Holder holder, XmlElement value) {\n holder.Value=value; yield return 257;\n holder.Value=new XmlDocument().CreateElement(\"Fresh\"); yield return 258;\n holder.Value=value;\n}\n System.Collections.Generic.IEnumerable<int> Empty(){yield break;} System.Collections.Generic.IEnumerable<int> EmptyStore(Holder holder,XmlElement value) {holder.Value=value;yield break;}",
+      "standalonePayloadChanged": true,
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-27T03:26:59.142Z"
+    }
+  ]
+}

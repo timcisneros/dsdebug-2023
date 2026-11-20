@@ -1,0 +1,168 @@
+{
+  "format": "dsdebug.expression-container-operations-observations",
+  "version": 1,
+  "provenance": "Synthetic examples executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Per-case clmAccepted and verifiedAt record live CLM compiler checks; compilation does not establish runtime workflow behavior or persistence.",
+  "expressions": [
+    {
+      "name": "Array.Copy control",
+      "code": "Func<XmlElement>[] source = { () => _context.XmlVariables[\"Payload\"].Value }; Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Array.Copy(source, readers, 1); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:00.865Z"
+    },
+    {
+      "name": "Array.CopyTo installs a reader",
+      "code": "Func<XmlElement>[] source = { () => _context.XmlVariables[\"Payload\"].Value }; Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; source.CopyTo(readers, 0); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:01.331Z"
+    },
+    {
+      "name": "Array.Fill installs a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Array.Fill(readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:01.777Z"
+    },
+    {
+      "name": "Array.Fill replaces a reader",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; Array.Fill(readers, () => new XmlDocument().CreateElement(\"Fresh\")); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:02.344Z"
+    },
+    {
+      "name": "Array.Sort moves a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\"), () => _context.XmlVariables[\"Payload\"].Value }; readers[0] = () => new XmlDocument().CreateElement(\"Fresh\"); Array.Sort(readers, (left, right) => String.Compare(left().Name, right().Name, StringComparison.Ordinal) * -1); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:02.770Z"
+    },
+    {
+      "name": "Ref slot installs a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; ref var slot = ref readers[0]; slot = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:03.183Z"
+    },
+    {
+      "name": "List.RemoveAt discards a reader",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>> { () => _context.XmlVariables[\"Payload\"].Value, () => new XmlDocument().CreateElement(\"Fresh\") }; readers.RemoveAt(0); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:03.589Z"
+    },
+    {
+      "name": "List.Remove discards a reader",
+      "code": "Func<XmlElement> source = () => _context.XmlVariables[\"Payload\"].Value; var readers = new System.Collections.Generic.List<Func<XmlElement>> { source, () => new XmlDocument().CreateElement(\"Fresh\") }; readers.Remove(source); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:04.026Z"
+    },
+    {
+      "name": "Generic helper writes object field",
+      "code": "var holder = new Holder<XmlElement>(); Set(holder, _context.XmlVariables[\"Payload\"].Value); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder<T> { public T Value; } void Set<T>(Holder<T> holder, T value) { holder.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:04.446Z"
+    },
+    {
+      "name": "Nongeneric helper writes object field",
+      "code": "var holder = new Holder(); Set(holder, _context.XmlVariables[\"Payload\"].Value); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:05.041Z"
+    },
+    {
+      "name": "Direct object field assignment control",
+      "code": "var holder = new Holder(); holder.Value = _context.XmlVariables[\"Payload\"].Value; var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:05.618Z"
+    },
+    {
+      "name": "Direct slot assignment control",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; readers[0] = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:06.079Z"
+    }
+  ]
+}

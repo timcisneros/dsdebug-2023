@@ -1,0 +1,279 @@
+{
+  "format": "dsdebug.clm-expression-source-scope-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM designer. Compiler acceptance verifies syntax and host scope only. Custom struct and XML subclass casts are static-analysis cases; runtime storage and persistence were not tested.",
+  "expressions": [
+    {
+      "name": "Fully replaced struct passed to helper",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; value.Child = new System.Xml.XmlDocument(); Inspect(value); return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; } void Inspect(Box value) { value.Child.InnerXml = \"<Root/>\"; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:47.547Z"
+    },
+    {
+      "name": "Shared struct passed to helper control",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; Inspect(value); return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; } void Inspect(Box value) { value.Child.InnerXml = \"<Root/>\"; }",
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "value);"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:47.979Z"
+    },
+    {
+      "name": "Reference stored in struct initializer",
+      "code": "var value = new Box { Child = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value }; value.Child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.Child.InnerXml"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:48.514Z"
+    },
+    {
+      "name": "Reference assigned after construction control",
+      "code": "var value = new Box(); value.Child = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; value.Child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.Child.InnerXml"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:48.944Z"
+    },
+    {
+      "name": "Struct with expression shared reference",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; var copy = value with { Count = 1 }; copy.Child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; public int Count; }",
+      "expected": {
+        "reads": 1,
+        "operation": "unresolved-use",
+        "referenceText": "value with"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:49.335Z"
+    },
+    {
+      "name": "Struct ordinary copy shared reference control",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; var copy = value; copy.Count = 1; copy.Child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; public int Count; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "copy.Child.InnerXml"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:49.651Z"
+    },
+    {
+      "name": "Overridden XML getter through base type",
+      "code": "System.Xml.XmlNode value = (FreshXml)_context.Variables[\"Payload\"].Value; var child = value.FirstChild; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "class FreshXml : System.Xml.XmlDocument { public override System.Xml.XmlNode FirstChild => new System.Xml.XmlDocument(); }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "value.FirstChild"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:49.984Z"
+    },
+    {
+      "name": "Overridden XML getter direct type control",
+      "code": "var value = (FreshXml)_context.Variables[\"Payload\"].Value; var child = value.FirstChild; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "class FreshXml : System.Xml.XmlDocument { public override System.Xml.XmlNode FirstChild => new System.Xml.XmlDocument(); }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "value.FirstChild"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:49:50.334Z"
+    },
+    {
+      "name": "Actual XML reference stored in struct initializer",
+      "code": "var value = new Box { Child = _context.XmlVariables[\"Payload\"].Value }; value.Child.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlElement Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.Child.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:52:52.020Z"
+    },
+    {
+      "name": "Actual XML reference assigned after construction control",
+      "code": "var value = new Box(); value.Child = _context.XmlVariables[\"Payload\"].Value; value.Child.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlElement Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.Child.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:52:52.507Z"
+    },
+    {
+      "name": "Actual XML reference returned by helper",
+      "code": "var value = Read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "System.Xml.XmlElement Read() => _context.XmlVariables[\"Payload\"].Value;",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "_context",
+        "referencePart": "additionalCode"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T02:52:52.843Z"
+    },
+    {
+      "name": "Actual XML reference inline control",
+      "code": "var value = _context.XmlVariables[\"Payload\"].Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:52:53.246Z"
+    },
+    {
+      "name": "Actual XML reference returned by local function",
+      "code": "System.Xml.XmlElement Read() => _context.XmlVariables[\"Payload\"].Value; var value = Read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:54:38.929Z"
+    },
+    {
+      "name": "GetVariableValue in additional helper",
+      "code": "return Read();",
+      "additionalCode": "string Read() => GetVariableValue(\"Payload\");",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "GetVariableValue",
+        "referencePart": "additionalCode"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T02:54:39.333Z"
+    },
+    {
+      "name": "Context GetVariableValue in additional helper",
+      "code": "return Read();",
+      "additionalCode": "string Read() => _context.GetVariableValue(\"Payload\");",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "_context",
+        "referencePart": "additionalCode"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T02:54:39.650Z"
+    },
+    {
+      "name": "Qualified context",
+      "code": "return this._context.XmlVariables[\"Payload\"].Value;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "_context"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T02:59:35.184Z"
+    },
+    {
+      "name": "Qualified lookup",
+      "code": "return this.GetVariableValue(\"Payload\");",
+      "additionalCode": "",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "GetVariableValue"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T02:59:35.581Z"
+    },
+    {
+      "name": "Base lookup",
+      "code": "return base.GetVariableValue(\"Payload\");",
+      "additionalCode": "",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "GetVariableValue"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T02:59:35.945Z"
+    },
+    {
+      "name": "Local lookup",
+      "code": "string Read() => GetVariableValue(\"Payload\"); return Read();",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T02:59:36.297Z"
+    },
+    {
+      "name": "Bare lookup delegate",
+      "code": "Func<string,string> read = GetVariableValue; return read(\"Payload\");",
+      "additionalCode": "",
+      "expected": {
+        "reads": 0,
+        "diagnostic": "unresolved-host-scope",
+        "referenceText": "GetVariableValue"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-21T03:08:31.942Z"
+    },
+    {
+      "name": "Qualified context delegate",
+      "code": "Func<string,string> read = _context.GetVariableValue; return read(\"Payload\");",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:08:32.570Z"
+    },
+    {
+      "name": "Additional custom lookup",
+      "code": "return Read();",
+      "additionalCode": "string GetVariableValue(string name) => name; string Read() => GetVariableValue(\"A\");",
+      "expected": {
+        "reads": 0
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:07:49.935Z"
+    },
+    {
+      "name": "XML helper return used inline",
+      "code": "System.Xml.XmlElement Read() => _context.XmlVariables[\"Payload\"].Value; Read().InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "Read().InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:17:00.140Z"
+    }
+  ]
+}

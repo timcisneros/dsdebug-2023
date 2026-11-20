@@ -1,0 +1,710 @@
+{
+  "description": "Live InspectorWrapper rendering with actual checkbox/radio and dependent controls on detached cells. Targets contain synthetic references to A or the built-in Comments. These cases distinguish normalization of the selector from retention of its dependent reference; a field becoming visible again does not restore a cleared selection. No variable values were read.",
+  "verifiedAt": "2026-10-27T04:22:37.034Z",
+  "scriptPath": "https://ux.springcm.com/CLMRes/AppResources.26.7.0.2148/Web/scripts/atlasworkflow.js?v=2148f",
+  "workflowUnchanged": true,
+  "cases": [
+    {
+      "name": "notification exact",
+      "activityName": "StartActivity",
+      "property": "sendNotification",
+      "stored": {
+        "type": "Bool",
+        "value": true
+      },
+      "props": {
+        "sendNotification": {
+          "type": "springcm-checkbox",
+          "group": "Workflow Information",
+          "label": "Send a notification when workflow encounters an error",
+          "valueType": "Bool"
+        },
+        "notifiers": {
+          "type": "springcm-participant-chooser-with-default",
+          "group": "Workflow Information",
+          "label": "Users To Receive Notification",
+          "attrs": {
+            "placeholder": "Notification recipient(s)"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "sendNotification": {
+                  "type": "Bool",
+                  "value": true
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ],
+          "valueType": "Participant"
+        }
+      },
+      "target": "notifiers",
+      "traceName": "A",
+      "originalTarget": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "type": "Bool",
+        "value": true
+      },
+      "targetValue": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "visible": true
+    },
+    {
+      "name": "notification wrong type",
+      "activityName": "StartActivity",
+      "property": "sendNotification",
+      "stored": {
+        "type": "String",
+        "value": true
+      },
+      "props": {
+        "sendNotification": {
+          "type": "springcm-checkbox",
+          "group": "Workflow Information",
+          "label": "Send a notification when workflow encounters an error",
+          "valueType": "Bool"
+        },
+        "notifiers": {
+          "type": "springcm-participant-chooser-with-default",
+          "group": "Workflow Information",
+          "label": "Users To Receive Notification",
+          "attrs": {
+            "placeholder": "Notification recipient(s)"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "sendNotification": {
+                  "type": "Bool",
+                  "value": true
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ],
+          "valueType": "Participant"
+        }
+      },
+      "target": "notifiers",
+      "traceName": "A",
+      "originalTarget": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "type": "Bool",
+        "value": true
+      },
+      "targetValue": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Email",
+            "value": {
+              "type": "String",
+              "value": "Default"
+            }
+          }
+        ]
+      },
+      "visible": true
+    },
+    {
+      "name": "notification extra member",
+      "activityName": "StartActivity",
+      "property": "sendNotification",
+      "stored": {
+        "type": "Bool",
+        "value": true,
+        "extra": 1
+      },
+      "props": {
+        "sendNotification": {
+          "type": "springcm-checkbox",
+          "group": "Workflow Information",
+          "label": "Send a notification when workflow encounters an error",
+          "valueType": "Bool"
+        },
+        "notifiers": {
+          "type": "springcm-participant-chooser-with-default",
+          "group": "Workflow Information",
+          "label": "Users To Receive Notification",
+          "attrs": {
+            "placeholder": "Notification recipient(s)"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "sendNotification": {
+                  "type": "Bool",
+                  "value": true
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ],
+          "valueType": "Participant"
+        }
+      },
+      "target": "notifiers",
+      "traceName": "A",
+      "originalTarget": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "type": "Bool",
+        "value": true
+      },
+      "targetValue": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Email",
+            "value": {
+              "type": "String",
+              "value": "Default"
+            }
+          }
+        ]
+      },
+      "visible": true
+    },
+    {
+      "name": "notification reversed order",
+      "activityName": "StartActivity",
+      "property": "sendNotification",
+      "stored": {
+        "value": true,
+        "type": "Bool"
+      },
+      "props": {
+        "sendNotification": {
+          "type": "springcm-checkbox",
+          "group": "Workflow Information",
+          "label": "Send a notification when workflow encounters an error",
+          "valueType": "Bool"
+        },
+        "notifiers": {
+          "type": "springcm-participant-chooser-with-default",
+          "group": "Workflow Information",
+          "label": "Users To Receive Notification",
+          "attrs": {
+            "placeholder": "Notification recipient(s)"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "sendNotification": {
+                  "type": "Bool",
+                  "value": true
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ],
+          "valueType": "Participant"
+        }
+      },
+      "target": "notifiers",
+      "traceName": "A",
+      "originalTarget": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "type": "Bool",
+        "value": true
+      },
+      "targetValue": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Email",
+            "value": {
+              "type": "String",
+              "value": "Default"
+            }
+          }
+        ]
+      },
+      "visible": true
+    },
+    {
+      "name": "notification missing type",
+      "activityName": "StartActivity",
+      "property": "sendNotification",
+      "stored": {
+        "value": true
+      },
+      "props": {
+        "sendNotification": {
+          "type": "springcm-checkbox",
+          "group": "Workflow Information",
+          "label": "Send a notification when workflow encounters an error",
+          "valueType": "Bool"
+        },
+        "notifiers": {
+          "type": "springcm-participant-chooser-with-default",
+          "group": "Workflow Information",
+          "label": "Users To Receive Notification",
+          "attrs": {
+            "placeholder": "Notification recipient(s)"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "sendNotification": {
+                  "type": "Bool",
+                  "value": true
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ],
+          "valueType": "Participant"
+        }
+      },
+      "target": "notifiers",
+      "traceName": "A",
+      "originalTarget": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "type": "Bool",
+        "value": true
+      },
+      "targetValue": {
+        "type": "Participant",
+        "value": [
+          {
+            "type": "Email",
+            "value": {
+              "type": "String",
+              "value": "Default"
+            }
+          }
+        ]
+      },
+      "visible": true
+    },
+    {
+      "name": "mode exact",
+      "activityName": "WaitForSignatureActivity",
+      "property": "waitType",
+      "stored": {
+        "type": "String",
+        "value": "envelopeId"
+      },
+      "props": {
+        "waitType": {
+          "type": "springcm-radio-group",
+          "group": "Step Properties",
+          "label": "Wait Type",
+          "radioOptions": [
+            {
+              "attrs": {
+                "label": "Document",
+                "value": "document",
+                "valueType": "String"
+              }
+            },
+            {
+              "attrs": {
+                "label": "Envelope ID",
+                "value": "envelopeId",
+                "valueType": "String"
+              }
+            }
+          ],
+          "defaultPropertyValue": "document",
+          "valueType": "String"
+        },
+        "envelopeId": {
+          "type": "springcm-variable-chooser",
+          "group": "Step Properties",
+          "filters": {
+            "displayType": [
+              "Text"
+            ]
+          },
+          "expression": true,
+          "label": "Envelope ID",
+          "valueType": "Variable",
+          "attrs": {
+            "has-modal": "true",
+            "has-multiple": "false",
+            "modal-title": "Select a Variable",
+            "modal-filter-title": "Select a Variable",
+            "modal-filter-description": "Select a variable from this list.",
+            "modal-icon": "variable",
+            "modal-empty-message": "You do not have any variable set up yet.",
+            "is-required": "true",
+            "placeholder": "Select envelope id variable"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "waitType": {
+                  "type": "String",
+                  "value": "envelopeId"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        }
+      },
+      "target": "envelopeId",
+      "traceName": "Comments",
+      "originalTarget": {
+        "type": "Variable",
+        "value": {
+          "type": "String",
+          "value": "Comments"
+        }
+      },
+      "actual": {
+        "type": "String",
+        "value": "envelopeId"
+      },
+      "targetValue": {
+        "type": "Variable",
+        "value": {
+          "type": "String",
+          "value": "Comments"
+        }
+      },
+      "visible": true
+    },
+    {
+      "name": "mode expression",
+      "activityName": "WaitForSignatureActivity",
+      "property": "waitType",
+      "stored": {
+        "type": "Expression",
+        "value": {
+          "code": "return \"envelopeId\";",
+          "additionalCode": ""
+        }
+      },
+      "props": {
+        "waitType": {
+          "type": "springcm-radio-group",
+          "group": "Step Properties",
+          "label": "Wait Type",
+          "radioOptions": [
+            {
+              "attrs": {
+                "label": "Document",
+                "value": "document",
+                "valueType": "String"
+              }
+            },
+            {
+              "attrs": {
+                "label": "Envelope ID",
+                "value": "envelopeId",
+                "valueType": "String"
+              }
+            }
+          ],
+          "defaultPropertyValue": "document",
+          "valueType": "String"
+        },
+        "envelopeId": {
+          "type": "springcm-variable-chooser",
+          "group": "Step Properties",
+          "filters": {
+            "displayType": [
+              "Text"
+            ]
+          },
+          "expression": true,
+          "label": "Envelope ID",
+          "valueType": "Variable",
+          "attrs": {
+            "has-modal": "true",
+            "has-multiple": "false",
+            "modal-title": "Select a Variable",
+            "modal-filter-title": "Select a Variable",
+            "modal-filter-description": "Select a variable from this list.",
+            "modal-icon": "variable",
+            "modal-empty-message": "You do not have any variable set up yet.",
+            "is-required": "true",
+            "placeholder": "Select envelope id variable"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "waitType": {
+                  "type": "String",
+                  "value": "envelopeId"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        }
+      },
+      "target": "envelopeId",
+      "traceName": "Comments",
+      "originalTarget": {
+        "type": "Variable",
+        "value": {
+          "type": "String",
+          "value": "Comments"
+        }
+      },
+      "actual": {
+        "type": "String"
+      },
+      "visible": false
+    },
+    {
+      "name": "mode extra member",
+      "activityName": "WaitForSignatureActivity",
+      "property": "waitType",
+      "stored": {
+        "type": "String",
+        "value": "envelopeId",
+        "extra": 1
+      },
+      "props": {
+        "waitType": {
+          "type": "springcm-radio-group",
+          "group": "Step Properties",
+          "label": "Wait Type",
+          "radioOptions": [
+            {
+              "attrs": {
+                "label": "Document",
+                "value": "document",
+                "valueType": "String"
+              }
+            },
+            {
+              "attrs": {
+                "label": "Envelope ID",
+                "value": "envelopeId",
+                "valueType": "String"
+              }
+            }
+          ],
+          "defaultPropertyValue": "document",
+          "valueType": "String"
+        },
+        "envelopeId": {
+          "type": "springcm-variable-chooser",
+          "group": "Step Properties",
+          "filters": {
+            "displayType": [
+              "Text"
+            ]
+          },
+          "expression": true,
+          "label": "Envelope ID",
+          "valueType": "Variable",
+          "attrs": {
+            "has-modal": "true",
+            "has-multiple": "false",
+            "modal-title": "Select a Variable",
+            "modal-filter-title": "Select a Variable",
+            "modal-filter-description": "Select a variable from this list.",
+            "modal-icon": "variable",
+            "modal-empty-message": "You do not have any variable set up yet.",
+            "is-required": "true",
+            "placeholder": "Select envelope id variable"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "waitType": {
+                  "type": "String",
+                  "value": "envelopeId"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        }
+      },
+      "target": "envelopeId",
+      "traceName": "Comments",
+      "originalTarget": {
+        "type": "Variable",
+        "value": {
+          "type": "String",
+          "value": "Comments"
+        }
+      },
+      "actual": {
+        "type": "String",
+        "value": "envelopeId"
+      },
+      "targetValue": {
+        "type": "Variable"
+      },
+      "visible": true
+    },
+    {
+      "name": "mode reversed order",
+      "activityName": "WaitForSignatureActivity",
+      "property": "waitType",
+      "stored": {
+        "value": "envelopeId",
+        "type": "String"
+      },
+      "props": {
+        "waitType": {
+          "type": "springcm-radio-group",
+          "group": "Step Properties",
+          "label": "Wait Type",
+          "radioOptions": [
+            {
+              "attrs": {
+                "label": "Document",
+                "value": "document",
+                "valueType": "String"
+              }
+            },
+            {
+              "attrs": {
+                "label": "Envelope ID",
+                "value": "envelopeId",
+                "valueType": "String"
+              }
+            }
+          ],
+          "defaultPropertyValue": "document",
+          "valueType": "String"
+        },
+        "envelopeId": {
+          "type": "springcm-variable-chooser",
+          "group": "Step Properties",
+          "filters": {
+            "displayType": [
+              "Text"
+            ]
+          },
+          "expression": true,
+          "label": "Envelope ID",
+          "valueType": "Variable",
+          "attrs": {
+            "has-modal": "true",
+            "has-multiple": "false",
+            "modal-title": "Select a Variable",
+            "modal-filter-title": "Select a Variable",
+            "modal-filter-description": "Select a variable from this list.",
+            "modal-icon": "variable",
+            "modal-empty-message": "You do not have any variable set up yet.",
+            "is-required": "true",
+            "placeholder": "Select envelope id variable"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "waitType": {
+                  "type": "String",
+                  "value": "envelopeId"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        }
+      },
+      "target": "envelopeId",
+      "traceName": "Comments",
+      "originalTarget": {
+        "type": "Variable",
+        "value": {
+          "type": "String",
+          "value": "Comments"
+        }
+      },
+      "actual": {
+        "type": "String",
+        "value": "envelopeId"
+      },
+      "targetValue": {
+        "type": "Variable"
+      },
+      "visible": true
+    }
+  ]
+}

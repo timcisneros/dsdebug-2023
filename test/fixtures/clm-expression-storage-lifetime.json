@@ -1,0 +1,130 @@
+{
+  "format": "dsdebug.clm-expression-storage-lifetime-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Expressions accepted by the authenticated CLM designer compiler during the preceding audit. Standalone .NET execution also checked whether each mutation changed its source XML object. Neither check establishes persisted CLM workflow effects.",
+  "expressions": [
+    {
+      "name": "Indexer getter calls fresh helper; setter counts calls",
+      "code": "var readers = new Readers(); readers[0] = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Readers { int count; static Func<XmlElement> Fresh() { return () => new XmlDocument().CreateElement(\"Fresh\"); } public Func<XmlElement> this[int index] { get { return Fresh(); } set { count++; } } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Array sole slot replaced with unrelated lambda",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; readers[0] = () => new XmlDocument().CreateElement(\"Fresh\"); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "List cleared before unrelated lambda added",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>> { () => _context.XmlVariables[\"Payload\"].Value }; readers.Clear(); readers.Add(() => new XmlDocument().CreateElement(\"Fresh\")); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Ref helper installs captured reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Replace(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values, Func<XmlElement> reader) { values = new Func<XmlElement>[] { () => reader() }; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Ref helper installs reader without closure",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Replace(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values, Func<XmlElement> reader) { values = new Func<XmlElement>[] { reader }; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Ref helper installs reader in multiple statements",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Replace(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values, Func<XmlElement> reader) { var result = new Func<XmlElement>[1]; result[0] = reader; values = result; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Array.Copy populates reader",
+      "code": "Func<XmlElement>[] source = { () => _context.XmlVariables[\"Payload\"].Value }; var readers = new Func<XmlElement>[1]; Array.Copy(source, readers, 1); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "List.ToArray populates reader",
+      "code": "var list = new System.Collections.Generic.List<Func<XmlElement>> { () => _context.XmlVariables[\"Payload\"].Value }; var readers = list.ToArray(); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Helper branches with separate parameter contexts",
+      "code": "Func<XmlElement>[] Join(Func<XmlElement>[] a, Func<XmlElement>[] b, bool choose) => choose ? Same(a) : Same(b); Func<XmlElement>[] Same(Func<XmlElement>[] value) => value; var readers = Join(new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }, new Func<XmlElement>[] { () => _context.XmlVariables[\"Payload\"].Value }, true); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Related delegate field on a different instance",
+      "code": "var related = new Holder(); related.Reader = () => _context.XmlVariables[\"Payload\"].Value; var unrelated = new Holder(); unrelated.Reader = () => new XmlDocument().CreateElement(\"Fresh\"); var value = unrelated.Reader(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public Func<XmlElement> Reader; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Related XML field on a different instance",
+      "code": "var related = new Holder(); related.Value = _context.XmlVariables[\"Payload\"].Value; var unrelated = new Holder(); unrelated.Value = new XmlDocument().CreateElement(\"Fresh\"); unrelated.Value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Struct containing XML retained through implicit conversion",
+      "code": "var box = new Box { Value = _context.XmlVariables[\"Payload\"].Value }; XmlElement value = box; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public XmlElement Value; public static implicit operator XmlElement(Box box) { return box.Value; } }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "box;"
+      },
+      "clmAccepted": true
+    }
+  ]
+}

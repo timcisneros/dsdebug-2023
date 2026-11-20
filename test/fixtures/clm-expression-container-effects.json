@@ -1,0 +1,136 @@
+{
+  "format": "dsdebug.clm-expression-container-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM designer. Compiler acceptance establishes syntax and API availability; these expressions were not executed. Qualified System.Collections.Generic.List types are used because the unqualified List controls were rejected by CLM.",
+  "expressions": [
+    {
+      "name": "Delegate array populated by helper",
+      "code": "var readers = new Func<XmlElement>[1]; Assign(readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Assign(Func<XmlElement>[] values, Func<XmlElement> reader) { values[0] = reader; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:48.926Z"
+    },
+    {
+      "name": "Delegate array initializer control",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:49.219Z"
+    },
+    {
+      "name": "Reassigned alias of unrelated delegate array",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; var copy = readers; copy = new Func<XmlElement>[] { () => _context.XmlVariables[\"Payload\"].Value }; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:49.510Z"
+    },
+    {
+      "name": "XML node selected by method",
+      "code": "var root = _context.XmlVariables[\"Payload\"].Value; var value = root.SelectSingleNode(\".\"); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "root.SelectSingleNode",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:49.815Z"
+    },
+    {
+      "name": "XML clone result control",
+      "code": "var root = _context.XmlVariables[\"Payload\"].Value; var value = root.CloneNode(true); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "root.CloneNode"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:50.223Z"
+    },
+    {
+      "name": "Delegate array returned by local helper",
+      "code": "Func<XmlElement>[] Readers() => new Func<XmlElement>[] { () => _context.XmlVariables[\"Payload\"].Value }; var value = Readers()[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:50.535Z"
+    },
+    {
+      "name": "Direct lambda result control",
+      "code": "Func<XmlElement> read = () => _context.XmlVariables[\"Payload\"].Value; var value = read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:50.781Z"
+    },
+    {
+      "name": "Unrelated delegate array without temporary alias control",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; var copy = new Func<XmlElement>[] { () => _context.XmlVariables[\"Payload\"].Value }; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:51.148Z"
+    },
+    {
+      "name": "Delegate list populated by Add (qualified type)",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>>(); readers.Add(() => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:51.453Z"
+    },
+    {
+      "name": "Delegate collection initializer control (qualified type)",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>> { () => _context.XmlVariables[\"Payload\"].Value }; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:51.763Z"
+    },
+    {
+      "name": "Unrelated delegate list control (qualified type)",
+      "code": "var source = _context.XmlVariables[\"Payload\"].Value; var readers = new System.Collections.Generic.List<Func<XmlElement>>(); readers.Add(() => new XmlDocument().CreateElement(\"Fresh\")); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:42:52.007Z"
+    }
+  ]
+}

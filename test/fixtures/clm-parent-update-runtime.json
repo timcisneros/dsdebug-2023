@@ -1,0 +1,3335 @@
+{
+  "format": "dsdebug.clm-parent-update-runtime-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2148",
+  "verifiedAt": "2026-10-27T15:15:05.313Z",
+  "provenance": "Synthetic parent/child workflow with notifications disabled. Parent history links the exact child instance. Both completed revisions and their configured fields were verified. Parent result controls started as UNSET. Outputs below retain synthetic values only; the system-value control is reduced to boolean comparisons. An unchanged target does not establish whether a source was read.",
+  "runs": [
+    {
+      "revision": "1.81",
+      "instanceUid": "c4f1310a-17d2-f111-9798-9440c983dcd5",
+      "parentDeclarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "Token",
+            "displayName": "Token",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut0",
+            "displayName": "ParentOut0",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut1",
+            "displayName": "ParentOut1",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut2",
+            "displayName": "ParentOut2",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut3",
+            "displayName": "ParentOut3",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut4",
+            "displayName": "ParentOut4",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut5",
+            "displayName": "ParentOut5",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut6",
+            "displayName": "ParentOut6",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut7",
+            "displayName": "ParentOut7",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut8",
+            "displayName": "ParentOut8",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut9",
+            "displayName": "ParentOut9",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut10",
+            "displayName": "ParentOut10",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut11",
+            "displayName": "ParentOut11",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut12",
+            "displayName": "ParentOut12",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut13",
+            "displayName": "ParentOut13",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut14",
+            "displayName": "ParentOut14",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut15",
+            "displayName": "ParentOut15",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut16",
+            "displayName": "ParentOut16",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut17",
+            "displayName": "ParentOut17",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut18",
+            "displayName": "ParentOut18",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut19",
+            "displayName": "ParentOut19",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut20",
+            "displayName": "ParentOut20",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut21",
+            "displayName": "ParentOut21",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut22",
+            "displayName": "ParentOut22",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut23",
+            "displayName": "ParentOut23",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut24",
+            "displayName": "ParentOut24",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut25",
+            "displayName": "ParentOut25",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut26",
+            "displayName": "ParentOut26",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut27",
+            "displayName": "ParentOut27",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "ParentOut28",
+            "displayName": "ParentOut28",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        }
+      ],
+      "parentComparedFields": 8,
+      "childInstanceUid": "eaf1310a-17d2-f111-9798-9440c983dcd5",
+      "childRevision": "1.4",
+      "childRevisionUid": "0a6428ba-16d2-f111-9798-9440c983dcd5",
+      "childComparedFields": 187,
+      "childDeclarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "Token",
+            "displayName": "Token",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "Selector",
+            "displayName": "Selector",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable.Payload",
+            "displayName": "Variable.Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables.Payload",
+            "displayName": "XmlVariables.Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable.Variable.Payload",
+            "displayName": "Variable.Variable.Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables.XmlVariables.Payload",
+            "displayName": "XmlVariables.XmlVariables.Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "System.Payload",
+            "displayName": "System.Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Content.Payload",
+            "displayName": "Content.Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "P&#97;yload",
+            "displayName": "P&#97;yload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "á",
+            "displayName": "á",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Child",
+            "displayName": "Payload.Child",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root.Child",
+            "displayName": "Payload.Root.Child",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root.Marker",
+            "displayName": "Payload.Root.Marker",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Seed",
+            "displayName": "Seed",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "SeedJson",
+            "displayName": "SeedJson",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "parent-source-0",
+          "name": "String scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut0",
+          "stepId": "d648a8cf-9b37-4c1a-b450-5f7acf758c22",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "d648a8cf-9b37-4c1a-b450-5f7acf758c22",
+            "name": {
+              "type": "String",
+              "value": "parent-source-0 String scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut0"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 1380
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-1",
+          "name": "String XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut1",
+          "stepId": "a0ad863d-d2ae-4f1a-9870-b97d55fbe243",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "a0ad863d-d2ae-4f1a-9870-b97d55fbe243",
+            "name": {
+              "type": "String",
+              "value": "parent-source-1 String XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut1"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 1540
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-2",
+          "name": "Number scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Number",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut2",
+          "stepId": "8b857ac0-19b8-4775-aa9e-08f5ab96e972",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "8b857ac0-19b8-4775-aa9e-08f5ab96e972",
+            "name": {
+              "type": "String",
+              "value": "parent-source-2 Number scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut2"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 1700
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-3",
+          "name": "Number XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Number",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut3",
+          "stepId": "8a0ee843-60a6-4f96-b49f-4208702c8bad",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "8a0ee843-60a6-4f96-b49f-4208702c8bad",
+            "name": {
+              "type": "String",
+              "value": "parent-source-3 Number XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut3"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 1860
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-4",
+          "name": "Date scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Date",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut4",
+          "stepId": "609e5e7f-53c0-45d4-a511-f421a78fd6d4",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "609e5e7f-53c0-45d4-a511-f421a78fd6d4",
+            "name": {
+              "type": "String",
+              "value": "parent-source-4 Date scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut4"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Date",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2020
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-5",
+          "name": "Date XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Date",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut5",
+          "stepId": "8b1cd700-b94b-4a82-8db4-b016b1ba4596",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "8b1cd700-b94b-4a82-8db4-b016b1ba4596",
+            "name": {
+              "type": "String",
+              "value": "parent-source-5 Date XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut5"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Date",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2180
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-6",
+          "name": "User scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut6",
+          "stepId": "f85df43b-4756-4f23-8857-994bff27c8e4",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "f85df43b-4756-4f23-8857-994bff27c8e4",
+            "name": {
+              "type": "String",
+              "value": "parent-source-6 User scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut6"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "User",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2340
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-7",
+          "name": "User XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut7",
+          "stepId": "56d71269-f98b-4af2-9614-ca09e542debc",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "56d71269-f98b-4af2-9614-ca09e542debc",
+            "name": {
+              "type": "String",
+              "value": "parent-source-7 User XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut7"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "User",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2500
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-8",
+          "name": "Xml scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut8",
+          "stepId": "8232585f-fb47-479c-abe2-4ff522e38d31",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "8232585f-fb47-479c-abe2-4ff522e38d31",
+            "name": {
+              "type": "String",
+              "value": "parent-source-8 Xml scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut8"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2660
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-9",
+          "name": "Xml XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut9",
+          "stepId": "49314230-e123-457e-b41a-61c029988dfb",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "49314230-e123-457e-b41a-61c029988dfb",
+            "name": {
+              "type": "String",
+              "value": "parent-source-9 Xml XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut9"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2820
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "BASE_XML"
+          }
+        },
+        {
+          "id": "parent-source-10",
+          "name": "Iterator scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut10",
+          "stepId": "f3db12b6-cefe-4b4b-92ab-73dfdddc8ef8",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "f3db12b6-cefe-4b4b-92ab-73dfdddc8ef8",
+            "name": {
+              "type": "String",
+              "value": "parent-source-10 Iterator scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut10"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Iterator",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 2980
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-11",
+          "name": "Iterator XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut11",
+          "stepId": "107d5afa-1e3c-4eac-941f-f060a8423d86",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "107d5afa-1e3c-4eac-941f-f060a8423d86",
+            "name": {
+              "type": "String",
+              "value": "parent-source-11 Iterator XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut11"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Iterator",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 3140
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "BASE_XML"
+          }
+        },
+        {
+          "id": "parent-source-12",
+          "name": "IdList scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "IdList",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut12",
+          "stepId": "5d62cdc0-0aca-4d7b-88f7-978ea6b3e59a",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "5d62cdc0-0aca-4d7b-88f7-978ea6b3e59a",
+            "name": {
+              "type": "String",
+              "value": "parent-source-12 IdList scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut12"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "IdList",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 3300
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-13",
+          "name": "IdList XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "IdList",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut13",
+          "stepId": "fa3c6bd4-0116-4510-8488-76e8197d50c6",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "fa3c6bd4-0116-4510-8488-76e8197d50c6",
+            "name": {
+              "type": "String",
+              "value": "parent-source-13 IdList XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut13"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "IdList",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 3460
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "BASE_XML"
+          }
+        },
+        {
+          "id": "parent-source-14",
+          "name": "System scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "System",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut14",
+          "stepId": "ae7135c4-615a-418e-87fe-efe41bfdec8b",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "ae7135c4-615a-418e-87fe-efe41bfdec8b",
+            "name": {
+              "type": "String",
+              "value": "parent-source-14 System scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut14"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "System",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 3620
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "nonempty": true,
+            "equalsLocalToken": false
+          }
+        },
+        {
+          "id": "parent-source-15",
+          "name": "System XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "System",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut15",
+          "stepId": "484aca7c-d825-42f5-8a49-2cdc8aab03fc",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "484aca7c-d825-42f5-8a49-2cdc8aab03fc",
+            "name": {
+              "type": "String",
+              "value": "parent-source-15 System XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut15"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "System",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 3780
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-16",
+          "name": "Content scalar source",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Content",
+              "value": "Token"
+            }
+          },
+          "target": "ParentOut16",
+          "stepId": "da914c57-4e45-4cf3-8707-dcd5827eb5d7",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "da914c57-4e45-4cf3-8707-dcd5827eb5d7",
+            "name": {
+              "type": "String",
+              "value": "parent-source-16 Content scalar source"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut16"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Content",
+                      "value": "Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 3940
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-17",
+          "name": "Content XML source path",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Content",
+              "value": "Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut17",
+          "stepId": "fd347120-0d13-4411-8fcc-1beb6acaa41f",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "fd347120-0d13-4411-8fcc-1beb6acaa41f",
+            "name": {
+              "type": "String",
+              "value": "parent-source-17 Content XML source path"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut17"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Content",
+                      "value": "Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 4100
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "<root><Root><Marker>KEY_ROOT_MARKER</Marker></Root></root>"
+          }
+        },
+        {
+          "id": "parent-source-18",
+          "name": "Dotted XML",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "Payload.Child"
+            }
+          },
+          "target": "ParentOut18",
+          "stepId": "3eddb6c4-4d76-4be1-be2a-fa9f08105e3d",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "3eddb6c4-4d76-4be1-be2a-fa9f08105e3d",
+            "name": {
+              "type": "String",
+              "value": "parent-source-18 Dotted XML"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut18"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload.Child"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 4260
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "CHILD_XML"
+          }
+        },
+        {
+          "id": "parent-source-19",
+          "name": "Qualified XML",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "XmlVariables.Payload.Root.Marker"
+            }
+          },
+          "target": "ParentOut19",
+          "stepId": "60b5647a-048d-4b93-b9c8-0bc1078b8f8a",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "60b5647a-048d-4b93-b9c8-0bc1078b8f8a",
+            "name": {
+              "type": "String",
+              "value": "parent-source-19 Qualified XML"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut19"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "XmlVariables.Payload.Root.Marker"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 4420
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-20",
+          "name": "Qualified scalar",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "Variable.Token"
+            }
+          },
+          "target": "ParentOut20",
+          "stepId": "0f85d6e7-54ca-4280-8222-5e6a4a5249b8",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "0f85d6e7-54ca-4280-8222-5e6a4a5249b8",
+            "name": {
+              "type": "String",
+              "value": "parent-source-20 Qualified scalar"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut20"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Variable.Token"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 4580
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-21",
+          "name": "Case variant",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "TOKEN"
+            }
+          },
+          "target": "ParentOut21",
+          "stepId": "9c42ddb0-8097-47e6-9409-9bafd0d27cbb",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "9c42ddb0-8097-47e6-9409-9bafd0d27cbb",
+            "name": {
+              "type": "String",
+              "value": "parent-source-21 Case variant"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut21"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "TOKEN"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 4740
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-22",
+          "name": "Encoded name",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "P&#97;yload"
+            }
+          },
+          "target": "ParentOut22",
+          "stepId": "f9fa5587-45e9-479a-b0ae-650bc63819d9",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "f9fa5587-45e9-479a-b0ae-650bc63819d9",
+            "name": {
+              "type": "String",
+              "value": "parent-source-22 Encoded name"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut22"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "P&#97;yload"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 4900
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "ENTITY_XML"
+          }
+        },
+        {
+          "id": "parent-source-23",
+          "name": "Double-encoded name",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "P&amp;#97;yload"
+            }
+          },
+          "target": "ParentOut23",
+          "stepId": "5d365c5f-d7e5-4dbd-b38a-d72f5073cca2",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "5d365c5f-d7e5-4dbd-b38a-d72f5073cca2",
+            "name": {
+              "type": "String",
+              "value": "parent-source-23 Double-encoded name"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut23"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "P&amp;#97;yload"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 5060
+            }
+          },
+          "output": "Not Updated",
+          "result": {
+            "value": "UNSET"
+          }
+        },
+        {
+          "id": "parent-source-24",
+          "name": "Literal String",
+          "input": {
+            "type": "String",
+            "value": "Token"
+          },
+          "target": "ParentOut24",
+          "stepId": "be04a6e9-0d15-4bbe-980e-4bc2863154a5",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "be04a6e9-0d15-4bbe-980e-4bc2863154a5",
+            "name": {
+              "type": "String",
+              "value": "parent-source-24 Literal String"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut24"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "Token"
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 5220
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "Token"
+          }
+        },
+        {
+          "id": "parent-source-25",
+          "name": "Qualified String",
+          "input": {
+            "type": "String",
+            "value": "Variable.Token"
+          },
+          "target": "ParentOut25",
+          "stepId": "d4df875c-7e8c-4049-91b0-fa0b4546c048",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "d4df875c-7e8c-4049-91b0-fa0b4546c048",
+            "name": {
+              "type": "String",
+              "value": "parent-source-25 Qualified String"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut25"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "Variable.Token"
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 5380
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-26",
+          "name": "Merge tag String",
+          "input": {
+            "type": "String",
+            "value": "<%#Variable.Token%>"
+          },
+          "target": "ParentOut26",
+          "stepId": "f79a3040-7fb1-4630-868a-52e54a408764",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "f79a3040-7fb1-4630-868a-52e54a408764",
+            "name": {
+              "type": "String",
+              "value": "parent-source-26 Merge tag String"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut26"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<%#Variable.Token%>"
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 5540
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-27",
+          "name": "Merge tag Variable",
+          "input": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.Token%>"
+            }
+          },
+          "target": "ParentOut27",
+          "stepId": "24f613f7-9b68-4763-9034-c673c6b51259",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "24f613f7-9b68-4763-9034-c673c6b51259",
+            "name": {
+              "type": "String",
+              "value": "parent-source-27 Merge tag Variable"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut27"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "<%#Variable.Token%>"
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 5700
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "Variable.PARENT_TOKEN"
+          }
+        },
+        {
+          "id": "parent-source-28",
+          "name": "Expression",
+          "input": {
+            "type": "Expression",
+            "value": {
+              "code": "return GetVariableValue(\"Token\");",
+              "additionalCode": ""
+            }
+          },
+          "target": "ParentOut28",
+          "stepId": "57aac103-5004-4588-9bf3-1467942b00f3",
+          "step": {
+            "activityName": "UpdateParentVariableActivity",
+            "type": "springcm.Step",
+            "group": "engineActivities",
+            "icon": {
+              "path": "update_parent_variable.svg#Dark",
+              "color": "#d13393"
+            },
+            "attrs": {
+              "text": {
+                "text": "Update Parent Variable"
+              }
+            },
+            "id": "57aac103-5004-4588-9bf3-1467942b00f3",
+            "name": {
+              "type": "String",
+              "value": "parent-source-28 Expression"
+            },
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Definition",
+                    "value": {
+                      "name": "DSDebug Parity Reference Paths",
+                      "version": "1",
+                      "variable": {
+                        "type": "String",
+                        "value": "ParentOut28"
+                      }
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Expression",
+                    "value": {
+                      "code": "return GetVariableValue(\"Token\");",
+                      "additionalCode": ""
+                    }
+                  }
+                }
+              ]
+            },
+            "notifyOnException": {
+              "type": "Bool",
+              "value": false
+            },
+            "position": {
+              "x": 1000,
+              "y": 5860
+            }
+          },
+          "output": "Updated",
+          "result": {
+            "value": "PARENT_TOKEN"
+          }
+        }
+      ],
+      "sourceControls": [
+        {
+          "name": "Entity variable seed 20",
+          "messages": []
+        },
+        {
+          "name": "Entity variable seed 21",
+          "messages": []
+        },
+        {
+          "name": "Verify key Variable.Payload",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key XmlVariables.Payload",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key Variable.Variable.Payload",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key XmlVariables.XmlVariables.Payload",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key System.Payload",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key Content.Payload",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Entity variable seed 22",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key á",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key Payload.Child",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key Payload.Root.Child",
+          "messages": [
+            "seeded:True"
+          ]
+        },
+        {
+          "name": "Verify key Payload.Root.Marker",
+          "messages": [
+            "seeded:True"
+          ]
+        }
+      ]
+    }
+  ]
+}

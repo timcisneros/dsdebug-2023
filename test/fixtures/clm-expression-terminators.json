@@ -1,0 +1,88 @@
+{
+  "description": "Synthetic source submitted to the authenticated CLM compiler. Compilation only; no expression was executed and no workflow was changed.",
+  "verifiedAt": "2026-10-27T04:35:26.595Z",
+  "scriptPath": "https://ux.springcm.com/CLMRes/AppResources.26.7.0.2148/Web/scripts/atlasworkflow.js?v=2148f",
+  "cases": [
+    {
+      "name": "missing final semicolon",
+      "code": "return GetVariableValue(\"A\")",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "explicit final semicolon",
+      "code": "return GetVariableValue(\"A\");",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "missing semicolon with trailing newline",
+      "code": "return GetVariableValue(\"A\")\n",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "missing semicolon with line comment",
+      "code": "return GetVariableValue(\"A\") // trailing comment",
+      "additionalCode": "",
+      "clmAccepted": false,
+      "clmError": "Compilation failed: (1:38) ; expected"
+    },
+    {
+      "name": "missing semicolon after line comment newline",
+      "code": "return GetVariableValue(\"A\") // trailing comment\n",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "missing semicolon with block comment",
+      "code": "return GetVariableValue(\"A\") /* trailing comment */",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "branch and final return",
+      "code": "if (DateTime.Now.Ticks > 0) { return GetVariableValue(\"A\"); } return null",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "local before final return",
+      "code": "string value = GetVariableValue(\"A\"); return value",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "missing internal semicolon",
+      "code": "string value = GetVariableValue(\"A\")\nreturn value;",
+      "additionalCode": "",
+      "clmAccepted": false,
+      "clmError": "Compilation failed: (1:46) ; expected"
+    },
+    {
+      "name": "literal without semicolon",
+      "code": "return true",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "missing semicolon with CRLF",
+      "code": "return GetVariableValue(\"A\")\r\n",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "value getter without semicolon",
+      "code": "return _context.Variables[\"A\"].Value",
+      "additionalCode": "",
+      "clmAccepted": true
+    },
+    {
+      "name": "additional code offset",
+      "code": "return GetVariableValue(\"A\")",
+      "additionalCode": "void Helper() { var invalid = ; }",
+      "clmAccepted": false,
+      "clmError": "Compilation failed: (5:33) Invalid expression term ';'"
+    }
+  ]
+}

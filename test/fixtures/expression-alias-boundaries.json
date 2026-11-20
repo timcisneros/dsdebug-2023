@@ -1,0 +1,131 @@
+{
+  "format": "dsdebug.expression-alias-boundaries-observations",
+  "version": 1,
+  "provenance": "Synthetic examples executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Per-case clmAccepted and verifiedAt record live CLM compiler checks; compilation does not establish runtime workflow behavior or persistence.",
+  "expressions": [
+    {
+      "name": "Helper copies a field from a separate fresh object",
+      "code": "var related = new Holder { Value = _context.XmlVariables[\"Payload\"].Value }; var fresh = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var target = new Holder(); Set(target, fresh.Value); var value = target.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Property { get; set; } public void Store(XmlElement value) { Value = value; } } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:06.455Z"
+    },
+    {
+      "name": "Helper field copy control retains related source",
+      "code": "var related = new Holder { Value = _context.XmlVariables[\"Payload\"].Value }; var fresh = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var target = new Holder(); Set(target, related.Value); var value = target.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Property { get; set; } public void Store(XmlElement value) { Value = value; } } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "related.Value",
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:06.953Z"
+    },
+    {
+      "name": "Helper copies an auto-property from a separate fresh object",
+      "code": "var related = new Holder { Property = _context.XmlVariables[\"Payload\"].Value }; var fresh = new Holder { Property = new XmlDocument().CreateElement(\"Fresh\") }; var target = new Holder(); Set(target, fresh.Property); var value = target.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Property { get; set; } public void Store(XmlElement value) { Value = value; } } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:07.338Z"
+    },
+    {
+      "name": "Later source field assignment does not change an earlier copy",
+      "code": "var source = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var target = new Holder(); Set(target, source.Value); source.Value = _context.XmlVariables[\"Payload\"].Value; var value = target.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Property { get; set; } public void Store(XmlElement value) { Value = value; } } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:08.188Z"
+    },
+    {
+      "name": "Instance helper calls keep separate objects",
+      "code": "var related = new Holder(); var unrelated = new Holder(); related.Store(_context.XmlVariables[\"Payload\"].Value); unrelated.Store(new XmlDocument().CreateElement(\"Fresh\")); var value = unrelated.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Property { get; set; } public void Store(XmlElement value) { Value = value; } } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:08.731Z"
+    },
+    {
+      "name": "Instance helper control retains related source",
+      "code": "var related = new Holder(); related.Store(_context.XmlVariables[\"Payload\"].Value); var value = related.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Property { get; set; } public void Store(XmlElement value) { Value = value; } } void Set(Holder holder, XmlElement value) { holder.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:09.323Z"
+    },
+    {
+      "name": "Conditional ref slot installs a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\"), () => new XmlDocument().CreateElement(\"Fresh\") }; bool first = true; ref var slot = ref (first ? ref readers[0] : ref readers[1]); slot = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:09.731Z"
+    },
+    {
+      "name": "Tuple assignment installs an array reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; int count = 0; (readers[0], count) = (() => _context.XmlVariables[\"Payload\"].Value, 1); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:10.341Z"
+    },
+    {
+      "name": "Direct ref slot control installs a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; ref var slot = ref readers[0]; slot = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:10.744Z"
+    }
+  ]
+}

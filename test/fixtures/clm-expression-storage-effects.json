@@ -1,0 +1,140 @@
+{
+  "format": "dsdebug.clm-expression-storage-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM designer. Compiler acceptance establishes syntax and API availability. Delegate cases use XmlVariables.Value. Custom struct casts are static-analysis cases; runtime storage and persistence were not tested.",
+  "expressions": [
+    {
+      "name": "Delegate as cast",
+      "code": "object reader = (Func<XmlElement>)(() => _context.XmlVariables[\"Payload\"].Value); var value = (reader as Func<XmlElement>)(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:26.551Z"
+    },
+    {
+      "name": "Delegate explicit cast control",
+      "code": "object reader = (Func<XmlElement>)(() => _context.XmlVariables[\"Payload\"].Value); var value = ((Func<XmlElement>)reader)(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:26.952Z"
+    },
+    {
+      "name": "Multicast delegate",
+      "code": "Func<XmlElement> fresh = () => new XmlDocument().DocumentElement; Func<XmlElement> read = () => _context.XmlVariables[\"Payload\"].Value; var value = (fresh + read)(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:27.361Z"
+    },
+    {
+      "name": "Array delegate",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:27.770Z"
+    },
+    {
+      "name": "Boxed delegate Invoke alias",
+      "code": "Func<XmlElement> read = () => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> copy = read.Invoke; var value = copy(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:28.150Z"
+    },
+    {
+      "name": "Scalar struct direct function return",
+      "code": "Box Read() => (Box)_context.Variables[\"Payload\"].Value; Read().Inspect(); return null;",
+      "additionalCode": "struct Box { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:28.588Z"
+    },
+    {
+      "name": "Scalar struct function return local control",
+      "code": "Box Read() => (Box)_context.Variables[\"Payload\"].Value; var value = Read(); value.Inspect(); return null;",
+      "additionalCode": "struct Box { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:28.999Z"
+    },
+    {
+      "name": "Scalar struct direct cast",
+      "code": "((Box)_context.Variables[\"Payload\"].Value).Inspect(); return null;",
+      "additionalCode": "struct Box { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:29.409Z"
+    },
+    {
+      "name": "Scalar struct boxed cast",
+      "code": "object value = (Box)_context.Variables[\"Payload\"].Value; value.ToString(); return null;",
+      "additionalCode": "struct Box { public int Count; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:29.825Z"
+    },
+    {
+      "name": "Scalar struct boxed local control",
+      "code": "var copy = (Box)_context.Variables[\"Payload\"].Value; object value = copy; value.ToString(); return null;",
+      "additionalCode": "struct Box { public int Count; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:30.188Z"
+    },
+    {
+      "name": "Returned struct source reference control",
+      "code": "Box Read() => new Box { Child = _context.XmlVariables[\"Payload\"].Value }; Read().Child.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public XmlElement Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "Read().Child.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:30.638Z"
+    },
+    {
+      "name": "Boxed XML scalar read control",
+      "code": "object value = _context.XmlVariables[\"Payload\"].Value.InnerText; value.ToString(); return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:54:31.047Z"
+    }
+  ]
+}

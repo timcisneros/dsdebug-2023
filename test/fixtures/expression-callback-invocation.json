@@ -1,0 +1,644 @@
+{
+  "format": "dsdebug.expression-callback-invocation-observations",
+  "version": 1,
+  "provenance": "Synthetic expressions executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Live CLM compiler acceptance is recorded separately for each case. Neither check establishes CLM workflow persistence.",
+  "expressions": [
+    {
+      "name": "captured callback overwritten before call",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); write = x => {}; outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:25.932Z"
+    },
+    {
+      "name": "captured callback call control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:26.336Z"
+    },
+    {
+      "name": "captured callback overwritten after call",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); outer(input); write = x => {}; var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); write = x => {}; var",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:26.746Z"
+    },
+    {
+      "name": "saved callback survives overwrite",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var saved = write; Action<XmlElement> outer = x => saved(x); write = x => {}; outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:27.152Z"
+    },
+    {
+      "name": "local helper sees replacement",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; void Later() { write(input); } write = x => {}; Later(); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); } write = x => {}; L"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:27.673Z"
+    },
+    {
+      "name": "factory captures old callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = Wrap(write); write = x => {}; outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:28.004Z"
+    },
+    {
+      "name": "nested factory callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = Wrap(Wrap(write)); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:28.391Z"
+    },
+    {
+      "name": "nested factory detached callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var ignored = Wrap(write); var outer = Wrap(Wrap(x => {})); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:29.109Z"
+    },
+    {
+      "name": "tuple factory callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var pair = Pair(write); pair.Item1(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:29.613Z"
+    },
+    {
+      "name": "nested tuple factory callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var pair = Pair(Pair(write).Item1); pair.Item1(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:30.022Z"
+    },
+    {
+      "name": "nested tuple detached callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var ignored = Pair(write); var pair = Pair(Pair(x => {}).Item1); pair.Item1(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:30.531Z"
+    },
+    {
+      "name": "deconstructed factory callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var pair = Pair(write); var (outer, count) = pair; outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; } Action<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x); (Action<XmlElement>, int) Pair(Action<XmlElement> callback) => (x => callback(x), 1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T21:47:31.503Z"
+    },
+    {
+      "name": "local returned callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = LocalWrap(write); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:25.067Z"
+    },
+    {
+      "name": "unused local returned callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = LocalWrap(write); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:25.526Z"
+    },
+    {
+      "name": "separate local returned callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var unused = LocalWrap(write); var outer = LocalWrap(x => {}); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:26.471Z"
+    },
+    {
+      "name": "conditional returned callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = BranchWrap(write, true); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:27.006Z"
+    },
+    {
+      "name": "unused conditional returned callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = BranchWrap(write, true); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:27.417Z"
+    },
+    {
+      "name": "returned callback factory",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = Lift(write); outer()(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:27.826Z"
+    },
+    {
+      "name": "unused callback factory",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = Lift(write); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:28.195Z"
+    },
+    {
+      "name": "factory whose returned callback is ignored",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = Lift(write); outer(); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:28.747Z"
+    },
+    {
+      "name": "returned array callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = ArrayWrap(write); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:29.124Z"
+    },
+    {
+      "name": "unused array callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var outer = ArrayWrap(write); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:29.567Z"
+    },
+    {
+      "name": "separate array callback",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; var ignored = ArrayWrap(write); var outer = ArrayWrap(x => {}); outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:29.977Z"
+    },
+    {
+      "name": "nested closure helper invocation",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); write = x => {}; Invoke(outer,input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:30.385Z"
+    },
+    {
+      "name": "helper invokes retained closure",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); Invoke(outer,input); write = x => {}; var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); write = x => {}; var",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:30.795Z"
+    },
+    {
+      "name": "nested capture replacement",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); Action<XmlElement> nested = x => outer(x); write = x => {}; nested(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:31.206Z"
+    },
+    {
+      "name": "nested capture call",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement> outer = x => write(x); Action<XmlElement> nested = x => outer(x); nested(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:31.743Z"
+    },
+    {
+      "name": "callback stored in array",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0](input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:32.229Z"
+    },
+    {
+      "name": "callback array replaced slot",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; callbacks[0](input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:32.638Z"
+    },
+    {
+      "name": "method-group nested capture",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; void Store(XmlElement x) { holder.Value = input; } Action<XmlElement> callback = Store; Action<XmlElement> outer = x => callback(x); callback = x => {}; outer(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:32.980Z"
+    },
+    {
+      "name": "method-group retained copy",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; void Store(XmlElement x) { holder.Value = input; } Action<XmlElement> callback = Store; var copy = callback; callback = x => {}; copy(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:38:33.336Z"
+    },
+    {
+      "name": "explicit Invoke replaced",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; callbacks[0].Invoke(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:55:59.684Z"
+    },
+    {
+      "name": "conditional Invoke replaced",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; callbacks[0]?.Invoke(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:00.068Z"
+    },
+    {
+      "name": "cast delegate replaced",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; ((Action<XmlElement>)callbacks[0])(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:00.432Z"
+    },
+    {
+      "name": "saved delegate replaced",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; var saved = callbacks[0]; saved(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:00.826Z"
+    },
+    {
+      "name": "array alias replaced",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; var saved = callbacks; saved[0](input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:01.217Z"
+    },
+    {
+      "name": "source helper replaced",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0] = x => {}; Invoke(callbacks[0],input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:01.603Z"
+    },
+    {
+      "name": "explicit Invoke control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0].Invoke(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:02.042Z"
+    },
+    {
+      "name": "conditional Invoke control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; callbacks[0]?.Invoke(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:02.399Z"
+    },
+    {
+      "name": "cast delegate control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; ((Action<XmlElement>)callbacks[0])(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:02.860Z"
+    },
+    {
+      "name": "saved delegate control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; var saved = callbacks[0]; saved(input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:03.211Z"
+    },
+    {
+      "name": "array alias control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; var saved = callbacks; saved[0](input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:03.681Z"
+    },
+    {
+      "name": "source helper control",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var input = _context.XmlVariables[\"Payload\"].Value; Action<XmlElement> write = ignored => holder.Value = input; Action<XmlElement>[] callbacks = { write }; Invoke(callbacks[0],input); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }\nAction<XmlElement> LocalWrap(Action<XmlElement> callback) { Action<XmlElement> result = x => callback(x); return result; }\nAction<XmlElement> BranchWrap(Action<XmlElement> callback, bool select) { if (select) return x => callback(x); return x => {}; }\nFunc<Action<XmlElement>> Lift(Action<XmlElement> callback) => () => callback;\nAction<XmlElement> Wrap(Action<XmlElement> callback) => x => callback(x);\nvoid Invoke(Action<XmlElement> callback, XmlElement input) { callback(input); }\nAction<XmlElement> ArrayWrap(Action<XmlElement> callback) { Action<XmlElement>[] callbacks = { x => callback(x) }; return callbacks[0]; }\n",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "operation": "argument",
+        "referenceText": "input); var value = holder.V",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-26T22:56:04.090Z"
+    }
+  ]
+}

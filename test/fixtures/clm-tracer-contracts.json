@@ -1,0 +1,481 @@
+{
+  "format": "dsdebug.clm-tracer-contracts",
+  "version": 1,
+  "clmVersion": "26.6.0.2062",
+  "checkedAt": "2026-10-20",
+  "templates": [
+    {
+      "type": "Text",
+      "path": "CustomerName",
+      "text": "<%#Variable.CustomerName%>"
+    },
+    {
+      "type": "Document",
+      "path": "Payload.Documents.Document.Name",
+      "text": "<%#XmlVariables.Payload.Documents.Document.Name%>"
+    },
+    {
+      "type": "Document",
+      "path": "Payload.Documents.Document.!Id",
+      "text": "<%#XmlVariables.Payload.Documents.Document.!Id%>"
+    },
+    {
+      "type": "System",
+      "path": "Date",
+      "text": "<%#System.Date%>"
+    }
+  ],
+  "runtimeTemplates": [
+    "&lt;%#^ApproveCompletedBy%&gt;",
+    "&lt;%#^ApproveComments%&gt;",
+    "&lt;%#^ApproveUncompleted%&gt;"
+  ],
+  "single": {
+    "type": "Variable",
+    "value": {
+      "type": "String",
+      "value": "CustomerName"
+    }
+  },
+  "xmlPath": {
+    "type": "Variable",
+    "value": {
+      "type": "Xml",
+      "value": "Payload.Documents.Document.Name"
+    }
+  },
+  "collection": {
+    "type": "Variable",
+    "value": [
+      {
+        "type": "String",
+        "value": "CustomerName"
+      },
+      {
+        "type": "Xml",
+        "value": "Payload"
+      }
+    ]
+  },
+  "system": {
+    "type": "Variable",
+    "value": {
+      "type": "System",
+      "value": "Date"
+    }
+  },
+  "expressions": [
+    {
+      "code": "return GetVariableValue(\"Payload.Documents.Document.Name\");",
+      "success": true
+    },
+    {
+      "code": "return _context.XmlVariables[\"Payload\"].ValueString;",
+      "success": true
+    },
+    {
+      "code": "return _context.Variables[\"CustomerName\"].Value;",
+      "success": true
+    },
+    {
+      "code": "_context.Variables[\"CustomerName\"].Value = \"sample\"; return null;",
+      "success": true
+    },
+    {
+      "code": "_context.XmlVariables[\"Payload\"].ValueString = \"<Root/>\"; return null;",
+      "success": true
+    }
+  ],
+  "outputFields": [
+    {
+      "activity": "CreateFolderActivity",
+      "field": "outputFolders"
+    },
+    {
+      "activity": "CopyFolderActivity",
+      "field": "outputFolders"
+    },
+    {
+      "activity": "CopyMoveDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "ApproveDocumentsActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "EditDocumentsActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "EditFormActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "EditFormActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "FullPageEditFormActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "FullPageEditFormActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "FullPageFillFormActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "FullPageFillFormActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "FillFormActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "FillFormActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "ResourceVariableActivity",
+      "field": "setVariable"
+    },
+    {
+      "activity": "ChoiceActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "RoutingActivity",
+      "field": "outputRoute"
+    },
+    {
+      "activity": "RoutingActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "FindDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "UpdateXMLVariableFromCSVActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "UpdateVariableFromXMLActivity",
+      "field": "outputXmlVariable"
+    },
+    {
+      "activity": "ChooseDocumentsActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "ChooseDocumentsActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "FindFolderActivity",
+      "field": "outputFolders"
+    },
+    {
+      "activity": "CompareDocumentVersionsActivity",
+      "field": "outputDocumentsProperty"
+    },
+    {
+      "activity": "CreateLinkActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "ChooseUsersActivity",
+      "field": "outputUsers"
+    },
+    {
+      "activity": "ChooseUsersActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "ReviewAndSendForSignatureActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "SendForSignatureActivity",
+      "field": "signatureAuditInfoXmlVariable"
+    },
+    {
+      "activity": "CompareDocumentsActivity",
+      "field": "outputDocumentsProperty"
+    },
+    {
+      "activity": "ReviewAndSendForExternalReviewActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "EvaluateXPathActivity",
+      "field": "outputXmlVariable"
+    },
+    {
+      "activity": "SendForExternalReviewNewActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "SendForExternalReviewNewActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "SendForExternalReviewNewActivity",
+      "field": "UpdatedDocuments"
+    },
+    {
+      "activity": "WaitForSignatureActivity",
+      "field": "signatureAuditInfoXmlVariable"
+    },
+    {
+      "activity": "WaitForExternalReviewActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "WaitForExternalReviewActivity",
+      "field": "UpdatedDocuments"
+    },
+    {
+      "activity": "WaitForExternalReviewActivity",
+      "field": "outputComments"
+    },
+    {
+      "activity": "WriteTextDocumentActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "GetDocumentAttachmentsActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "FindDocumentsByFolderActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "FindDocumentsByMetadataActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "XmlMergeDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "SplitDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "MergePdfDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "ExtractPdfFieldsActivity",
+      "field": "fieldXmlVariable"
+    },
+    {
+      "activity": "FindOrCreateSalesForceFolderActivity",
+      "field": "outputFolders"
+    },
+    {
+      "activity": "SalesforceEtlActivity",
+      "field": "outputXmlVariable"
+    },
+    {
+      "activity": "InsertSalesforceActivity",
+      "field": "outputIdVariable"
+    },
+    {
+      "activity": "DocLauncherActivity",
+      "field": "outputXmlDocument"
+    },
+    {
+      "activity": "DocLauncherActivity",
+      "field": "outputXmlVariable"
+    },
+    {
+      "activity": "GetNextAutoNumberValueActivity",
+      "field": "valueVariable"
+    },
+    {
+      "activity": "FindEOSParentFolderActivity",
+      "field": "outputXmlVariable"
+    },
+    {
+      "activity": "FindOrCreateEOSFolderActivity",
+      "field": "outputFolders"
+    },
+    {
+      "activity": "GetPathActivity",
+      "field": "outputVariable"
+    },
+    {
+      "activity": "ExcelEtlActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "HttpClientActivity",
+      "field": "responseVariable"
+    },
+    {
+      "activity": "HttpClientActivity",
+      "field": "responseStatusCodeVariable"
+    },
+    {
+      "activity": "HttpClientActivity",
+      "field": "responseHeadersXmlVariable"
+    },
+    {
+      "activity": "DecisionActivity",
+      "field": "outputDecision"
+    },
+    {
+      "activity": "WaitForSignal",
+      "field": "outputVariable"
+    },
+    {
+      "activity": "AppendTextDocumentActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "WatermarkDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "SearchActivity",
+      "field": "outputFolders"
+    },
+    {
+      "activity": "SearchActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "CreateDocumentActivity",
+      "field": "outputDocuments"
+    },
+    {
+      "activity": "DataReconciliationActivity",
+      "field": "outputXML"
+    },
+    {
+      "activity": "WebServiceActivity",
+      "field": "outputVariable"
+    },
+    {
+      "activity": "CompareTrackedContentActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "GetTrackedContentActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "MergeTrackedContentActivity",
+      "field": "outputDocumentsProperty"
+    },
+    {
+      "activity": "UseNavigatorAIActivity",
+      "field": "outputXml"
+    },
+    {
+      "activity": "FindUserActivity",
+      "field": "outputActorVariableName"
+    },
+    {
+      "activity": "ConvertJsonToXmlActivity",
+      "field": "outputVariable"
+    },
+    {
+      "activity": "DataReviewActivity",
+      "field": "outputXML"
+    }
+  ],
+  "inputFields": [
+    {
+      "activity": "XPathForEachLoopActivity",
+      "field": "xmlIterator"
+    },
+    {
+      "activity": "UpdateDocumentMetadataActivity",
+      "field": "updateMetadataVariable"
+    },
+    {
+      "activity": "UpdateFolderMetadataActivity",
+      "field": "updateMetadataVariable"
+    },
+    {
+      "activity": "UpdateXMLVariableFromCSVActivity",
+      "field": "etlConfigXmlVariable"
+    },
+    {
+      "activity": "ForLoopActivity",
+      "field": "loopVariable"
+    },
+    {
+      "activity": "EvaluateXPathActivity",
+      "field": "inputXMLVariable"
+    },
+    {
+      "activity": "WaitForSignatureActivity",
+      "field": "envelopeId"
+    },
+    {
+      "activity": "WriteTextDocumentActivity",
+      "field": "sourceXmlVariable"
+    },
+    {
+      "activity": "WriteTextDocumentActivity",
+      "field": "etlConfigXmlVariable"
+    },
+    {
+      "activity": "WorkflowActivity",
+      "field": "variables"
+    },
+    {
+      "activity": "WorkflowActivity",
+      "field": "parameterVariableName"
+    },
+    {
+      "activity": "XmlMergeDocumentActivity",
+      "field": "dataSource"
+    },
+    {
+      "activity": "SalesforceEtlActivity",
+      "field": "configXmlVariable"
+    },
+    {
+      "activity": "DocLauncherActivity",
+      "field": "dataSource"
+    },
+    {
+      "activity": "ExcelEtlActivity",
+      "field": "etlConfigXmlVariable"
+    },
+    {
+      "activity": "UpdateSecurityActivity",
+      "field": "securityVariable"
+    },
+    {
+      "activity": "AppendTextDocumentActivity",
+      "field": "sourceXmlVariable"
+    },
+    {
+      "activity": "AppendTextDocumentActivity",
+      "field": "etlConfigXmlVariable"
+    },
+    {
+      "activity": "CreateDocumentActivity",
+      "field": "dataSource"
+    },
+    {
+      "activity": "ConvertJsonToXmlActivity",
+      "field": "jsonToXmlVariable"
+    },
+    {
+      "activity": "ConvertJsonToXmlActivity",
+      "field": "xmlToJsonVariable"
+    }
+  ]
+}

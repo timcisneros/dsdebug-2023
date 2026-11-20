@@ -1,0 +1,123 @@
+{
+  "format": "dsdebug.clm-expression-effect-observations",
+  "version": 1,
+  "verifiedOn": "2026-10-20",
+  "clmVersion": "26.6.0.2062",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM browser. Compiler acceptance establishes validity, not persistence of expression side effects.",
+  "expressions": [
+    {
+      "name": "Invalid string assignment",
+      "code": "_context.XmlVariables[\"Payload\"].ValueString = 123; return null;",
+      "clmAccepted": false,
+      "clmError": "Cannot implicitly convert type 'int' to 'string'",
+      "operation": "unresolved"
+    },
+    {
+      "name": "Invalid string increment",
+      "code": "_context.XmlVariables[\"Payload\"].ValueString++; return null;",
+      "clmAccepted": false,
+      "clmError": "Operator '++' cannot be applied to operand of type 'string'",
+      "operation": "unresolved"
+    },
+    {
+      "name": "Expression assignment",
+      "code": "_context.XmlVariables[\"Payload\"].ValueString = \"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "operation": "assignment"
+    },
+    {
+      "name": "Mutation through a cast and alias",
+      "code": "var xml = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; xml.DocumentElement.InnerText = \"changed\"; return null;",
+      "clmAccepted": true,
+      "operation": "mutation"
+    },
+    {
+      "name": "Invalid string property",
+      "code": "return _context.XmlVariables[\"Payload\"].ValueString.Missing;",
+      "clmAccepted": false,
+      "clmError": "'string' does not contain a definition for 'Missing'",
+      "operation": "unresolved"
+    },
+    {
+      "name": "Mutation through a conditional alias",
+      "code": "var xml = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; var n = true ? xml : null; n.InnerXml = \"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "operation": "mutation",
+      "conditional": true
+    },
+    {
+      "name": "Mutation through a null-coalescing alias",
+      "code": "var xml = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; var n = xml ?? new System.Xml.XmlDocument(); n.InnerXml = \"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "operation": "mutation",
+      "conditional": true
+    },
+    {
+      "name": "Mutation through a switch alias",
+      "code": "var xml = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; var n = xml switch { var a => a }; n.InnerXml = \"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "operation": "mutation",
+      "conditional": true
+    },
+    {
+      "name": "Invalid operator",
+      "code": "return _context.XmlVariables[\"Payload\"].ValueString - 1;",
+      "clmAccepted": false,
+      "operation": "unresolved",
+      "referenceText": "_context"
+    },
+    {
+      "name": "Invalid property inside checked",
+      "code": "return checked(_context.XmlVariables[\"Payload\"].ValueString).Missing;",
+      "clmAccepted": false,
+      "operation": "unresolved",
+      "referenceText": "_context"
+    },
+    {
+      "name": "Mutation before reassignment",
+      "code": "var xml = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; xml.InnerXml = \"<Root/>\"; xml = new System.Xml.XmlDocument(); return null;",
+      "clmAccepted": true,
+      "operation": "mutation",
+      "referenceText": "xml.InnerXml"
+    },
+    {
+      "name": "Tuple alias mutation",
+      "code": "var (xml, other) = ((System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value, 0); xml.InnerXml = \"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "operation": "mutation",
+      "referenceText": "xml.InnerXml"
+    },
+    {
+      "name": "Pattern alias mutation",
+      "code": "if (_context.Variables[\"Payload\"].Value is System.Xml.XmlDocument xml) xml.InnerXml = \"<Root/>\"; return null;",
+      "clmAccepted": true,
+      "operation": "mutation",
+      "referenceText": "xml.InnerXml",
+      "conditional": true
+    },
+    {
+      "name": "Ref argument",
+      "code": "var xml = (System.Xml.XmlDocument)_context.Variables[\"Payload\"].Value; Mutate(ref xml); return null;",
+      "additionalCode": "void Mutate(ref System.Xml.XmlDocument xml) { xml.InnerXml = \"<Root/>\"; }",
+      "clmAccepted": true,
+      "operation": "argument",
+      "referenceText": "xml);"
+    }
+  ],
+  "runtimeObservation": {
+    "workflow": "DSDebug Secret Flag Verification",
+    "revision": "V1.2",
+    "status": "Completed",
+    "step": "Initialize verification values",
+    "activity": "LogActivity",
+    "attemptedAssignment": "_context.Variables[\"VisibleText\"].Value = \"DSDEBUG_MARKER\";",
+    "assignmentWasInsideTryCatch": true,
+    "finalVisibleTextValue": "",
+    "scope": "This run does not prove that an expression assignment persists to workflow state. No claim is made that every expression side effect is discarded."
+  },
+  "compilerRecheck": {
+    "verifiedAt": "2026-10-21T02:43:48.337Z",
+    "clmVersion": "26.7.0.2131",
+    "matchedExpressions": 14
+  }
+}

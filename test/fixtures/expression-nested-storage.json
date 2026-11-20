@@ -1,0 +1,273 @@
+{
+  "format": "dsdebug.expression-nested-storage-observations",
+  "version": 1,
+  "provenance": "Synthetic examples executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Per-case clmAccepted and verifiedAt record live CLM compiler checks; compilation does not establish runtime workflow behavior or persistence.",
+  "expressions": [
+    {
+      "name": "Nested instance receivers keep separate objects",
+      "code": "var related = new Wrapper { Child = new Holder() }; var unrelated = new Wrapper { Child = new Holder() }; related.Child.Store(_context.XmlVariables[\"Payload\"].Value); unrelated.Child.Store(new XmlDocument().CreateElement(\"Fresh\")); var value = unrelated.Child.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:11.156Z"
+    },
+    {
+      "name": "Replacing a nested receiver discards its previous source",
+      "code": "var wrapper = new Wrapper { Child = new Holder() }; wrapper.Child.Store(_context.XmlVariables[\"Payload\"].Value); wrapper.Child = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; var value = wrapper.Child.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:11.674Z"
+    },
+    {
+      "name": "Instance method group stores the supplied XML value",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; Action<XmlElement> store = holder.Store; store(_context.XmlVariables[\"Payload\"].Value); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:12.291Z"
+    },
+    {
+      "name": "Helper method group stores the supplied XML value",
+      "code": "var holder = new Holder { Value = new XmlDocument().CreateElement(\"Fresh\") }; Action<Holder, XmlElement> store = Set; store(holder, _context.XmlVariables[\"Payload\"].Value); var value = holder.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:12.755Z"
+    },
+    {
+      "name": "Stored tuple supplies an array reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Func<XmlElement> source = () => _context.XmlVariables[\"Payload\"].Value; var pair = (source, 1); int count; (readers[0], count) = pair; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:13.119Z"
+    },
+    {
+      "name": "Identical conditional ref branches replace the same slot",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; bool choice = DateTime.Now.Ticks > 0; ref var slot = ref (choice ? ref readers[0] : ref readers[0]); slot = () => new XmlDocument().CreateElement(\"Fresh\"); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:13.494Z"
+    },
+    {
+      "name": "Nested related receiver control",
+      "code": "var wrapper = new Wrapper { Child = new Holder() }; wrapper.Child.Store(_context.XmlVariables[\"Payload\"].Value); var value = wrapper.Child.Value; value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:13.909Z"
+    },
+    {
+      "name": "Direct tuple assignment control",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; int count; (readers[0], count) = (() => _context.XmlVariables[\"Payload\"].Value, 1); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:14.363Z"
+    },
+    {
+      "name": "tuple-member installs",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Func<XmlElement> src=() => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> dst=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=(dst,1); pair.Item1=src; int n; (readers[0],n)=pair; var value=readers[0](); value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:14.846Z"
+    },
+    {
+      "name": "tuple-member clears",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Func<XmlElement> src=() => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> dst=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=(src,1); pair.Item1=dst; int n; (readers[0],n)=pair; var value=readers[0](); value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:15.556Z"
+    },
+    {
+      "name": "saved tuple copy",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Func<XmlElement> src=() => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> dst=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=(src,1); var saved=pair; pair.Item1=dst; int n; (readers[0],n)=saved; var value=readers[0](); value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:15.961Z"
+    },
+    {
+      "name": "tuple named member clears",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Func<XmlElement> src=() => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> dst=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=(reader:src,count:1); pair.reader=dst; int n; (readers[0],n)=pair; var value=readers[0](); value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:16.472Z"
+    },
+    {
+      "name": "nested tuple member installs",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Func<XmlElement> src=() => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> dst=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=((dst,1),2); pair.Item1.Item1=src; int n,m; ((readers[0],n),m)=pair; var value=readers[0](); value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:16.987Z"
+    },
+    {
+      "name": "stored writer field",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; holder.Writer=holder.Store; holder.Writer(_context.XmlVariables[\"Payload\"].Value); var value=holder.Value; value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:17.380Z"
+    },
+    {
+      "name": "lambda writer",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; Action<XmlElement> write=x => holder.Value=x; write(_context.XmlVariables[\"Payload\"].Value); var value=holder.Value; value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:17.910Z"
+    },
+    {
+      "name": "nested writer receiver snapshot",
+      "code": "var box=new Wrapper { Child=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") } }; var saved=box.Child; Action<XmlElement> write=box.Child.Store; box.Child=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; write(_context.XmlVariables[\"Payload\"].Value); var value=saved.Value; value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:18.517Z"
+    },
+    {
+      "name": "nested writer receiver current",
+      "code": "var box=new Wrapper { Child=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") } }; Action<XmlElement> write=box.Child.Store; box.Child=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; write(_context.XmlVariables[\"Payload\"].Value); var value=box.Child.Value; value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:19.004Z"
+    },
+    {
+      "name": "delegate array writer",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; Action<XmlElement>[] writers = { holder.Store }; writers[0](_context.XmlVariables[\"Payload\"].Value); var value=holder.Value; value.InnerText=\"x\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public Action<XmlElement> Writer; public void Store(XmlElement value) { Value = value; } } class Wrapper { public Holder Child; } void Set(Holder target, XmlElement value) { target.Value = value; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:19.454Z"
+    }
+  ]
+}

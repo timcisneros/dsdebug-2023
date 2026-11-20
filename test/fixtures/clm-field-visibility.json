@@ -1,0 +1,417 @@
+{
+  "description": "Real CLM JointWrapper Inspector rendering on detached cells, using its live operators and captured property contracts. Field contents are inert spans; explicit stored selectors are supplied so this verifies conditional visibility and unsets without inventing control defaults.",
+  "verifiedAt": "2026-10-27T04:00:45.177Z",
+  "scriptPath": "/CLMRes/AppResources.26.7.0.2148/Web/scripts/atlasworkflow.js",
+  "workflowUnchanged": true,
+  "cases": [
+    {
+      "name": "typed notification",
+      "activityName": "StartActivity",
+      "fields": {
+        "sendNotification": {
+          "type": "Bool",
+          "value": true
+        },
+        "notifiers": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "sendNotification": true,
+        "notifiers": true
+      },
+      "remaining": {
+        "sendNotification": {
+          "type": "Bool",
+          "value": true
+        },
+        "notifiers": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong notification type",
+      "activityName": "StartActivity",
+      "fields": {
+        "sendNotification": {
+          "type": "String",
+          "value": true
+        },
+        "notifiers": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "sendNotification": true,
+        "notifiers": false
+      },
+      "remaining": {
+        "sendNotification": {
+          "type": "String",
+          "value": true
+        }
+      }
+    },
+    {
+      "name": "modified notification",
+      "activityName": "StartActivity",
+      "fields": {
+        "sendNotification": {
+          "type": "Bool",
+          "value": true,
+          "ismodified": true
+        },
+        "notifiers": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "sendNotification": true,
+        "notifiers": true
+      },
+      "remaining": {
+        "sendNotification": {
+          "type": "Bool",
+          "value": true
+        },
+        "notifiers": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      }
+    },
+    {
+      "name": "extra notification member",
+      "activityName": "StartActivity",
+      "fields": {
+        "sendNotification": {
+          "type": "Bool",
+          "value": true,
+          "extra": 1
+        },
+        "notifiers": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "sendNotification": true,
+        "notifiers": false
+      },
+      "remaining": {
+        "sendNotification": {
+          "type": "Bool",
+          "value": true,
+          "extra": 1
+        }
+      }
+    },
+    {
+      "name": "legacy sender refers to itself",
+      "activityName": "SendEmailActivity",
+      "fields": {
+        "fromLegacy": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "fromLegacy": true
+      },
+      "remaining": {
+        "fromLegacy": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      }
+    },
+    {
+      "name": "empty legacy sender",
+      "activityName": "SendEmailActivity",
+      "fields": {
+        "fromLegacy": {
+          "type": "String",
+          "value": ""
+        }
+      },
+      "visible": {
+        "fromLegacy": false
+      },
+      "remaining": {
+        "fromLegacy": {
+          "type": "String",
+          "value": ""
+        }
+      }
+    },
+    {
+      "name": "envelope selector",
+      "activityName": "WaitForSignatureActivity",
+      "fields": {
+        "waitType": {
+          "type": "String",
+          "value": "envelopeId"
+        },
+        "envelopeId": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "waitType": true,
+        "envelopeId": true
+      },
+      "remaining": {
+        "waitType": {
+          "type": "String",
+          "value": "envelopeId"
+        },
+        "envelopeId": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      }
+    },
+    {
+      "name": "expression mode selector",
+      "activityName": "WaitForSignatureActivity",
+      "fields": {
+        "waitType": {
+          "type": "Expression",
+          "value": {
+            "code": "return \"envelopeId\";",
+            "additionalCode": ""
+          }
+        },
+        "envelopeId": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "waitType": true,
+        "envelopeId": false
+      },
+      "remaining": {
+        "waitType": {
+          "type": "Expression",
+          "value": {
+            "code": "return \"envelopeId\";",
+            "additionalCode": ""
+          }
+        }
+      }
+    },
+    {
+      "name": "stale transformation cascade",
+      "activityName": "WriteTextDocumentActivity",
+      "fields": {
+        "textSourceType": {
+          "type": "String",
+          "value": "text"
+        },
+        "sourceXmlVariable": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        },
+        "selectConfigurationDocument": {
+          "type": "Bool",
+          "value": true
+        },
+        "configurationType": {
+          "type": "String",
+          "value": "variable"
+        },
+        "etlConfigXmlVariable": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "textSourceType": true,
+        "sourceXmlVariable": false,
+        "selectConfigurationDocument": false,
+        "configurationType": false,
+        "etlConfigXmlVariable": false
+      },
+      "remaining": {
+        "textSourceType": {
+          "type": "String",
+          "value": "text"
+        }
+      }
+    },
+    {
+      "name": "active transformation cascade",
+      "activityName": "WriteTextDocumentActivity",
+      "fields": {
+        "textSourceType": {
+          "type": "String",
+          "value": "variable"
+        },
+        "sourceXmlVariable": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        },
+        "selectConfigurationDocument": {
+          "type": "Bool",
+          "value": true
+        },
+        "configurationType": {
+          "type": "String",
+          "value": "variable"
+        },
+        "etlConfigXmlVariable": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "textSourceType": true,
+        "sourceXmlVariable": true,
+        "selectConfigurationDocument": true,
+        "configurationType": true,
+        "etlConfigXmlVariable": true
+      },
+      "remaining": {
+        "textSourceType": {
+          "type": "String",
+          "value": "variable"
+        },
+        "sourceXmlVariable": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        },
+        "selectConfigurationDocument": {
+          "type": "Bool",
+          "value": true
+        },
+        "configurationType": {
+          "type": "String",
+          "value": "variable"
+        },
+        "etlConfigXmlVariable": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      }
+    },
+    {
+      "name": "manual HTTP connection",
+      "activityName": "HttpClientActivity",
+      "fields": {
+        "connectionMethod": {
+          "type": "String",
+          "value": "Manual"
+        },
+        "connectionName": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "connectionMethod": true,
+        "connectionName": false
+      },
+      "remaining": {
+        "connectionMethod": {
+          "type": "String",
+          "value": "Manual"
+        }
+      }
+    },
+    {
+      "name": "App Center HTTP connection",
+      "activityName": "HttpClientActivity",
+      "fields": {
+        "connectionMethod": {
+          "type": "String",
+          "value": "App Center"
+        },
+        "connectionName": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      },
+      "visible": {
+        "connectionMethod": true,
+        "connectionName": true
+      },
+      "remaining": {
+        "connectionMethod": {
+          "type": "String",
+          "value": "App Center"
+        },
+        "connectionName": {
+          "type": "Variable",
+          "value": {
+            "type": "String",
+            "value": "A"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5311 @@
+{
+  "format": "dsdebug.clm-assignment-runtime-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2148",
+  "verifiedAt": "2026-10-27T07:42:18.566793+00:00",
+  "provenance": "Observed synthetic Update Variable Value and Log steps in DSDebug Parity Reference Paths, with notifications disabled and no document/task/external-service operations. Each step status is recorded separately from the instance status. Expected failures stop subsequent steps; unexecuted steps are omitted. Values are synthetic markers and the built-in date. The instance variable-download endpoint returned no payload for the failed run; XML write behavior instead comes from expression logs in revision 1.15.",
+  "runs": [
+    {
+      "revision": "1.10",
+      "instanceUid": "59b5e70a-d2d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Executing",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'Payload'",
+            "Updated the value for xml variable 'Payload'",
+            "Updated the value for xml variable 'System'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Updated xml variable 'System'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'"
+          ]
+        },
+        {
+          "name": "assignment-0 literal bare name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut0"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "uid"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut0' to 'uid'"
+          ]
+        },
+        {
+          "name": "assignment-0 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut0\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:uid"
+          ]
+        },
+        {
+          "name": "assignment-1 literal qualified name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "Variable.uid"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut1' to 'LOCAL_UID'"
+          ]
+        },
+        {
+          "name": "assignment-1 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut1\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:LOCAL_UID"
+          ]
+        },
+        {
+          "name": "assignment-2 typed bare name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut2"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut2' to 'LOCAL_UID'"
+          ]
+        },
+        {
+          "name": "assignment-2 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut2\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:LOCAL_UID"
+          ]
+        },
+        {
+          "name": "assignment-3 typed uppercase name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut3"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "UID"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut3' to 'LOCAL_UID'"
+          ]
+        },
+        {
+          "name": "assignment-3 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut3\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:LOCAL_UID"
+          ]
+        },
+        {
+          "name": "assignment-4 typed qualified name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut4"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Variable.uid"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Ass-14 :CLMREDACTED: 622c10a000f9230c284ab087696962c35f356c4cea3e83bbcf2ab547a530ef84': Did not parse 'Var-12 :CLMREDACTED: 5ba25e224fdbcd61e9bb1f6378e70a34d0eae9080b9eabc729e987a70c685cc3' successfully:"
+          ]
+        },
+        {
+          "name": "assignment-4 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut4\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "assignment-5 typed encoded name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut5"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Variable.&#233;"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Ass-14 :CLMREDACTED: c48b19f141064e8fdf6e79f517483efdfd2d74408800a9526a253d7b504a74b1': Did not parse 'Var-15 :CLMREDACTED: a3ac3c9f37a89733fc1d3065f05db9332509abeaab5b6bef1c0225e75471f54c' successfully:"
+          ]
+        },
+        {
+          "name": "assignment-5 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut5\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "assignment-6 typed system name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut6"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "System",
+                      "value": "Date"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut6' to '10/27/2026'"
+          ]
+        },
+        {
+          "name": "assignment-6 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut6\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:10/27/2026"
+          ]
+        },
+        {
+          "name": "assignment-7 typed lowercase system name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut7"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "System",
+                      "value": "date"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut7' to '10/27/2026'"
+          ]
+        },
+        {
+          "name": "assignment-7 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut7\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:10/27/2026"
+          ]
+        },
+        {
+          "name": "assignment-8 typed qualified system name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut8"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "System",
+                      "value": "System.Date"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Ass-14 :CLMREDACTED: 458f8433179af0b1ffe460711be5db431b08264ee27cda19c3c5dfd883685198': Did not parse 'Sys-11 :CLMREDACTED: 6c1c7d0832e5266543e94c1aa8f50b45c6ec69d9a878b461ed7a1f7cfb8f0e01' successfully: Inv-37 :CLMREDACTED: 3d5e6aa2c2135e2c74fabd505ba3636a36aeb970ddb7503ae9ac8231dc6c9fe3"
+          ]
+        },
+        {
+          "name": "assignment-8 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut8\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "assignment-9 typed xml child",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut9"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload.Root.Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut9' to 'SYNTHETIC_PAYLOAD'"
+          ]
+        },
+        {
+          "name": "assignment-9 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut9\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:SYNTHETIC_PAYLOAD"
+          ]
+        },
+        {
+          "name": "assignment-10 typed uppercase xml root",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut10"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "PAYLOAD.Root.Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut10' to 'SYNTHETIC_PAYLOAD'"
+          ]
+        },
+        {
+          "name": "assignment-10 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut10\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:SYNTHETIC_PAYLOAD"
+          ]
+        },
+        {
+          "name": "assignment-11 typed qualified xml child",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut11"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "XmlVariables.Payload.Root.Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Ass-15 :CLMREDACTED: d331ed8088a155726432f6d45168199d846371cd60dbefc63e98bb491ac83203': Did not parse 'Xml-43 :CLMREDACTED: 4693419c6a6a91ebedeb262d82dfa97b77844fdae8e356ad614f2ba961de1957' successfully: Inv-41 :CLMREDACTED: 1c65dca1953e4a54bedee599c4b8aafebdfe6efe44ce229261fe3515cc7ff439"
+          ]
+        },
+        {
+          "name": "assignment-11 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut11\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "assignment-12 merge scalar",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut12"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<%#Variable.uid%>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut12' to 'LOCAL_UID'"
+          ]
+        },
+        {
+          "name": "assignment-12 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut12\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:LOCAL_UID"
+          ]
+        },
+        {
+          "name": "assignment-13 merge xml",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut13"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<%#XmlVariables.Payload.Root.Value%>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut13' to 'SYNTHETIC_PAYLOAD'"
+          ]
+        },
+        {
+          "name": "assignment-13 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut13\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:SYNTHETIC_PAYLOAD"
+          ]
+        },
+        {
+          "name": "assignment-14 getter scalar",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut14"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Expression",
+                    "value": {
+                      "code": "return GetVariableValue(\"uid\");",
+                      "additionalCode": ""
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'AssignmentOut14' to 'LOCAL_UID'"
+          ]
+        },
+        {
+          "name": "assignment-14 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut14\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:LOCAL_UID"
+          ]
+        },
+        {
+          "name": "assignment-15 typed missing name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut15"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Missing"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Ass-15 :CLMREDACTED: e2561b3b8b610970d81873165171af7ee686ea636ea9a2d3ac27cbac7a949e24': Did not parse 'Mis-7 :CLMREDACTED: ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d' successfully: Inv-107 :CLMREDACTED: eb8dfd4a686356a457ca7d90ef3d11602ea8212e3fe8575e1d81d039160840c0"
+          ]
+        },
+        {
+          "name": "assignment-15 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut15\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "assignment-16 typed missing xml child",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "AssignmentOut16"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload.Root.Missing"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Ass-15 :CLMREDACTED: 265f46f7636716e18dda2d432b112fac6b7a679d744b6f9848bafc8af2dcad8b': Did not parse 'Xml-32 :CLMREDACTED: 07d800b85791f369451bceab447fb18294bf8729a0554a2f4c7643bc50620b53' successfully: No -70 :CLMREDACTED: 2ff0d99450915178f418747b652f8c271d0b9e0a550caed8fc24976033961efa"
+          ]
+        },
+        {
+          "name": "assignment-16 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"AssignmentOut16\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "messages": []
+        }
+      ]
+    },
+    {
+      "revision": "1.11",
+      "instanceUid": "885adfb8-d2d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "failed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Dotted"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ROOT_MARKER"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Dotted.Name"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "DOT_KEY_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'System'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'",
+            "Updated xml variable 'System'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Notification for error not sent because it is disabled in the start step.",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'",
+            "Setting variable 'Dotted' to 'ROOT_MARKER'",
+            "CLM_STEP_ERROR"
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.12",
+      "instanceUid": "7ab52019-d3d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Dotted"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ROOT_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'",
+            "Updated the value for xml variable 'System'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Updated xml variable 'System'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'Dotted' to 'ROOT_MARKER'"
+          ]
+        },
+        {
+          "name": "Dotted declarations",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "var r=new System.Collections.Generic.List<string>(); foreach(var k in new string[]{\"Dotted\",\"Dotted.Name\"}) {try{r.Add(k+\"=\"+_context.Variables[k].Value);}catch(System.Exception){r.Add(k+\"=ERROR\");}} return string.Join(\" | \",r.ToArray());",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "Dotted=ROOT_MARKER | Dotted.Name="
+          ]
+        },
+        {
+          "name": "binding-0 typed scalar xml child",
+          "activityName": "UpdateVariableActivity",
+          "status": "failed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut0"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Payload.Root.Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "CLM_STEP_ERROR",
+            "Notification for error not sent because it is disabled in the start step."
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.13",
+      "instanceUid": "f24876b7-d3d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Dotted"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ROOT_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'",
+            "Updated the value for xml variable 'System'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Updated xml variable 'System'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'Dotted' to 'ROOT_MARKER'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'"
+          ]
+        },
+        {
+          "name": "Dotted declarations",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "var r=new System.Collections.Generic.List<string>(); foreach(var k in new string[]{\"Dotted\",\"Dotted.Name\"}) {try{r.Add(k+\"=\"+_context.Variables[k].Value);}catch(System.Exception){r.Add(k+\"=ERROR\");}} return string.Join(\" | \",r.ToArray());",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "Dotted=ROOT_MARKER | Dotted.Name="
+          ]
+        },
+        {
+          "name": "binding-1 typed scalar xml root",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Payload"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'BindingOut1' to 'System.Xml.XmlElement'"
+          ]
+        },
+        {
+          "name": "binding-1 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"BindingOut1\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:System.Xml.XmlElement"
+          ]
+        },
+        {
+          "name": "binding-2 typed xml root",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut2"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'BindingOut2' to 'SYNTHETIC_PAYLOAD'"
+          ]
+        },
+        {
+          "name": "binding-2 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"BindingOut2\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:SYNTHETIC_PAYLOAD"
+          ]
+        },
+        {
+          "name": "binding-3 typed xml scalar",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut3"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "uid"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Bin-11 :CLMREDACTED: 463275b04d2788fa57b8724f820c98b82093ac1b356a7a3f69ee8c84507c90df': Did not parse 'Xml-15 :CLMREDACTED: 1b77f7fb45004956acc3a87de8f4bdd483644e6d0fe574d8bc7725c301c2a809' successfully: Inv-32 :CLMREDACTED: fcbcaeed7f9d4bab99aef50980f9f6ece82d05c4968b6bd0db0d69cfeba9888c"
+          ]
+        },
+        {
+          "name": "binding-3 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\" + GetVariableValue(\"BindingOut3\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "binding-4 typed scalar dotted key",
+          "activityName": "UpdateVariableActivity",
+          "status": "failed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut4"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Dotted.Name"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "CLM_STEP_ERROR",
+            "Notification for error not sent because it is disabled in the start step."
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.14",
+      "instanceUid": "b104736c-d4d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Dotted"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ROOT_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'System'",
+            "Updated xml variable 'System'",
+            "Updated xml variable 'Payload'",
+            "Updated the value for xml variable 'Payload'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Setting variable 'Dotted' to 'ROOT_MARKER'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'"
+          ]
+        },
+        {
+          "name": "bare-0",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "String",
+              "value": "Variable.uid"
+            }
+          },
+          "messages": [
+            "LOCAL_UID"
+          ]
+        },
+        {
+          "name": "bare-1",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "String",
+              "value": "XmlVariables.Payload.Root.Value"
+            }
+          },
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ]
+        },
+        {
+          "name": "bare-2",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "String",
+              "value": "Variable.&#233;"
+            }
+          },
+          "messages": [
+            "NAME_MARKER_13"
+          ]
+        },
+        {
+          "name": "bare-3",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "String",
+              "value": "VARIABLE.UID"
+            }
+          },
+          "messages": [
+            "LOCAL_UID"
+          ]
+        },
+        {
+          "name": "bare-4",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "String",
+              "value": "before Variable.uid after"
+            }
+          },
+          "messages": [
+            "before Variable.uid after"
+          ]
+        },
+        {
+          "name": "bare-5",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "String",
+              "value": "Variable.Discount%"
+            }
+          },
+          "messages": [
+            "SYNTHETIC_PERCENT"
+          ]
+        },
+        {
+          "name": "extra-assignment-0 String system name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BareSystemResult"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Date"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Bar-16 :CLMREDACTED: 40215b14515e960af1025a9a8c845847fc387eb058668fe34fe83420ae21c5d7': Did not parse 'D-4 :CLMREDACTED: 0e87632cd46bd4907c516317eb6d81fe0f921a23c7643018f21292894b470681' successfully: Inv-105 :CLMREDACTED: 08232251f2864bb6e0afc9c3d5554501346483c916d86e4f89afc32dfe36664a"
+          ]
+        },
+        {
+          "name": "extra-assignment-0 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"BareSystemResult\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "extra-assignment-1 Xml system name",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "XmlSystemResult"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Date"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Xml-15 :CLMREDACTED: 27841dda78dc18032cb62675a52031f0fde402aeddbc0b3e2c65c0027a591a72': Did not parse 'Xml-16 :CLMREDACTED: a87b0bf1fb6a4625981f30052ad6aa0c0e85a50bc822c2ac2130066b6baedb30' successfully: Inv-33 :CLMREDACTED: 80cf89cb2d57afaed9e4997cdf28d6e46755565c7b2a061ff386f256eb3bf7d1"
+          ]
+        },
+        {
+          "name": "extra-assignment-1 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"XmlSystemResult\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "extra-assignment-2 uppercase scalar target",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "UID"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "TARGET_CASE_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'uid' to 'TARGET_CASE_MARKER'"
+          ]
+        },
+        {
+          "name": "extra-assignment-2 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"uid\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:TARGET_CASE_MARKER"
+          ]
+        },
+        {
+          "name": "extra-assignment-3 uppercase XML target",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "PAYLOAD.Root.Value"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "TARGET_XML_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'PAYLOAD'"
+          ]
+        },
+        {
+          "name": "extra-assignment-3 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"Payload.Root.Value\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "extra-assignment-4 qualified dotted input",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut5"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Variable.Dotted.Name"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Bin-11 :CLMREDACTED: 8417d2876acc8c92854d3df8d195c8a2224a3f59eeb0f086a6a9bb9ef99aa5b5': Did not parse 'Var-20 :CLMREDACTED: a2e6d91f1678ef3f7b82bd3f30a5c3e6d0b168d63769f661caf1d203236c712c' successfully:"
+          ]
+        },
+        {
+          "name": "extra-assignment-4 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"BindingOut5\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "extra-assignment-5 Number input to text",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut7"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "uid"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'BindingOut7' to 'TARGET_CASE_MARKER'"
+          ]
+        },
+        {
+          "name": "extra-assignment-5 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"BindingOut7\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:TARGET_CASE_MARKER"
+          ]
+        },
+        {
+          "name": "extra-assignment-6 Date input to text",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut8"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Date",
+                      "value": "uid"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'BindingOut8' to 'TARGET_CASE_MARKER'"
+          ]
+        },
+        {
+          "name": "extra-assignment-6 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"BindingOut8\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:TARGET_CASE_MARKER"
+          ]
+        },
+        {
+          "name": "extra-assignment-7 lowercase dotted input",
+          "activityName": "UpdateVariableActivity",
+          "status": "failed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "BindingOut6"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "dotted.name"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "CLM_STEP_ERROR",
+            "Notification for error not sent because it is disabled in the start step."
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.15",
+      "instanceUid": "8cb5579a-d5d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Executing",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'System'",
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'System'",
+            "Updated xml variable 'Payload'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'"
+          ]
+        },
+        {
+          "name": "reset xml-write-0",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>ORIGINAL</Value></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'Payload'",
+            "Updated the value for xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-0 exact child text",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload.Root.Value"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "CHILD_TEXT"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-0 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "var r=new System.Collections.Generic.List<string>();try{r.Add(\"ROOT=\"+GetVariableValue(\"Payload\"));r.Add(\"CHILD=\"+GetVariableValue(\"Payload.Root.Value\"));r.Add(\"XML=\"+_context.XmlVariables[\"Payload\"].ValueString);}catch(System.Exception){r.Add(\"ERROR\");}return string.Join(\" | \",r.ToArray());",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "ROOT=CHILD_TEXT | CHILD= | XML=<Root>CHILD_TEXT</Root>"
+          ]
+        },
+        {
+          "name": "reset xml-write-1",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>ORIGINAL</Value></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-1 case child text",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "PAYLOAD.Root.Value"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "CASE_CHILD"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'PAYLOAD'"
+          ]
+        },
+        {
+          "name": "xml-write-1 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "var r=new System.Collections.Generic.List<string>();try{r.Add(\"ROOT=\"+GetVariableValue(\"Payload\"));r.Add(\"CHILD=\"+GetVariableValue(\"Payload.Root.Value\"));r.Add(\"XML=\"+_context.XmlVariables[\"Payload\"].ValueString);}catch(System.Exception){r.Add(\"ERROR\");}return string.Join(\" | \",r.ToArray());",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "ROOT=CASE_CHILD | CHILD= | XML=<Root>CASE_CHILD</Root>"
+          ]
+        },
+        {
+          "name": "reset xml-write-2",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>ORIGINAL</Value></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-2 exact child XML",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload.Root.Value"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Value>CHILD_XML</Value>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-2 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "var r=new System.Collections.Generic.List<string>();try{r.Add(\"ROOT=\"+GetVariableValue(\"Payload\"));r.Add(\"CHILD=\"+GetVariableValue(\"Payload.Root.Value\"));r.Add(\"XML=\"+_context.XmlVariables[\"Payload\"].ValueString);}catch(System.Exception){r.Add(\"ERROR\");}return string.Join(\" | \",r.ToArray());",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "ROOT=CHILD_XML | CHILD=CHILD_XML | XML=<Root><Value>CHILD_XML</Value></Root>"
+          ]
+        },
+        {
+          "name": "reset xml-write-3",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>ORIGINAL</Value></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-3 case root XML",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "PAYLOAD"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>ROOT_XML</Value></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated xml variable 'PAYLOAD'",
+            "Updated the value for xml variable 'Payload'"
+          ]
+        },
+        {
+          "name": "xml-write-3 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "var r=new System.Collections.Generic.List<string>();try{r.Add(\"ROOT=\"+GetVariableValue(\"Payload\"));r.Add(\"CHILD=\"+GetVariableValue(\"Payload.Root.Value\"));r.Add(\"XML=\"+_context.XmlVariables[\"Payload\"].ValueString);}catch(System.Exception){r.Add(\"ERROR\");}return string.Join(\" | \",r.ToArray());",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "ROOT=ROOT_XML | CHILD=ROOT_XML | XML=<Root><Value>ROOT_XML</Value></Root>"
+          ]
+        },
+        {
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "messages": []
+        }
+      ]
+    },
+    {
+      "revision": "1.16",
+      "instanceUid": "d8fa49ce-d7d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Executing",
+      "steps": [
+        {
+          "name": "Initialize synthetic values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "System"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><uid>LOCAL_SYSTEM_UID</uid></Root>"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Discount%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SYNTHETIC_PERCENT"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "LOCAL_UID"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A%B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "%"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A!B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A=B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A,B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_6"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A|B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_7"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A[B]"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_8"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A{B}"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_9"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A`B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_10"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "A\\B"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_11"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_12"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_13"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "日"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "NAME_MARKER_14"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "CaseI"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Σigma"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Straße"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "LongS"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_3"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "KeyK"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_4"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𐐀"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "UNICODE_MARKER_5"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthＡ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kanaヿ"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "Kana㋐"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "WIDTH_MARKER_2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "𝔄"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "À"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_1"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "&Afr;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "ENTITY_MARKER_2"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Updated the value for xml variable 'Payload'",
+            "Updated xml variable 'Payload'",
+            "Updated the value for xml variable 'System'",
+            "Updated xml variable 'System'",
+            "Setting variable 'Discount%' to 'SYNTHETIC_PERCENT'",
+            "Setting variable 'uid' to 'LOCAL_UID'",
+            "Setting variable 'A' to 'NAME_MARKER_0'",
+            "Setting variable 'A%B' to 'NAME_MARKER_2'",
+            "Setting variable '%' to 'NAME_MARKER_3'",
+            "Setting variable 'A!B' to 'NAME_MARKER_4'",
+            "Setting variable 'A=B' to 'NAME_MARKER_5'",
+            "Setting variable 'A,B' to 'NAME_MARKER_6'",
+            "Setting variable 'A|B' to 'NAME_MARKER_7'",
+            "Setting variable 'A[B]' to 'NAME_MARKER_8'",
+            "Setting variable 'A{B}' to 'NAME_MARKER_9'",
+            "Setting variable 'A`B' to 'NAME_MARKER_10'",
+            "Setting variable 'A\\B' to 'NAME_MARKER_11'",
+            "Setting variable '1' to 'NAME_MARKER_12'",
+            "Setting variable 'é' to 'NAME_MARKER_13'",
+            "Setting variable '日' to 'NAME_MARKER_14'",
+            "Setting variable 'CaseI' to 'UNICODE_MARKER_0'",
+            "Setting variable 'Σigma' to 'UNICODE_MARKER_1'",
+            "Setting variable 'Straße' to 'UNICODE_MARKER_2'",
+            "Setting variable 'LongS' to 'UNICODE_MARKER_3'",
+            "Setting variable 'KeyK' to 'UNICODE_MARKER_4'",
+            "Setting variable '𐐀' to 'UNICODE_MARKER_5'",
+            "Setting variable 'WidthＡ' to 'WIDTH_MARKER_0'",
+            "Setting variable 'Kanaヿ' to 'WIDTH_MARKER_1'",
+            "Setting variable 'Kana㋐' to 'WIDTH_MARKER_2'",
+            "Setting variable '𝔄' to 'ENTITY_MARKER_0'",
+            "Setting variable 'À' to 'ENTITY_MARKER_1'",
+            "Setting variable '&Afr;' to 'ENTITY_MARKER_2'"
+          ]
+        },
+        {
+          "name": "unicode-assignment-0 decomposed source",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "UnicodeOut0"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'UnicodeOut0' to 'NAME_MARKER_13'"
+          ]
+        },
+        {
+          "name": "unicode-assignment-0 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"UnicodeOut0\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:NAME_MARKER_13"
+          ]
+        },
+        {
+          "name": "unicode-assignment-1 soft hyphen source",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "UnicodeOut1"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid­"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'UnicodeOut1' to 'LOCAL_UID'"
+          ]
+        },
+        {
+          "name": "unicode-assignment-1 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"UnicodeOut1\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:LOCAL_UID"
+          ]
+        },
+        {
+          "name": "unicode-assignment-2 sharp S source",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "UnicodeOut2"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "STRAẞE"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'UnicodeOut2' to 'UNICODE_MARKER_2'"
+          ]
+        },
+        {
+          "name": "unicode-assignment-2 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"UnicodeOut2\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:UNICODE_MARKER_2"
+          ]
+        },
+        {
+          "name": "unicode-assignment-3 width remains distinct",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "UnicodeOut3"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "WidthA"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Couldn't update variable 'Uni-11 :CLMREDACTED: 2f8f7ff45c37a17c892850972717a488e8c9d9af2e60bdb691cf093ef96e9bc6': Did not parse 'Wid-6 :CLMREDACTED: 92d515878f1a8cac6cb1456f65d30c820dc80d4250c88a6b3ca27b7a082cad3c' successfully: Inv-107 :CLMREDACTED: 3555ff1cdb4dbb230fc60f45fa9d43ad69c97f7fcc664f4b17e8709345d479d9"
+          ]
+        },
+        {
+          "name": "unicode-assignment-3 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"UnicodeOut3\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:"
+          ]
+        },
+        {
+          "name": "unicode-assignment-4 soft hyphen target",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "uid­"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "SOFT_TARGET_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'uid' to 'SOFT_TARGET_MARKER'"
+          ]
+        },
+        {
+          "name": "unicode-assignment-4 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"uid\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:SOFT_TARGET_MARKER"
+          ]
+        },
+        {
+          "name": "unicode-assignment-5 decomposed target",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "String",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "COMPOSED_TARGET_MARKER"
+                  }
+                }
+              ]
+            }
+          },
+          "messages": [
+            "Setting variable 'é' to 'COMPOSED_TARGET_MARKER'"
+          ]
+        },
+        {
+          "name": "unicode-assignment-5 result",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"VALUE:\"+GetVariableValue(\"é\");",
+                "additionalCode": ""
+              }
+            }
+          },
+          "messages": [
+            "VALUE:COMPOSED_TARGET_MARKER"
+          ]
+        },
+        {
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "messages": []
+        }
+      ]
+    }
+  ],
+  "publishRejections": [
+    {
+      "name": "direct variable body",
+      "input": {
+        "type": "Variable",
+        "value": "uid"
+      },
+      "success": false,
+      "errorMessages": [
+        "Failed to save - ReferenceID: [omitted]"
+      ],
+      "control": "Removing this probe allowed publishing. The response does not identify the backend cause."
+    },
+    {
+      "name": "unrecognized selection type",
+      "input": {
+        "type": "Variable",
+        "value": {
+          "type": "FutureType",
+          "value": "uid"
+        }
+      },
+      "success": false,
+      "errorMessages": [
+        "Failed to save - ReferenceID: [omitted]"
+      ],
+      "control": "Removing this probe allowed publishing. The response does not identify the backend cause."
+    }
+  ],
+  "executedConfigurationVerification": {
+    "sources": [
+      "build/tracer-audit/assignment-executed-configurations.json",
+      "build/tracer-audit/assignment-unicode-executed-configurations.json"
+    ],
+    "comparedFields": 96,
+    "mismatches": 0,
+    "scope": "Revisions 1.10 through 1.16: executed message and variableUpdates fields exactly match the requested probe inputs."
+  }
+}

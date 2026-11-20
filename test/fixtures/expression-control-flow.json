@@ -1,0 +1,112 @@
+{
+  "format": "dsdebug.expression-control-flow-observations",
+  "version": 1,
+  "provenance": "Synthetic examples executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Per-case clmAccepted and verifiedAt record live CLM compiler checks; compilation does not establish runtime workflow behavior or persistence.",
+  "expressions": [
+    {
+      "name": "Early return preserves the existing reader",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; Replace(ref readers, true); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values, bool keep) { if (keep) return; values = new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:52.741Z"
+    },
+    {
+      "name": "Later assignment in a ref helper discards the supplied reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Replace(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values, Func<XmlElement> reader) { values = new Func<XmlElement>[] { reader }; values = new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:53.147Z"
+    },
+    {
+      "name": "Nested ref helper installs a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Replace(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values, Func<XmlElement> reader) { Assign(ref values, reader); } void Assign(ref Func<XmlElement>[] values, Func<XmlElement> reader) { values = new Func<XmlElement>[] { reader }; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:53.584Z"
+    },
+    {
+      "name": "List index replacement discards the original reader",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>> { () => _context.XmlVariables[\"Payload\"].Value }; readers[0] = () => new XmlDocument().CreateElement(\"Fresh\"); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:53.969Z"
+    },
+    {
+      "name": "XML field is overwritten before mutation",
+      "code": "var holder = new Holder(); holder.Value = _context.XmlVariables[\"Payload\"].Value; holder.Value = new XmlDocument().CreateElement(\"Fresh\"); holder.Value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:54.391Z"
+    },
+    {
+      "name": "Delegate field gets its workflow source after the result is used",
+      "code": "var holder = new Holder(); holder.Reader = () => new XmlDocument().CreateElement(\"Fresh\"); var value = holder.Reader(); value.InnerText = \"changed\"; holder.Reader = () => _context.XmlVariables[\"Payload\"].Value; return null;",
+      "additionalCode": "class Holder { public Func<XmlElement> Reader; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:54.879Z"
+    },
+    {
+      "name": "Helper copies only the unrelated array slice",
+      "code": "Func<XmlElement>[] source = { () => _context.XmlVariables[\"Payload\"].Value, () => new XmlDocument().CreateElement(\"Fresh\") }; var readers = new Func<XmlElement>[1]; Copy(source, readers); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Copy(Func<XmlElement>[] source, Func<XmlElement>[] destination) { Array.Copy(source, 1, destination, 0, 1); }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:55.793Z"
+    },
+    {
+      "name": "Direct copied-slice control",
+      "code": "Func<XmlElement>[] source = { () => _context.XmlVariables[\"Payload\"].Value, () => new XmlDocument().CreateElement(\"Fresh\") }; var readers = new Func<XmlElement>[1]; Array.Copy(source, 1, readers, 0, 1); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:56.244Z"
+    },
+    {
+      "name": "Direct ref installation control",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Assign(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Assign(ref Func<XmlElement>[] values, Func<XmlElement> reader) { values = new Func<XmlElement>[] { reader }; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:56.633Z"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "format": "dsdebug.expression-generic-storage-observations",
+  "version": 1,
+  "provenance": "Synthetic examples executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Per-case clmAccepted and verifiedAt record live CLM compiler checks; compilation does not establish runtime workflow behavior or persistence.",
+  "expressions": [
+    {
+      "name": "Generic ref helper installs a supplied reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Set(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Set<T>(ref T[] values, T item) { values = new T[] { item }; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-24T19:11:57.018Z",
+      "clmCompilerError": "Compilation failed: (5:19) Use of T[] is not allowed, (5:41) Use of T[] is not allowed, (5:54) Use of T[] is not allowed, (5:50) Use of T[] is not allowed, (5:41) Use of T[] is not allowed"
+    },
+    {
+      "name": "Generic helper populates a reader array",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Set(readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Set<T>(T[] values, T item) { values[0] = item; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-24T19:11:57.425Z",
+      "clmCompilerError": "Compilation failed: (5:15) Use of T[] is not allowed, (5:37) Use of T[] is not allowed"
+    },
+    {
+      "name": "Parenthesized ref argument installs a reader",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Set(ref (readers), () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Set(ref Func<XmlElement>[] values, Func<XmlElement> item) { values = new Func<XmlElement>[] { item }; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:57.830Z"
+    },
+    {
+      "name": "Array reversal moves a retained reader into an overwritten slot",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\"), () => _context.XmlVariables[\"Payload\"].Value }; readers[0] = () => new XmlDocument().CreateElement(\"Fresh\"); Array.Reverse(readers); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:58.245Z"
+    },
+    {
+      "name": "Reading array length before replacement does not retain its contents",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; Replace(ref readers); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values) { var count = values.Length; values = new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:58.657Z"
+    },
+    {
+      "name": "Overwriting an initialized object field discards its XML source",
+      "code": "var holder = new Holder { Value = _context.XmlVariables[\"Payload\"].Value }; holder.Value = new XmlDocument().CreateElement(\"Fresh\"); holder.Value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:59.023Z"
+    },
+    {
+      "name": "Later helper copy overwrites an earlier related copy",
+      "code": "Func<XmlElement>[] source = { () => _context.XmlVariables[\"Payload\"].Value }; Func<XmlElement>[] fresh = { () => new XmlDocument().CreateElement(\"Fresh\") }; var readers = new Func<XmlElement>[1]; Fill(source, fresh, readers); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Fill(Func<XmlElement>[] source, Func<XmlElement>[] fresh, Func<XmlElement>[] destination) { Array.Copy(source, destination, 1); Array.Copy(fresh, destination, 1); }",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:59.476Z"
+    },
+    {
+      "name": "Direct ref argument control",
+      "code": "Func<XmlElement>[] readers = { () => new XmlDocument().CreateElement(\"Fresh\") }; Set(ref readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Set(ref Func<XmlElement>[] values, Func<XmlElement> item) { values = new Func<XmlElement>[] { item }; }",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:11:59.984Z"
+    },
+    {
+      "name": "List reversal control",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>> { () => new XmlDocument().CreateElement(\"Fresh\"), () => _context.XmlVariables[\"Payload\"].Value }; readers[0] = () => new XmlDocument().CreateElement(\"Fresh\"); readers.Reverse(); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:00.405Z"
+    }
+  ]
+}

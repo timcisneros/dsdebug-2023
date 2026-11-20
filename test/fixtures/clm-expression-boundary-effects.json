@@ -1,0 +1,316 @@
+{
+  "format": "dsdebug.clm-expression-boundary-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Synthetic expressions accepted by workflowDataService.compileExpression in the authenticated CLM designer. Compilation establishes syntax and API availability; runtime workflow storage and persistence were not tested. Boxed-local cases use XmlVariables.Value and locally constructed structs; direct custom-struct workflow casts are compiler-only controls.",
+  "expressions": [
+    {
+      "name": "Custom indexer ignores assigned delegate",
+      "code": "var readers = new Readers(); readers[0] = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Readers { public Func<XmlElement> this[int index] { get { return () => new XmlDocument().CreateElement(\"Fresh\"); } set {} } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:52:57.881Z"
+    },
+    {
+      "name": "Array helper replaces ref container",
+      "code": "Func<XmlElement>[] readers = { () => _context.XmlVariables[\"Payload\"].Value }; Replace(ref readers); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Replace(ref Func<XmlElement>[] values) { values = new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:52:58.282Z"
+    },
+    {
+      "name": "Callable assigned workflow source after result use",
+      "code": "Func<XmlElement> reader = () => new XmlDocument().CreateElement(\"Fresh\"); var value = reader(); value.InnerText = \"changed\"; reader = () => _context.XmlVariables[\"Payload\"].Value; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:52:58.693Z"
+    },
+    {
+      "name": "Clone returned through delegate array",
+      "code": "Func<XmlNode>[] readers = { () => _context.XmlVariables[\"Payload\"].Value.CloneNode(true) }; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 0,
+        "operation": "call",
+        "referenceText": "_context.XmlVariables"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:52:59.204Z"
+    },
+    {
+      "name": "Clone returned through direct delegate control",
+      "code": "Func<XmlNode> reader = () => _context.XmlVariables[\"Payload\"].Value.CloneNode(true); var value = reader(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 0,
+        "operation": "call",
+        "referenceText": "_context.XmlVariables"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:52:59.613Z"
+    },
+    {
+      "name": "Helper receives unrelated array then related delegate array",
+      "code": "Func<XmlElement>[] Echo(Func<XmlElement>[] input) => input; var first = Echo(new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }); var readers = Echo(new Func<XmlElement>[] { () => _context.XmlVariables[\"Payload\"].Value }); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:00.023Z"
+    },
+    {
+      "name": "Array population through nested helpers",
+      "code": "var readers = new Func<XmlElement>[1]; Store(readers, () => _context.XmlVariables[\"Payload\"].Value); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "void Store(Func<XmlElement>[] values, Func<XmlElement> reader) { Assign(values, reader); } void Assign(Func<XmlElement>[] values, Func<XmlElement> reader) { values[0] = reader; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:00.359Z"
+    },
+    {
+      "name": "Container alias returned by helper",
+      "code": "var readers = new Func<XmlElement>[1]; var copy = Same(readers); copy[0] = () => _context.XmlVariables[\"Payload\"].Value; var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "Func<XmlElement>[] Same(Func<XmlElement>[] input) { return input; }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:00.842Z"
+    },
+    {
+      "name": "Delegate list AddRange",
+      "code": "var readers = new System.Collections.Generic.List<Func<XmlElement>>(); readers.AddRange(new Func<XmlElement>[] { () => _context.XmlVariables[\"Payload\"].Value }); var value = readers[0](); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:01.354Z"
+    },
+    {
+      "name": "Direct XML navigation clone control",
+      "code": "var source = _context.XmlVariables[\"Payload\"].Value; var value = source.CloneNode(true).SelectSingleNode(\".\"); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "source.CloneNode"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:01.685Z"
+    },
+    {
+      "name": "XML selected node through field",
+      "code": "var source = _context.XmlVariables[\"Payload\"].Value; var holder = new Holder { Value = source.SelectSingleNode(\".\") }; holder.Value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlNode Value; }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "source.SelectSingleNode",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticText": "holder.Value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:02.175Z"
+    },
+    {
+      "name": "Copied struct array element should keep reference fields",
+      "code": "var values = (Box[])_context.Variables[\"Payload\"].Value; var copy = values[0]; copy.Number = 1; copy.Child.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public int Number; public XmlElement Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "copy.Child"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:02.582Z"
+    },
+    {
+      "name": "Scalar struct array element detaches",
+      "code": "var values = (Box[])_context.Variables[\"Payload\"].Value; values[0].Inspect(); return null;",
+      "additionalCode": "struct Box { public int Number; public void Inspect() { Number++; } }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "values[0].Inspect"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:02.992Z"
+    },
+    {
+      "name": "Method returns source through property",
+      "code": "var source = _context.XmlVariables[\"Payload\"].Value; var holder = new Holder { Value = source }; var value = holder.Read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public XmlElement Read() { return Value; } }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referenceText": "holder.Read"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:03.345Z"
+    },
+    {
+      "name": "Inline scalar struct field call",
+      "code": "((Box)_context.Variables[\"Payload\"].Value).Counter.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:03.712Z"
+    },
+    {
+      "name": "Local scalar struct field call control",
+      "code": "var box = (Box)_context.Variables[\"Payload\"].Value; box.Counter.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:04.119Z"
+    },
+    {
+      "name": "Inline scalar struct property call",
+      "code": "((Box)_context.Variables[\"Payload\"].Value).Property.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:04.529Z"
+    },
+    {
+      "name": "Local scalar struct property call control",
+      "code": "var box = (Box)_context.Variables[\"Payload\"].Value; box.Property.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:04.939Z"
+    },
+    {
+      "name": "Inline scalar struct field passed to helper",
+      "code": "Inspect(((Box)_context.Variables[\"Payload\"].Value).Counter); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } } void Inspect(object input) {}",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:05.272Z"
+    },
+    {
+      "name": "Local scalar struct field passed to helper control",
+      "code": "var box = (Box)_context.Variables[\"Payload\"].Value; Inspect(box.Counter); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } } void Inspect(object input) {}",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:05.607Z"
+    },
+    {
+      "name": "Inline replaced scalar-only struct object initializer",
+      "code": "new Box { Child = _context.XmlVariables[\"Payload\"].Value }.Counter.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:05.963Z"
+    },
+    {
+      "name": "Shared struct field reference control",
+      "code": "((Box)_context.Variables[\"Payload\"].Value).Child.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 0,
+        "operation": "mutation",
+        "referenceText": "_context.Variables"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:06.300Z"
+    },
+    {
+      "name": "Readonly scalar-only struct field call",
+      "code": "var box = (Box)_context.Variables[\"Payload\"].Value; box.Counter.Inspect(); return null;",
+      "additionalCode": "class Box { public XmlElement Child; public readonly Counter Counter; } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:06.679Z"
+    },
+    {
+      "name": "Local boxed struct scalar field call",
+      "code": "object boxed = new Box { Child = _context.XmlVariables[\"Payload\"].Value }; ((Box)boxed).Counter.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:07.087Z"
+    },
+    {
+      "name": "Unboxed local struct scalar field control",
+      "code": "var box = new Box { Child = _context.XmlVariables[\"Payload\"].Value }; box.Counter.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:07.399Z"
+    },
+    {
+      "name": "Local boxed struct scalar field argument",
+      "code": "object boxed = new Box { Child = _context.XmlVariables[\"Payload\"].Value }; Inspect(((Box)boxed).Counter); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } } void Inspect(object input) {}",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:07.804Z"
+    },
+    {
+      "name": "Local boxed struct shared field control",
+      "code": "object boxed = new Box { Child = _context.XmlVariables[\"Payload\"].Value }; ((Box)boxed).Child.InnerText = \"changed\"; return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public Counter Counter; public Counter Property { get; set; } } struct Counter { public int Count; public void Inspect() { Count++; } }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "((Box)boxed).Child"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T04:53:08.137Z"
+    },
+    {
+      "name": "Helper return conversion creates separate delegate storage",
+      "code": "var input = new Converted(); input[0] = () => _context.XmlVariables[\"Payload\"].Value; var readers = Convert(input); var value = readers[0](); value.InnerText = \"x\"; return null;",
+      "additionalCode": "class Converted { Func<XmlElement> stored; public Func<XmlElement> this[int index] { get { return stored; } set { stored = value; } } public static implicit operator Func<XmlElement>[](Converted input) { return new Func<XmlElement>[] { () => new XmlDocument().CreateElement(\"Fresh\") }; } } Func<XmlElement>[] Convert(Converted input) { return input; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T05:08:00.485Z"
+    }
+  ]
+}

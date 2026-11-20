@@ -1,0 +1,148 @@
+{
+  "format": "dsdebug.clm-expression-callable-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM designer. Compiler acceptance establishes syntax and API availability. The lambda cases use XmlVariables.Value; custom struct and XML subclass casts are static-analysis cases. Runtime storage and persistence were not tested.",
+  "expressions": [
+    {
+      "name": "Replaced struct instance call",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; value.Child = new XmlDocument(); value.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlDocument Child; public void Inspect() { Child.InnerXml = \"<Root/>\"; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:21.189Z"
+    },
+    {
+      "name": "Replaced struct argument control",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; value.Child = new XmlDocument(); Inspect(value); return null;",
+      "additionalCode": "struct Box { public XmlDocument Child; } void Inspect(Box value) { value.Child.InnerXml = \"<Root/>\"; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:21.509Z"
+    },
+    {
+      "name": "Struct initializer instance control",
+      "code": "var value = new Box { Child = _context.XmlVariables[\"Payload\"].Value }; value.Child = null; value.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlElement Child; public void Inspect() { if (Child != null) Child.InnerText = \"changed\"; } }",
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "referencePart": "additionalCode",
+        "referenceText": "Child.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:21.964Z"
+    },
+    {
+      "name": "Lambda result alias",
+      "code": "Func<XmlElement> read = () => _context.XmlVariables[\"Payload\"].Value; var value = read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:22.366Z"
+    },
+    {
+      "name": "Lambda inline result",
+      "code": "Func<XmlElement> read = () => _context.XmlVariables[\"Payload\"].Value; read().InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "read().InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:22.776Z"
+    },
+    {
+      "name": "Local helper delegate alias",
+      "code": "XmlElement Read() => _context.XmlVariables[\"Payload\"].Value; Func<XmlElement> read = Read; var value = read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:23.095Z"
+    },
+    {
+      "name": "Direct local helper control",
+      "code": "XmlElement Read() => _context.XmlVariables[\"Payload\"].Value; var value = Read(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:23.492Z"
+    },
+    {
+      "name": "Virtual scalar XML getter through base type",
+      "code": "XmlNode value = (ChangingXml)_context.Variables[\"Payload\"].Value; return value.InnerText;",
+      "additionalCode": "class ChangingXml : XmlDocument { public override string InnerText { get { RemoveAll(); return \"changed\"; } set { base.InnerText = value; } } }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:23.903Z"
+    },
+    {
+      "name": "Virtual scalar XML getter direct type control",
+      "code": "var value = (ChangingXml)_context.Variables[\"Payload\"].Value; return value.InnerText;",
+      "additionalCode": "class ChangingXml : XmlDocument { public override string InnerText { get { RemoveAll(); return \"changed\"; } set { base.InnerText = value; } } }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "value.InnerText"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:24.310Z"
+    },
+    {
+      "name": "Local lookup name callable",
+      "code": "Func<string,string> GetVariableValue = name => \"local\"; return GetVariableValue(\"Payload\");",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:24.628Z"
+    },
+    {
+      "name": "Conditional lambda direct source",
+      "code": "var value = (DateTime.Now.Ticks > 0 ? (Func<XmlElement>)(() => _context.XmlVariables[\"Payload\"].Value) : () => new XmlDocument().DocumentElement)(); value.InnerText = \"changed\"; return null;",
+      "additionalCode": "",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "value.InnerText",
+        "conditional": true
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:25.028Z"
+    },
+    {
+      "name": "Copied struct instance call control",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; value.Inspect(); return null;",
+      "additionalCode": "struct Box { public XmlDocument Child; public void Inspect() { Child.InnerXml = \"<Root/>\"; } }",
+      "expected": {
+        "reads": 1,
+        "operation": "call",
+        "referenceText": "value.Inspect"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-21T03:28:25.343Z"
+    }
+  ]
+}

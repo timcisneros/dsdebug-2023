@@ -1,0 +1,133 @@
+{
+  "format": "dsdebug.expression-projection-and-closure-observations",
+  "version": 1,
+  "provenance": "Synthetic examples executed in standalone .NET 10 with a local XML element substituted for the workflow lookup. Per-case clmAccepted and verifiedAt record live CLM compiler checks; compilation does not establish runtime workflow behavior or persistence.",
+  "expressions": [
+    {
+      "name": "deconstructed callable",
+      "code": "Func<XmlElement> source=() => _context.XmlVariables[\"Payload\"].Value, fresh=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=(source,1); var (reader,count)=pair; var value=reader(); value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:19.922Z"
+    },
+    {
+      "name": "fresh deconstructed callable",
+      "code": "Func<XmlElement> source=() => _context.XmlVariables[\"Payload\"].Value, fresh=() => new XmlDocument().CreateElement(\"Fresh\"); var pair=(fresh,source); var (reader,ignored)=pair; var value=reader(); value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:20.418Z"
+    },
+    {
+      "name": "conditional tuple assignment",
+      "code": "Func<XmlElement> source=() => _context.XmlVariables[\"Payload\"].Value, fresh=() => new XmlDocument().CreateElement(\"Fresh\"); Func<XmlElement>[] readers={fresh}; bool choice=DateTime.Now.Ticks>0; int count; (readers[0],count)=choice?(source,1):(fresh,2); var value=readers[0](); value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:21.103Z"
+    },
+    {
+      "name": "tuple returned by helper",
+      "code": "Func<XmlElement> source=() => _context.XmlVariables[\"Payload\"].Value, fresh=() => new XmlDocument().CreateElement(\"Fresh\"); Func<XmlElement>[] readers={fresh}; int count; (readers[0],count)=Pair(source); var value=readers[0](); value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 1,
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:21.588Z"
+    },
+    {
+      "name": "delegate constructor",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; Action<XmlElement> store=new Action<XmlElement>(holder.Store); store(_context.XmlVariables[\"Payload\"].Value); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:22.195Z"
+    },
+    {
+      "name": "uncalled lambda",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var source=_context.XmlVariables[\"Payload\"].Value; Action unused=()=>holder.Value=source; var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": false,
+      "verifiedAt": "2026-10-24T19:12:22.721Z",
+      "clmCompilerError": "Compilation failed: (1:126) Use of System.Action is not allowed"
+    },
+    {
+      "name": "lambda captures changed local",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var saved=holder; Action<XmlElement> store=x=>holder.Value=x; holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; store(_context.XmlVariables[\"Payload\"].Value); var value=saved.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value"
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:23.198Z"
+    },
+    {
+      "name": "lambda current local control",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; Action<XmlElement> store=x=>holder.Value=x; holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; store(_context.XmlVariables[\"Payload\"].Value); var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": true,
+      "expected": {
+        "reads": 0,
+        "operation": "argument",
+        "referenceText": "_context.XmlVariables[\"Payload\"].Value",
+        "diagnostic": "unresolved-value-source",
+        "diagnosticTexts": [
+          "value.InnerText"
+        ]
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:12:23.715Z"
+    },
+    {
+      "name": "uncalled generic-action lambda",
+      "code": "var holder=new Holder { Value=new XmlDocument().CreateElement(\"Fresh\") }; var source=_context.XmlVariables[\"Payload\"].Value; Action<XmlElement> unused=ignored=>holder.Value=source; var value=holder.Value; value.InnerText=\"changed\"; return null;",
+      "additionalCode": "class Holder { public XmlElement Value; public void Store(XmlElement value) { Value=value; } } (Func<XmlElement>,int) Pair(Func<XmlElement> reader) => (reader,1);",
+      "standalonePayloadChanged": false,
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true,
+      "verifiedAt": "2026-10-24T19:15:08.767Z"
+    }
+  ]
+}

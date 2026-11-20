@@ -1,0 +1,4616 @@
+{
+  "format": "dsdebug.clm-loop-effects-runtime-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2148",
+  "verifiedAt": "2026-10-27T08:56:12.665Z",
+  "provenance": "Authenticated synthetic CLM runs in DSDebug Parity Reference Paths. Only Start, Update Variable, For-Each, For Loop, Log and End; notifications disabled. Acyclic graphs exercise repeated iterator/counter selections and record Step, Loop End and Failure routes. Executed configurations were compared to submitted inputs. Log expressions compiled separately. Messages decode the transport encoding once. Exception IDs are omitted; no backend cause is inferred from a generic failure. Loop history and subsequent value observations are separate: history can describe a different counter name or value from the value actually stored. Observations do not establish concurrent iterations or every imported format.",
+  "runs": [
+    {
+      "revision": "1.23",
+      "instanceUid": "6a4b2771-e2d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Row",
+            "displayName": "Row",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "EmptyRow",
+            "displayName": "EmptyRow",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Missing"
+          }
+        }
+      ],
+      "executedConfigurationVerification": {
+        "comparedFields": 24,
+        "mismatches": 0
+      },
+      "expressionsCompiled": 1,
+      "steps": [
+        {
+          "id": "4b2f7e69-7141-4eff-9e1a-a833eb46dff5",
+          "name": "Initialize source",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Updated",
+          "messages": []
+        },
+        {
+          "id": "45b39eea-ae28-422d-b5cf-d5b6eff6242f",
+          "name": "Initialize source updated",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<empty /> | SOURCE:<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "4c445205-ec7d-4b57-be1d-e1f37bd7af81",
+          "name": "Select first row step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<Row Id=\"R1\"><Value>FIRST</Value></Row> | SOURCE:<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "6fbdf232-df48-4849-918c-4937c5a5f682",
+          "name": "Edit current child",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Row.Row.Value"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Value>CHILD_EDIT</Value>"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Updated",
+          "messages": []
+        },
+        {
+          "id": "8ab5242a-3fcb-4a39-9187-441d139f56d6",
+          "name": "Edit current child updated",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<Row Id=\"R1\"><Value>CHILD_EDIT</Value></Row> | SOURCE:<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "f6f993a7-3b6e-4c0b-87a5-8bfcb3d74edf",
+          "name": "Replace current row",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Row"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Row Id=\"R\"><Value>ROOT_EDIT</Value></Row>"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true
+        },
+        {
+          "id": "f5c1fd74-9f75-4391-9f65-d671a4a74b08",
+          "name": "Replace current row failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<Row Id=\"R1\"><Value>CHILD_EDIT</Value></Row> | SOURCE:<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "00d130ab-5551-4147-b21e-388150f57844",
+          "name": "Select second row step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<Row Id=\"R2\"><Value>SECOND</Value></Row> | SOURCE:<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "7323263f-b181-478a-b3b8-4178ab385cc5",
+          "name": "Finish row enumeration loop end",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<empty /> | SOURCE:<Root><Row Id=\"R1\"><Value>FIRST</Value></Row><Row Id=\"R2\"><Value>SECOND</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "96a7f5d0-c221-4e4d-aad9-b7d1d0325ceb",
+          "name": "Replace source after loop",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Xml",
+                      "value": "Payload"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "<Root><Row Id=\"R3\"><Value>THIRD</Value></Row></Root>"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Updated",
+          "messages": []
+        },
+        {
+          "id": "8031f5c3-a922-40a0-8cd0-4a826471e375",
+          "name": "Replace source after loop updated",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<empty /> | SOURCE:<Root><Row Id=\"R3\"><Value>THIRD</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "6f4d64a3-53d8-4482-8420-ca36db4554dd",
+          "name": "Reenter row enumeration step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<Row Id=\"R3\"><Value>THIRD</Value></Row> | SOURCE:<Root><Row Id=\"R3\"><Value>THIRD</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "6f8af236-7634-4c4f-b3d5-a1ab83d56daa",
+          "name": "Select missing row loop end",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"ROW:\"+_context.XmlVariables[\"Row\"].ValueString+\" | SOURCE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | EMPTY:\"+_context.XmlVariables[\"EmptyRow\"].ValueString;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "ROW:<Row Id=\"R3\"><Value>THIRD</Value></Row> | SOURCE:<Root><Row Id=\"R3\"><Value>THIRD</Value></Row></Root> | EMPTY:<empty />"
+          ]
+        },
+        {
+          "id": "5bbb8161-7f44-4225-899e-cf89a95493f5",
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "output": "",
+          "messages": []
+        },
+        {
+          "id": "d81ee891-b5e2-41a3-a9bd-1eb0e00fb87b",
+          "name": "Select first row",
+          "activityName": "XPathForEachLoopActivity",
+          "status": "completed",
+          "input": {
+            "xmlIterator": {
+              "type": "Variable",
+              "value": {
+                "type": "Iterator",
+                "value": "Row"
+              }
+            },
+            "execution": {
+              "type": "String",
+              "value": "serial"
+            }
+          },
+          "output": "Step",
+          "messages": []
+        },
+        {
+          "id": "6f660984-6330-411f-bcb5-fd5ae844e517",
+          "name": "Select second row",
+          "activityName": "XPathForEachLoopActivity",
+          "status": "completed",
+          "input": {
+            "xmlIterator": {
+              "type": "Variable",
+              "value": {
+                "type": "Iterator",
+                "value": "Row"
+              }
+            },
+            "execution": {
+              "type": "String",
+              "value": "serial"
+            }
+          },
+          "output": "Step",
+          "messages": []
+        },
+        {
+          "id": "40e1e28c-951f-4217-a122-14bc4d551799",
+          "name": "Finish row enumeration",
+          "activityName": "XPathForEachLoopActivity",
+          "status": "completed",
+          "input": {
+            "xmlIterator": {
+              "type": "Variable",
+              "value": {
+                "type": "Iterator",
+                "value": "Row"
+              }
+            },
+            "execution": {
+              "type": "String",
+              "value": "serial"
+            }
+          },
+          "output": "Loop End",
+          "messages": []
+        },
+        {
+          "id": "327c5a48-50d9-4ddf-ab3a-fa433947f88a",
+          "name": "Reenter row enumeration",
+          "activityName": "XPathForEachLoopActivity",
+          "status": "completed",
+          "input": {
+            "xmlIterator": {
+              "type": "Variable",
+              "value": {
+                "type": "Iterator",
+                "value": "Row"
+              }
+            },
+            "execution": {
+              "type": "String",
+              "value": "serial"
+            }
+          },
+          "output": "Step",
+          "messages": []
+        },
+        {
+          "id": "b0659c67-ae5d-4726-8bb1-d8d881223017",
+          "name": "Select missing row",
+          "activityName": "XPathForEachLoopActivity",
+          "status": "completed",
+          "input": {
+            "xmlIterator": {
+              "type": "Variable",
+              "value": {
+                "type": "Iterator",
+                "value": "EmptyRow"
+              }
+            },
+            "execution": {
+              "type": "String",
+              "value": "serial"
+            }
+          },
+          "output": "Loop End",
+          "messages": []
+        }
+      ]
+    },
+    {
+      "revision": "1.24",
+      "instanceUid": "463d0d2b-e3d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Max",
+            "displayName": "Max",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Counter",
+            "displayName": "Counter",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterHigh",
+            "displayName": "CounterHigh",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterBare",
+            "displayName": "CounterBare",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterQualified",
+            "displayName": "CounterQualified",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterUpperMax",
+            "displayName": "CounterUpperMax",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterTag",
+            "displayName": "CounterTag",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterTyped",
+            "displayName": "CounterTyped",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterCase",
+            "displayName": "CounterCase",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Counter.WithDot",
+            "displayName": "Counter.WithDot",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterPrefixed",
+            "displayName": "CounterPrefixed",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        }
+      ],
+      "executedConfigurationVerification": {
+        "comparedFields": 41,
+        "mismatches": 0
+      },
+      "expressionsCompiled": 10,
+      "steps": [
+        {
+          "id": "1533af2b-ee5f-4ce3-b027-70bd54221a5f",
+          "name": "number-loop-0 first",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Counter"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: Counter set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "e037aea9-1afc-4300-9af1-7bc69925a0ac",
+          "name": "number-loop-1 second",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Counter"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop incremented: Counter set to 1 (of 2)"
+          ]
+        },
+        {
+          "id": "b8cf3dff-6e96-4dc2-8b58-00d217f87cf2",
+          "name": "number-loop-2 finish",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Counter"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Loop End",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop reached the end: Counter is already 2 (of 2)"
+          ]
+        },
+        {
+          "id": "fe4bac69-30ae-49c1-bfdf-9b7e06fdf0ec",
+          "name": "number-loop-3 reenter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Counter"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Loop End",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop reached the end: Counter is already 2 (of 2)"
+          ]
+        },
+        {
+          "id": "ff28d8c6-cb31-4e42-b98c-3267846c5df7",
+          "name": "number-loop-4 initial high counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterHigh"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Loop End",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop reached the end: CounterHigh is already 99 (of 2)"
+          ]
+        },
+        {
+          "id": "34c16ac3-bae0-4e9d-9489-ea32203e0b48",
+          "name": "number-loop-5 bare limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterBare"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "Max"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "1deab45f-1fe2-4f4f-8541-e0d116ff53f4",
+          "name": "number-loop-6 qualified limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterQualified"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "Variable.Max"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterQualified set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "c6dbe9e5-532d-497a-af70-5002cad47c6f",
+          "name": "number-loop-7 uppercase qualified limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterUpperMax"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "VARIABLE.MAX"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterUpperMax set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "f1deaab9-08fb-4d3b-8130-24b6acf7aaec",
+          "name": "number-loop-8 merge limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterTag"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "<%#Variable.Max%>"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterTag set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "36705dfe-7a0f-4bd8-94a0-b3ed8ff9b43b",
+          "name": "number-loop-9 typed limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterTyped"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "MAX"
+              }
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "2babe666-ceba-44e9-b04d-40be8c099082",
+          "name": "number-loop-10 counter casing",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "COUNTERCASE"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterCase set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "7586e6f3-2e68-462b-81f0-bc7e565aacec",
+          "name": "number-loop-11 dotted counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Counter.WithDot"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: Counter.WithDot set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "628bfe91-d4ff-4143-b187-7422024345ae",
+          "name": "number-loop-12 prefixed counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Variable.CounterPrefixed"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "709d3c4f-36d1-46ac-8a9f-1ccf2bb95545",
+          "name": "Initialize number-loop values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Max"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Counter"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterHigh"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "99"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterBare"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterQualified"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterUpperMax"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterTag"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterTyped"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterCase"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterPrefixed"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Updated",
+          "messages": []
+        },
+        {
+          "id": "383ec6dd-48af-46b9-b5ea-e1b5663f9faa",
+          "name": "number-loop-0 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Counter\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "1a91dc78-c19d-46ee-a238-f189915c519f",
+          "name": "number-loop-1 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Counter\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:2 | MAX:2"
+          ]
+        },
+        {
+          "id": "9af572f8-3f26-4041-adf2-156442aad6ac",
+          "name": "number-loop-2 loop end",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Counter\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:2 | MAX:2"
+          ]
+        },
+        {
+          "id": "5cc0e43f-5855-472e-a733-40e93f02bcfb",
+          "name": "number-loop-3 loop end",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Counter\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:2 | MAX:2"
+          ]
+        },
+        {
+          "id": "8a9860e7-f971-4282-be1a-3bd29acdf161",
+          "name": "number-loop-4 loop end",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterHigh\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:99 | MAX:2"
+          ]
+        },
+        {
+          "id": "e2704380-1247-4776-a098-359fe44f5a35",
+          "name": "number-loop-5 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterBare\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "4191c24e-8b4c-4c4d-9d6b-d9589e24629a",
+          "name": "number-loop-6 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterQualified\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "52f865c8-cacb-4159-9020-218e4414741d",
+          "name": "number-loop-7 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterUpperMax\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "1e8d3614-3a3f-4e76-a4be-04ca2afd19a1",
+          "name": "number-loop-8 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterTag\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "e9b6e9a4-ee3b-4d0f-a718-f894f8cd42af",
+          "name": "number-loop-9 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterTyped\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "bb4286a6-118e-4f48-ac68-51d3f279d7d9",
+          "name": "number-loop-10 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterCase\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "72c54e25-d5db-4202-a3a3-8c3f6e7232c1",
+          "name": "number-loop-11 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Counter.WithDot\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "b1f3c861-a363-4e07-94a3-286cb0aaa375",
+          "name": "number-loop-12 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterPrefixed\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "5bbb8161-7f44-4225-899e-cf89a95493f5",
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "output": "",
+          "messages": []
+        }
+      ]
+    },
+    {
+      "revision": "1.25",
+      "instanceUid": "c059457f-e3d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Max",
+            "displayName": "Max",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterExact",
+            "displayName": "CounterExact",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterTypedQualified",
+            "displayName": "CounterTypedQualified",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterTypedNumeric",
+            "displayName": "CounterTypedNumeric",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterStringBare",
+            "displayName": "CounterStringBare",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterStringQualified",
+            "displayName": "CounterStringQualified",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterStringNumeric",
+            "displayName": "CounterStringNumeric",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterTypedMerge",
+            "displayName": "CounterTypedMerge",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterXmlLimit",
+            "displayName": "CounterXmlLimit",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterXmlPrefix",
+            "displayName": "CounterXmlPrefix",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterDouble",
+            "displayName": "CounterDouble",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Variable.CounterFull",
+            "displayName": "Variable.CounterFull",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Eé",
+            "displayName": "Eé",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "é",
+            "displayName": "é",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterSoft",
+            "displayName": "CounterSoft",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "<%#Variable.Max%>",
+            "displayName": "<%#Variable.Max%>",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterOne",
+            "displayName": "CounterOne",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        }
+      ],
+      "executedConfigurationVerification": {
+        "comparedFields": 50,
+        "mismatches": 0
+      },
+      "expressionsCompiled": 16,
+      "observedVariableSnapshots": [
+        {
+          "name": "CounterFull",
+          "type": "Number",
+          "value": "1"
+        },
+        {
+          "name": "CounterSoft",
+          "type": "Number",
+          "value": "1"
+        },
+        {
+          "name": "Eé",
+          "type": "Number",
+          "value": "1"
+        },
+        {
+          "name": "Variable.CounterFull",
+          "type": "Number",
+          "value": "0"
+        },
+        {
+          "name": "é",
+          "type": "Number",
+          "value": "1"
+        }
+      ],
+      "steps": [
+        {
+          "id": "534ff82b-979d-4fbe-9920-5ac6e5d52c38",
+          "name": "number-loop-0 exact typed limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterExact"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Max"
+              }
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "d2566920-e59b-4bba-89ae-2a2d3f0ccee2",
+          "name": "number-loop-1 qualified typed limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterTypedQualified"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Variable.Max"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterTypedQualified set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "d942d3b9-9ec9-47c5-9469-5b5bdee35a0c",
+          "name": "number-loop-2 numeric typed limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterTypedNumeric"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "2"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterTypedNumeric set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "3e3e891d-1d34-4371-8f05-79f1400d88b0",
+          "name": "number-loop-3 string typed limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterStringBare"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Max"
+              }
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "ab0206f1-699e-49e6-9d5d-2093cf239e72",
+          "name": "number-loop-4 string qualified limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterStringQualified"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.Max"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterStringQualified set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "57c1a367-a964-4b92-9e8e-eb45f6734021",
+          "name": "number-loop-5 string numeric limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterStringNumeric"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "2"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterStringNumeric set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "0f153033-ffd8-45ef-b826-ef251d8480cc",
+          "name": "number-loop-6 typed merge limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterTypedMerge"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "<%#Variable.Max%>"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterTypedMerge set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "2b704db0-5140-4d02-86c6-bb51f4e362b2",
+          "name": "number-loop-7 xml typed limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterXmlLimit"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Variable.Max"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterXmlLimit set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "0e36ddab-45e7-4ea1-8e73-2ea0681097e7",
+          "name": "number-loop-8 xml prefix limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterXmlPrefix"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "XmlVariables.Max"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "e06aa6e6-3d1d-4c34-84cd-1667b6a28a71",
+          "name": "number-loop-9 double prefix limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterDouble"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "Variable.Variable.Max"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "1aaa4840-46a2-47e3-a312-e3f5576675e8",
+          "name": "number-loop-10 counter full qualified key",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "Variable.CounterFull"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: Variable.CounterFull set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "b0dd19e0-c201-4840-9ad1-89baee5061f3",
+          "name": "number-loop-11 counter entity",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "E&#233;"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: Eé set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "5a4f3fdd-2715-43ca-8020-bca96cca1ca3",
+          "name": "number-loop-12 counter unicode",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "é"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: é set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "d4a5ed8e-f345-476d-a38d-1e4f972c8805",
+          "name": "number-loop-13 counter case ignored character",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "countersoft­"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterSoft set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "5c7144e7-97a0-4aba-ac8f-ebf818343494",
+          "name": "number-loop-14 counter literal markup",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "<%#Variable.Max%>"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "41f60327-026d-4f5b-9bee-98d062ba0d91",
+          "name": "number-loop-15 counter preexisting one",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterOne"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop incremented: CounterOne set to 1 (of 2)"
+          ]
+        },
+        {
+          "id": "709d3c4f-36d1-46ac-8a9f-1ccf2bb95545",
+          "name": "Initialize number-loop values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Max"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterExact"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterTypedQualified"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterTypedNumeric"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterStringBare"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterStringQualified"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterStringNumeric"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterTypedMerge"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterXmlLimit"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterXmlPrefix"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterDouble"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Eé"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "é"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterSoft"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterOne"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "1"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Updated",
+          "messages": []
+        },
+        {
+          "id": "aa1ae781-b851-46d8-a95e-efdb86f8b619",
+          "name": "number-loop-0 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterExact\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "9012b034-2246-48e8-8844-f43f08fb90a4",
+          "name": "number-loop-1 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterTypedQualified\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "f45bfb56-6b34-4162-867f-2d707c33702e",
+          "name": "number-loop-2 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterTypedNumeric\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "3e6f4a31-4418-4604-b0a0-035dfb49f514",
+          "name": "number-loop-3 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterStringBare\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "294f8430-9849-4966-a444-cd90707f44f7",
+          "name": "number-loop-4 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterStringQualified\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "2fb31cb9-d7a5-4b39-bb2d-fe66b6dd96fb",
+          "name": "number-loop-5 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterStringNumeric\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "5d0d7d49-a4e8-491e-815b-e7beb988fe54",
+          "name": "number-loop-6 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterTypedMerge\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "5c54be2a-d079-4c9c-bb6b-443e344a617f",
+          "name": "number-loop-7 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterXmlLimit\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "40c0a2ea-09c4-4c8d-8214-0a3054221345",
+          "name": "number-loop-8 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterXmlPrefix\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "17cd9028-aa74-4243-b6d0-41547113e883",
+          "name": "number-loop-9 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterDouble\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "4e27c7ac-7cd2-4f04-adb7-109f8802cdda",
+          "name": "number-loop-10 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Variable.CounterFull\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "9902ab88-8fdf-4a72-85c4-246b70f53420",
+          "name": "number-loop-11 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"Eé\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "d9f2ed78-1091-4cd5-ac30-ae269aed7064",
+          "name": "number-loop-12 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"é\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "3ef4d293-edc7-445c-aa22-2d13186425ff",
+          "name": "number-loop-13 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterSoft\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "5897785d-5ed2-4e14-b53c-ab964dffcd70",
+          "name": "number-loop-14 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"<%#Variable.Max%>\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "1bd7d94f-f265-4f77-abc0-3c984240566c",
+          "name": "number-loop-15 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterOne\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:2 | MAX:2"
+          ]
+        },
+        {
+          "id": "5bbb8161-7f44-4225-899e-cf89a95493f5",
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "output": "",
+          "messages": []
+        }
+      ]
+    },
+    {
+      "revision": "1.26",
+      "instanceUid": "ccc4bdf7-e3d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "Max",
+            "displayName": "Max",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "2",
+            "displayName": "2",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterString",
+            "displayName": "CounterString",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterNumber",
+            "displayName": "CounterNumber",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterDate",
+            "displayName": "CounterDate",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterUser",
+            "displayName": "CounterUser",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterXml",
+            "displayName": "CounterXml",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterIterator",
+            "displayName": "CounterIterator",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterIdList",
+            "displayName": "CounterIdList",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterContent",
+            "displayName": "CounterContent",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterSystem",
+            "displayName": "CounterSystem",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "DirectString",
+            "displayName": "DirectString",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "DirectNumber",
+            "displayName": "DirectNumber",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "E&#233;",
+            "displayName": "E&#233;",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterXmlBare",
+            "displayName": "CounterXmlBare",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterUserLimit",
+            "displayName": "CounterUserLimit",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterContentLimit",
+            "displayName": "CounterContentLimit",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Number",
+          "value": {
+            "name": "CounterNumberLimit",
+            "displayName": "CounterNumberLimit",
+            "description": "",
+            "displayType": "Number",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        }
+      ],
+      "executedConfigurationVerification": {
+        "comparedFields": 56,
+        "mismatches": 0
+      },
+      "expressionsCompiled": 17,
+      "observedVariableSnapshots": [
+        {
+          "name": "2",
+          "type": "Number",
+          "value": "1"
+        },
+        {
+          "name": "E&#233;",
+          "type": "Number",
+          "value": "1"
+        }
+      ],
+      "steps": [
+        {
+          "id": "ed09b163-e014-4e95-ac89-e83ed744e440",
+          "name": "number-loop-0 computed counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "<%#Variable.Max%>"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: 2 set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "ee38e862-8418-4bf7-8832-3e267459bb61",
+          "name": "number-loop-1 String counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "CounterString"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterString set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "340a9dbb-aa68-4149-8d55-28c6ea588318",
+          "name": "number-loop-2 Number counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterNumber"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterNumber set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "9b7d2e0f-313d-4dbc-b5a4-a75718242598",
+          "name": "number-loop-3 Date counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Date",
+                "value": "CounterDate"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterDate set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "992d5f73-8582-419b-90ef-ab603e9a6792",
+          "name": "number-loop-4 User counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "User",
+                "value": "CounterUser"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterUser set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "ade1e24f-7524-42c9-991f-de8e6703f5d0",
+          "name": "number-loop-5 Xml counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "CounterXml"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterXml set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "5a1d83da-5519-416a-b27d-55549cfb14eb",
+          "name": "number-loop-6 Iterator counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Iterator",
+                "value": "CounterIterator"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterIterator set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "fc1c1b85-4699-4eac-ae2e-9275bc960e7e",
+          "name": "number-loop-7 IdList counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "IdList",
+                "value": "CounterIdList"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterIdList set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "a936f046-0d94-489b-9519-89b34207365e",
+          "name": "number-loop-8 Content counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Content",
+                "value": "CounterContent"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "98392c39-bd46-44d5-8d6e-4ae823e53f2c",
+          "name": "number-loop-9 System counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "CounterSystem"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "0e72a56d-d993-4b51-9492-08b295de0c5c",
+          "name": "number-loop-10 direct string counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "String",
+              "value": "DirectString"
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: DirectString set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "d8e61ba9-f271-4a56-b8f5-26ef181727de",
+          "name": "number-loop-11 direct number counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Number",
+              "value": "DirectNumber"
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: DirectNumber set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "ca301233-83a2-4946-b408-b04a182d4953",
+          "name": "number-loop-12 entity literal counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "E&amp;#233;"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: Eé set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "03834b8b-69f9-418d-ae80-4081cea8230f",
+          "name": "number-loop-13 raw entity counter",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "E&#233;"
+              }
+            },
+            "loopMax": {
+              "type": "String",
+              "value": "2"
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "7d48f44e-7c4a-4e63-ab22-0b71ac1969bd",
+          "name": "number-loop-14 typed xml bare limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterXmlBare"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Max"
+              }
+            }
+          },
+          "output": "Failure",
+          "messages": [],
+          "failedWithException": true,
+          "loopHistory": []
+        },
+        {
+          "id": "722ee72c-daa6-4878-ac5d-83caddf43c1c",
+          "name": "number-loop-15 typed user limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterUserLimit"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "User",
+                "value": "Variable.Max"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterUserLimit set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "93df8680-310a-47dc-bfd8-b737cdd05779",
+          "name": "number-loop-16 typed content limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterContentLimit"
+              }
+            },
+            "loopMax": {
+              "type": "Variable",
+              "value": {
+                "type": "Content",
+                "value": "Variable.Max"
+              }
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterContentLimit set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "9ec1e3f6-ad4d-4df8-a2fd-11dec65ca6af",
+          "name": "number-loop-17 direct number limit",
+          "activityName": "ForLoopActivity",
+          "status": "completed",
+          "input": {
+            "loopVariable": {
+              "type": "Variable",
+              "value": {
+                "type": "Number",
+                "value": "CounterNumberLimit"
+              }
+            },
+            "loopMax": {
+              "type": "Number",
+              "value": "Variable.Max"
+            }
+          },
+          "output": "Step",
+          "messages": [],
+          "loopHistory": [
+            "For-Next loop initialized: CounterNumberLimit set to 0 (of 2)"
+          ]
+        },
+        {
+          "id": "709d3c4f-36d1-46ac-8a9f-1ccf2bb95545",
+          "name": "Initialize number-loop values",
+          "activityName": "UpdateVariableActivity",
+          "status": "completed",
+          "input": {
+            "variableUpdates": {
+              "type": "VariableUpdate",
+              "value": [
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "Max"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "2"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "2"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterString"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterNumber"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterDate"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterUser"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterXml"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterIterator"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterIdList"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterContent"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterSystem"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "DirectString"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "DirectNumber"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "E&#233;"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterXmlBare"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterUserLimit"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterContentLimit"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                },
+                {
+                  "variableToConfigure": {
+                    "type": "Variable",
+                    "value": {
+                      "type": "Number",
+                      "value": "CounterNumberLimit"
+                    }
+                  },
+                  "variableValue": {
+                    "type": "String",
+                    "value": "0"
+                  }
+                }
+              ]
+            }
+          },
+          "output": "Updated",
+          "messages": []
+        },
+        {
+          "id": "b9627dac-46ab-40f5-bf7b-549780b4066a",
+          "name": "number-loop-0 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"2\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "01ea7345-1cfa-4fb3-b358-c18202135b2f",
+          "name": "number-loop-1 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterString\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "df899390-db0d-419c-9e95-af7d4c3d237b",
+          "name": "number-loop-2 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterNumber\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "76058a16-0259-4a86-8f7c-281982c1ae5c",
+          "name": "number-loop-3 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterDate\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "26812d0c-4a72-46c9-b332-e2d3868da8b2",
+          "name": "number-loop-4 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterUser\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "2ad0614d-f586-444a-885a-0a942b7905ba",
+          "name": "number-loop-5 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterXml\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "712238fe-30a7-47e2-8438-0d76cdcc9dde",
+          "name": "number-loop-6 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterIterator\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "a0aad503-d7e5-441a-a157-7b2afb43cef4",
+          "name": "number-loop-7 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterIdList\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "564b4f8e-70cc-4c38-89f9-f370485c9f5a",
+          "name": "number-loop-8 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterContent\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "a1ec885d-0130-4017-84f5-70d9533a5eb3",
+          "name": "number-loop-9 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterSystem\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "04a3fcb8-86c2-465e-ba9c-80784be068fd",
+          "name": "number-loop-10 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"DirectString\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "155549b9-6e3c-4a15-99c1-4fdf1d939c74",
+          "name": "number-loop-11 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"DirectNumber\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "1275723e-bee1-4fd7-a721-bfe3aed4ffe8",
+          "name": "number-loop-12 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"E&#233;\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "f5ea5d1e-32f6-4b0c-908e-fd7ab2f7f763",
+          "name": "number-loop-13 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"E&#233;\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "7cff15eb-b45e-4bc1-8946-14da4219409c",
+          "name": "number-loop-14 failure",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterXmlBare\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:0 | MAX:2"
+          ]
+        },
+        {
+          "id": "ea168b61-6a1c-49a9-9b5c-375c1ee0d1d8",
+          "name": "number-loop-15 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterUserLimit\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "09807307-cd0e-4def-a6d6-8bff36fe4a48",
+          "name": "number-loop-16 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterContentLimit\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "7c3e34bd-59bb-410a-a334-56ecd224dbd0",
+          "name": "number-loop-17 step",
+          "activityName": "LogActivity",
+          "status": "completed",
+          "input": {
+            "message": {
+              "type": "Expression",
+              "value": {
+                "code": "return \"COUNTER:\"+_context.Variables[\"CounterNumberLimit\"].Value+\" | MAX:\"+_context.Variables[\"Max\"].Value;",
+                "additionalCode": ""
+              }
+            }
+          },
+          "output": "",
+          "messages": [
+            "COUNTER:1 | MAX:2"
+          ]
+        },
+        {
+          "id": "5bbb8161-7f44-4225-899e-cf89a95493f5",
+          "name": "Finish synthetic verification",
+          "activityName": "EndActivity",
+          "status": "completed",
+          "input": {},
+          "output": "",
+          "messages": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5238 @@
+{
+  "format": "dsdebug.clm-iterator-runtime-observations",
+  "version": 1,
+  "clmVersion": "26.7.0.2148",
+  "verifiedAt": "2026-10-27T08:22:19.784Z",
+  "provenance": "Authenticated CLM execution of synthetic iterator workflows in DSDebug Parity Reference Paths. Only Start, Update Variable, For-Each Loop, Log, and End activities; notifications disabled. Each loop selects its first item and continues to the next independent probe without a back edge. Step, Loop End, and Failure routes are separately recorded. Error reference identifiers are omitted. No runtime write-through or later-iteration behavior is inferred from these probes.",
+  "runs": [
+    {
+      "revision": "1.17",
+      "instanceUid": "6668bce8-dad1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "auxiliaryLogs": [],
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "é",
+            "displayName": "é",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Straße",
+            "displayName": "Straße",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "WidthＡ",
+            "displayName": "WidthＡ",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item0",
+            "displayName": "Item0",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item1",
+            "displayName": "Item1",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "PAYLOAD.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item2",
+            "displayName": "Item2",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload­.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item3",
+            "displayName": "Item3",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "é.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item4",
+            "displayName": "Item4",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "STRAẞE.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item5",
+            "displayName": "Item5",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item6",
+            "displayName": "Item6",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item7",
+            "displayName": "Item7",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item8",
+            "displayName": "Item8",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "WidthA.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item9",
+            "displayName": "Item9",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "XmlVariables.Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item10",
+            "displayName": "Item10",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Variable.Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item11",
+            "displayName": "Item11",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload./Root/Row"
+          }
+        }
+      ],
+      "initialization": {
+        "type": "VariableUpdate",
+        "value": [
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row Id=\"R1\"><Value>SOURCE_0_FIRST</Value></Row><Row Id=\"R2\"><Value>SOURCE_0_SECOND</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "é"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row Id=\"R1\"><Value>SOURCE_1_FIRST</Value></Row><Row Id=\"R2\"><Value>SOURCE_1_SECOND</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Straße"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row Id=\"R1\"><Value>SOURCE_2_FIRST</Value></Row><Row Id=\"R2\"><Value>SOURCE_2_SECOND</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "WidthＡ"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row Id=\"R1\"><Value>SOURCE_3_FIRST</Value></Row><Row Id=\"R2\"><Value>SOURCE_3_SECOND</Value></Row></Root>"
+            }
+          }
+        ]
+      },
+      "executedConfigurationVerification": {
+        "comparedFields": 38,
+        "mismatches": 0
+      },
+      "cases": [
+        {
+          "id": "iterator-0",
+          "name": "baseline",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item0"
+            }
+          },
+          "iterator": "Item0",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item0",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_0_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-1",
+          "name": "source casing",
+          "path": "PAYLOAD.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item1"
+            }
+          },
+          "iterator": "Item1",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item1",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_0_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-2",
+          "name": "source soft hyphen",
+          "path": "Payload­.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item2"
+            }
+          },
+          "iterator": "Item2",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item2",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_0_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-3",
+          "name": "source decomposed accent",
+          "path": "é.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item3"
+            }
+          },
+          "iterator": "Item3",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item3",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_1_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-4",
+          "name": "source sharp S",
+          "path": "STRAẞE.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item4"
+            }
+          },
+          "iterator": "Item4",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item4",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_2_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-5",
+          "name": "iterator casing",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "ITEM5"
+            }
+          },
+          "iterator": "Item5",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item5",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_0_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-6",
+          "name": "iterator soft hyphen",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item6­"
+            }
+          },
+          "iterator": "Item6",
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item6",
+          "messages": [
+            "ITERATOR:<Row Id=\"R1\"><Value>SOURCE_0_FIRST</Value></Row>"
+          ]
+        },
+        {
+          "id": "iterator-7",
+          "name": "XML child casing",
+          "path": "Payload.root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item7"
+            }
+          },
+          "iterator": "Item7",
+          "status": "completed",
+          "output": "Loop End",
+          "selectionHistoryName": null,
+          "messages": [
+            "LOOP END"
+          ]
+        },
+        {
+          "id": "iterator-8",
+          "name": "source width distinct",
+          "path": "WidthA.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item8"
+            }
+          },
+          "iterator": "Item8",
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "iterator-9",
+          "name": "qualified XML source",
+          "path": "XmlVariables.Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item9"
+            }
+          },
+          "iterator": "Item9",
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "iterator-10",
+          "name": "qualified scalar source",
+          "path": "Variable.Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item10"
+            }
+          },
+          "iterator": "Item10",
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "iterator-11",
+          "name": "slash child path",
+          "path": "Payload./Root/Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item11"
+            }
+          },
+          "iterator": "Item11",
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.18",
+      "instanceUid": "ebe057af-dbd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "auxiliaryLogs": [],
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Alt",
+            "displayName": "Alt",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root",
+            "displayName": "Payload.Root",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables",
+            "displayName": "XmlVariables",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable",
+            "displayName": "Variable",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "System",
+            "displayName": "System",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item",
+            "displayName": "Item",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Base",
+            "displayName": "Base",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixXml",
+            "displayName": "PrefixXml",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "XmlVariables.Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixVariable",
+            "displayName": "PrefixVariable",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Variable.Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixSystem",
+            "displayName": "PrefixSystem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "System.Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "DottedSource",
+            "displayName": "DottedSource",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item.WithDot",
+            "displayName": "Item.WithDot",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "ItemString",
+            "displayName": "ItemString",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "ItemXml",
+            "displayName": "ItemXml",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Prefixed",
+            "displayName": "Prefixed",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Unused",
+            "displayName": "Unused",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Nested",
+            "displayName": "Nested",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Base.Row.Value"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "NestedCase",
+            "displayName": "NestedCase",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "BASE.Row.Value"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "NestedShort",
+            "displayName": "NestedShort",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Base.Value"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Ié",
+            "displayName": "Ié",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "StraßeItem",
+            "displayName": "StraßeItem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "WidthＡItem",
+            "displayName": "WidthＡItem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        }
+      ],
+      "initialization": {
+        "type": "VariableUpdate",
+        "value": [
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>BASE_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Alt"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload.Root"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>DOTTED_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_XML_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Variable"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_VARIABLE_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "System"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_SYSTEM_PREFIX</Value></Row></Root></Payload>"
+            }
+          }
+        ]
+      },
+      "executedConfigurationVerification": {
+        "comparedFields": 50,
+        "mismatches": 0
+      },
+      "cases": [
+        {
+          "id": "binding-0",
+          "name": "active base",
+          "iterator": "Base",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Base"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Base",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-1",
+          "name": "local XmlVariables prefix",
+          "iterator": "PrefixXml",
+          "path": "XmlVariables.Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "PrefixXml"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "PrefixXml",
+          "messages": [
+            "ITERATOR:<Row><Value>LOCAL_XML_PREFIX</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-2",
+          "name": "local Variable prefix",
+          "iterator": "PrefixVariable",
+          "path": "Variable.Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "PrefixVariable"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "PrefixVariable",
+          "messages": [
+            "ITERATOR:<Row><Value>LOCAL_VARIABLE_PREFIX</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-3",
+          "name": "local System prefix",
+          "iterator": "PrefixSystem",
+          "path": "System.Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "PrefixSystem"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "PrefixSystem",
+          "messages": [
+            "ITERATOR:<Row><Value>LOCAL_SYSTEM_PREFIX</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-4",
+          "name": "dotted source declaration",
+          "iterator": "DottedSource",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "DottedSource"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "DottedSource",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-5",
+          "name": "dotted iterator declaration",
+          "iterator": "Item.WithDot",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Item.WithDot"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item.WithDot",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-6",
+          "name": "String picker type",
+          "iterator": "ItemString",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "ItemString"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "ItemString",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-7",
+          "name": "Xml picker type",
+          "iterator": "ItemXml",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "ItemXml"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "ItemXml",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-8",
+          "name": "qualified picker",
+          "iterator": "Prefixed",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "XmlVariables.Prefixed"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "binding-9",
+          "name": "picker child path",
+          "iterator": "Unused",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Base.Row"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "binding-10",
+          "name": "nested root path",
+          "iterator": "Nested",
+          "path": "Base.Row.Value",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Nested"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Nested",
+          "messages": [
+            "ITERATOR:<Value>DOTTED_SOURCE</Value>"
+          ]
+        },
+        {
+          "id": "binding-11",
+          "name": "nested source casing",
+          "iterator": "NestedCase",
+          "path": "BASE.Row.Value",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "NestedCase"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "NestedCase",
+          "messages": [
+            "ITERATOR:<Value>DOTTED_SOURCE</Value>"
+          ]
+        },
+        {
+          "id": "binding-12",
+          "name": "nested without root",
+          "iterator": "NestedShort",
+          "path": "Base.Value",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "NestedShort"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "NestedShort",
+          "messages": [
+            "ITERATOR:<Value>DOTTED_SOURCE</Value>"
+          ]
+        },
+        {
+          "id": "binding-13",
+          "name": "iterator decomposed accent",
+          "iterator": "Ié",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "Ié"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "I&#233;",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-14",
+          "name": "iterator sharp S",
+          "iterator": "StraßeItem",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "STRAẞEItem"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Stra&#223;eItem",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "binding-15",
+          "name": "iterator width distinct",
+          "iterator": "WidthＡItem",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "WidthAItem"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.19",
+      "instanceUid": "fd2a5b4c-dcd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "auxiliaryLogs": [
+        {
+          "name": "Set dotted collection entry",
+          "status": "completed",
+          "input": {
+            "type": "Expression",
+            "value": {
+              "code": "try { _context.XmlVariables[\"Payload.Root\"].ValueString = \"<Root><Row><Value>DIRECT_DOTTED_SOURCE</Value></Row></Root>\"; return \"BASE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | DOTTED:\"+_context.XmlVariables[\"Payload.Root\"].ValueString; } catch (System.Exception) { return \"SETUP_ERROR\"; }",
+              "additionalCode": ""
+            }
+          },
+          "messages": [],
+          "clmCompilation": {
+            "success": false,
+            "error": "Compilation failed: (8:2) } expected, (2:1) An object of a type convertible to 'object' is required"
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Alt",
+            "displayName": "Alt",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root",
+            "displayName": "Payload.Root",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables",
+            "displayName": "XmlVariables",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable",
+            "displayName": "Variable",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "System",
+            "displayName": "System",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item",
+            "displayName": "Item",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "SourceIdentity",
+            "displayName": "SourceIdentity",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypeNumber",
+            "displayName": "TypeNumber",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypeDate",
+            "displayName": "TypeDate",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypeUser",
+            "displayName": "TypeUser",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypeIdList",
+            "displayName": "TypeIdList",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypeContent",
+            "displayName": "TypeContent",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypeSystem",
+            "displayName": "TypeSystem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Direct",
+            "displayName": "Direct",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item.WithDot",
+            "displayName": "Item.WithDot",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        }
+      ],
+      "initialization": {
+        "type": "VariableUpdate",
+        "value": [
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>BASE_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Alt"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_XML_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Variable"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_VARIABLE_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "System"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_SYSTEM_PREFIX</Value></Row></Root></Payload>"
+            }
+          }
+        ]
+      },
+      "executedConfigurationVerification": {
+        "comparedFields": 30,
+        "mismatches": 0
+      },
+      "cases": [
+        {
+          "id": "types-0",
+          "name": "dotted source identity",
+          "iterator": "SourceIdentity",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "SourceIdentity"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "SourceIdentity",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "types-1",
+          "name": "Number picker type",
+          "iterator": "TypeNumber",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Number",
+              "value": "TYPENUMBER"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "TypeNumber",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "types-2",
+          "name": "Date picker type",
+          "iterator": "TypeDate",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Date",
+              "value": "TYPEDATE"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "TypeDate",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "types-3",
+          "name": "User picker type",
+          "iterator": "TypeUser",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "TYPEUSER"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "TypeUser",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "types-4",
+          "name": "IdList picker type",
+          "iterator": "TypeIdList",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "IdList",
+              "value": "TYPEIDLIST"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "TypeIdList",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "types-5",
+          "name": "Content picker type",
+          "iterator": "TypeContent",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Content",
+              "value": "TYPECONTENT"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "types-6",
+          "name": "System picker type",
+          "iterator": "TypeSystem",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "System",
+              "value": "TYPESYSTEM"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "types-7",
+          "name": "direct String field",
+          "iterator": "Direct",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "DIRECT"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Direct",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "types-8",
+          "name": "dotted key casing",
+          "iterator": "Item.WithDot",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "ITEM.WITHDOT"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item.WithDot",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row>"
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.20",
+      "instanceUid": "962eb6be-dcd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "auxiliaryLogs": [
+        {
+          "name": "Set dotted collection entry",
+          "status": "completed",
+          "input": {
+            "type": "Expression",
+            "value": {
+              "code": "string result; try { _context.XmlVariables[\"Payload.Root\"].ValueString = \"<Root><Row><Value>DIRECT_DOTTED_SOURCE</Value></Row></Root>\"; result = \"BASE:\"+_context.XmlVariables[\"Payload\"].ValueString+\" | DOTTED:\"+_context.XmlVariables[\"Payload.Root\"].ValueString; } catch (System.Exception) { result = \"SETUP_ERROR\"; } return result;",
+              "additionalCode": ""
+            }
+          },
+          "messages": [
+            "BASE:<Root><Row><Value>BASE_SOURCE</Value></Row></Root> | DOTTED:<Root><Row><Value>DIRECT_DOTTED_SOURCE</Value></Row></Root>"
+          ],
+          "clmCompilation": {
+            "success": true
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Alt",
+            "displayName": "Alt",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root",
+            "displayName": "Payload.Root",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables",
+            "displayName": "XmlVariables",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable",
+            "displayName": "Variable",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "System",
+            "displayName": "System",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item",
+            "displayName": "Item",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Full",
+            "displayName": "Full",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "SourceIdentity",
+            "displayName": "SourceIdentity",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Item.WithDot",
+            "displayName": "Item.WithDot",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.Full",
+            "displayName": "XmlVariables.Full",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Variable.Full",
+            "displayName": "Variable.Full",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        }
+      ],
+      "initialization": {
+        "type": "VariableUpdate",
+        "value": [
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>BASE_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Alt"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_XML_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Variable"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_VARIABLE_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "System"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_SYSTEM_PREFIX</Value></Row></Root></Payload>"
+            }
+          }
+        ]
+      },
+      "executedConfigurationVerification": {
+        "comparedFields": 15,
+        "mismatches": 0
+      },
+      "cases": [
+        {
+          "id": "direct-0",
+          "name": "dotted source identity",
+          "iterator": "SourceIdentity",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "SourceIdentity"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "SourceIdentity",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "direct-1",
+          "name": "direct dotted key",
+          "iterator": "Item.WithDot",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "ITEM.WITHDOT"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Item.WithDot",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "direct-2",
+          "name": "direct qualified-looking key",
+          "iterator": "XmlVariables.Full",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "XmlVariables.Full"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Full",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "direct-3",
+          "name": "direct Variable-looking key",
+          "iterator": "Variable.Full",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "Variable.Full"
+          },
+          "status": "completed",
+          "output": "Loop End",
+          "selectionHistoryName": null,
+          "messages": [
+            "LOOP END"
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.21",
+      "instanceUid": "c879943c-ddd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "auxiliaryLogs": [],
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Alt",
+            "displayName": "Alt",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root",
+            "displayName": "Payload.Root",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables",
+            "displayName": "XmlVariables",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable",
+            "displayName": "Variable",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "System",
+            "displayName": "System",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XMLVARIABLES.DirectUpper",
+            "displayName": "XMLVARIABLES.DirectUpper",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "variable.DirectLower",
+            "displayName": "variable.DirectLower",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "System.DirectSystem",
+            "displayName": "System.DirectSystem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Q&#233;",
+            "displayName": "Q&#233;",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypedString",
+            "displayName": "TypedString",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "TypedXml",
+            "displayName": "TypedXml",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "LoopName",
+            "displayName": "LoopName",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "DirectUpper",
+            "displayName": "DirectUpper",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "DirectLower",
+            "displayName": "DirectLower",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "DirectSystem",
+            "displayName": "DirectSystem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Ié",
+            "displayName": "Ié",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Qé",
+            "displayName": "Qé",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "I&#233;",
+            "displayName": "I&#233;",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.TypedString",
+            "displayName": "XmlVariables.TypedString",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.TypedXml",
+            "displayName": "XmlVariables.TypedXml",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "MergeItem",
+            "displayName": "MergeItem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        }
+      ],
+      "initialization": {
+        "type": "VariableUpdate",
+        "value": [
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>BASE_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Alt"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_XML_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Variable"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_VARIABLE_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "System"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_SYSTEM_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "LoopName"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "MergeItem"
+            }
+          }
+        ]
+      },
+      "executedConfigurationVerification": {
+        "comparedFields": 29,
+        "mismatches": 0
+      },
+      "cases": [
+        {
+          "id": "format-0",
+          "name": "direct uppercase XML prefix",
+          "iterator": "DirectUpper",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "XMLVARIABLES.DirectUpper"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "DirectUpper",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "format-1",
+          "name": "direct lowercase Variable prefix",
+          "iterator": "DirectLower",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "variable.DirectLower"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "DirectLower",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "format-2",
+          "name": "direct System prefix",
+          "iterator": "DirectSystem",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "System.DirectSystem"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "System.DirectSystem",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "format-3",
+          "name": "direct unqualified entity",
+          "iterator": "Ié",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "I&#233;"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "I&#233;",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "format-4",
+          "name": "direct qualified entity",
+          "iterator": "Qé",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "XmlVariables.Q&#233;"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Q&#233;",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "format-5",
+          "name": "typed iterator literal entity",
+          "iterator": "I&#233;",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "I&#233;"
+            }
+          },
+          "status": "completed",
+          "output": "Loop End",
+          "selectionHistoryName": null,
+          "messages": [
+            "LOOP END"
+          ]
+        },
+        {
+          "id": "format-6",
+          "name": "typed String qualified name",
+          "iterator": "XmlVariables.TypedString",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "String",
+              "value": "XmlVariables.TypedString"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "TypedString",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "format-7",
+          "name": "typed Xml qualified name",
+          "iterator": "XmlVariables.TypedXml",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "XmlVariables.TypedXml"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "XmlVariables.TypedXml",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "format-8",
+          "name": "direct merge tag",
+          "iterator": "MergeItem",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "<%#Variable.LoopName%>"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "MergeItem",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "1.22",
+      "instanceUid": "ca97ca0f-ded1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "auxiliaryLogs": [],
+      "observedVariableSnapshots": [
+        {
+          "name": "Double",
+          "type": "Xml",
+          "nodes": [
+            {
+              "nodes": [
+                {
+                  "value": "BASE_SOURCE",
+                  "name": "Value",
+                  "type": "element"
+                }
+              ],
+              "name": "Row",
+              "type": "element"
+            }
+          ]
+        },
+        {
+          "name": "E&#233;",
+          "type": "Xml",
+          "nodes": [
+            {
+              "nodes": [
+                {
+                  "value": "DOTTED_ITERATOR_SOURCE",
+                  "name": "Value",
+                  "type": "element"
+                }
+              ],
+              "name": "Row",
+              "type": "element"
+            }
+          ]
+        },
+        {
+          "name": "Eé",
+          "type": "Xml"
+        },
+        {
+          "name": "PrefixIterator",
+          "type": "Xml",
+          "nodes": [
+            {
+              "nodes": [
+                {
+                  "value": "DOTTED_ITERATOR_SOURCE",
+                  "name": "Value",
+                  "type": "element"
+                }
+              ],
+              "name": "Row",
+              "type": "element"
+            }
+          ]
+        },
+        {
+          "name": "XmlVariables.Double",
+          "type": "Xml"
+        },
+        {
+          "name": "XmlVariables.PrefixIterator",
+          "type": "Xml"
+        }
+      ],
+      "declarations": [
+        {
+          "type": "User",
+          "value": {
+            "name": "SubmittedBy",
+            "displayName": "Submitted By",
+            "description": "",
+            "displayType": "Actor",
+            "schema": {
+              "name": "UserAccount",
+              "nodes": [
+                {
+                  "name": "Name",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "74e4b7e6-1573-4de4-a84e-25fe2fee0c1c"
+                },
+                {
+                  "name": "CreatedDate",
+                  "dataType": "dateTime",
+                  "type": "element",
+                  "guid": "4388e1ac-e9ad-4575-bd9c-03cc53267170"
+                },
+                {
+                  "name": "Email",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "84c43ce7-7893-4ed5-95fd-ed29c6e0246a"
+                },
+                {
+                  "name": "FirstName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "04380d4b-15a3-4889-8089-1dabbbb38921"
+                },
+                {
+                  "name": "LastName",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "d0fe880b-663c-4c1a-bf52-f43572e068a0"
+                },
+                {
+                  "name": "ManagerUid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "147d3c5d-e79a-4e8f-82f9-05c03d9f9859"
+                },
+                {
+                  "name": "Role",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "fe54f91d-a793-482a-bd4a-b43170070cab"
+                },
+                {
+                  "name": "Uid",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "a2ffd5b7-f65e-43dc-ac0f-3212ed45505a"
+                },
+                {
+                  "name": "Language",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "f9317bd4-f8e9-4e49-8dd0-4540400e8469"
+                },
+                {
+                  "name": "Region",
+                  "dataType": "string",
+                  "type": "element",
+                  "guid": "8246ece9-3274-47cf-a498-3a7f2f609cb4"
+                }
+              ]
+            },
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Date",
+            "displayName": "Current Date",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Time",
+            "displayName": "Current Time",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "Link",
+            "displayName": "Current Step Link",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "System",
+          "value": {
+            "name": "LastAbortEmail",
+            "displayName": "Last Abort Email",
+            "description": "",
+            "displayType": "System",
+            "schema": {},
+            "sortable": false,
+            "editable": false,
+            "editableValue": false,
+            "deletable": false,
+            "draggable": true,
+            "preDefined": true,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload",
+            "displayName": "Payload",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Alt",
+            "displayName": "Alt",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Payload.Root",
+            "displayName": "Payload.Root",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "XmlVariables",
+            "displayName": "XmlVariables",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "Variable",
+            "displayName": "Variable",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Xml",
+          "value": {
+            "name": "System",
+            "displayName": "System",
+            "description": "",
+            "displayType": "CustomXml",
+            "schema": {
+              "nodes": [
+                {
+                  "name": "root",
+                  "type": "element",
+                  "dataType": "string",
+                  "isRoot": true
+                }
+              ]
+            },
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isContent": false,
+            "isLocal": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixIterator",
+            "displayName": "PrefixIterator",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixNumber",
+            "displayName": "PrefixNumber",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixDate",
+            "displayName": "PrefixDate",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixUser",
+            "displayName": "PrefixUser",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "PrefixIdList",
+            "displayName": "PrefixIdList",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Double",
+            "displayName": "Double",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Eé",
+            "displayName": "Eé",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "T&#233;",
+            "displayName": "T&#233;",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "U&#233;",
+            "displayName": "U&#233;",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "String",
+          "value": {
+            "name": "LoopName",
+            "displayName": "LoopName",
+            "description": "",
+            "displayType": "Text",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "SourceEntity",
+            "displayName": "SourceEntity",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "P&#97;yload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "ChildEntity",
+            "displayName": "ChildEntity",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.R&#111;w"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "SourceSoft",
+            "displayName": "SourceSoft",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload&#xAD;.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.PrefixIterator",
+            "displayName": "XmlVariables.PrefixIterator",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.PrefixNumber",
+            "displayName": "XmlVariables.PrefixNumber",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.PrefixDate",
+            "displayName": "XmlVariables.PrefixDate",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.PrefixUser",
+            "displayName": "XmlVariables.PrefixUser",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.PrefixIdList",
+            "displayName": "XmlVariables.PrefixIdList",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "XmlVariables.Double",
+            "displayName": "XmlVariables.Double",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "E&#233;",
+            "displayName": "E&#233;",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Alt.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Té",
+            "displayName": "Té",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "Ué",
+            "displayName": "Ué",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        },
+        {
+          "type": "Iterator",
+          "value": {
+            "name": "MergeItem",
+            "displayName": "MergeItem",
+            "description": "",
+            "displayType": "Iterator",
+            "schema": {},
+            "sortable": true,
+            "editable": true,
+            "editableValue": true,
+            "deletable": true,
+            "draggable": true,
+            "preDefined": false,
+            "isSecret": false,
+            "isLocal": false,
+            "path": "Payload.Root.Row"
+          }
+        }
+      ],
+      "initialization": {
+        "type": "VariableUpdate",
+        "value": [
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>BASE_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Alt"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Root><Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row></Root>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_XML_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Variable"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_VARIABLE_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "System"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "<Payload><Root><Row><Value>LOCAL_SYSTEM_PREFIX</Value></Row></Root></Payload>"
+            }
+          },
+          {
+            "variableToConfigure": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "LoopName"
+              }
+            },
+            "variableValue": {
+              "type": "String",
+              "value": "MergeItem"
+            }
+          }
+        ]
+      },
+      "executedConfigurationVerification": {
+        "comparedFields": 41,
+        "mismatches": 0
+      },
+      "cases": [
+        {
+          "id": "encoding-0",
+          "name": "entity source root",
+          "iterator": "SourceEntity",
+          "path": "P&#97;yload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "SourceEntity"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "encoding-1",
+          "name": "entity XML child",
+          "iterator": "ChildEntity",
+          "path": "Payload.Root.R&#111;w",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "ChildEntity"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "encoding-2",
+          "name": "entity source soft hyphen",
+          "iterator": "SourceSoft",
+          "path": "Payload&#xAD;.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "SourceSoft"
+            }
+          },
+          "status": "completed",
+          "output": "Failure",
+          "selectionHistoryName": null,
+          "messages": [
+            "FAILURE"
+          ]
+        },
+        {
+          "id": "encoding-3",
+          "name": "Iterator qualified name",
+          "iterator": "XmlVariables.PrefixIterator",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "XmlVariables.PrefixIterator"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "XmlVariables.PrefixIterator",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "encoding-4",
+          "name": "Number qualified name",
+          "iterator": "XmlVariables.PrefixNumber",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Number",
+              "value": "XmlVariables.PrefixNumber"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "PrefixNumber",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "encoding-5",
+          "name": "Date qualified name",
+          "iterator": "XmlVariables.PrefixDate",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Date",
+              "value": "XmlVariables.PrefixDate"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "PrefixDate",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "encoding-6",
+          "name": "User qualified name",
+          "iterator": "XmlVariables.PrefixUser",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "User",
+              "value": "XmlVariables.PrefixUser"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "PrefixUser",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "encoding-7",
+          "name": "IdList qualified name",
+          "iterator": "XmlVariables.PrefixIdList",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "IdList",
+              "value": "XmlVariables.PrefixIdList"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "XmlVariables.PrefixIdList",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "encoding-8",
+          "name": "direct double prefix",
+          "iterator": "XmlVariables.Double",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "Variable.XmlVariables.Double"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "Double",
+          "messages": [
+            "ITERATOR:<empty />"
+          ]
+        },
+        {
+          "id": "encoding-9",
+          "name": "direct double entity",
+          "iterator": "E&#233;",
+          "path": "Alt.Root.Row",
+          "selection": {
+            "type": "String",
+            "value": "E&amp;#233;"
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "E&#233;",
+          "messages": [
+            "ITERATOR:<Row><Value>DOTTED_ITERATOR_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "encoding-10",
+          "name": "typed Iterator entity",
+          "iterator": "Té",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "T&#233;"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "T&#233;",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "encoding-11",
+          "name": "typed Xml entity",
+          "iterator": "Ué",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Xml",
+              "value": "U&#233;"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "U&#233;",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        },
+        {
+          "id": "encoding-12",
+          "name": "typed Iterator merge",
+          "iterator": "MergeItem",
+          "path": "Payload.Root.Row",
+          "selection": {
+            "type": "Variable",
+            "value": {
+              "type": "Iterator",
+              "value": "<%#Variable.LoopName%>"
+            }
+          },
+          "status": "completed",
+          "output": "Step",
+          "selectionHistoryName": "MergeItem",
+          "messages": [
+            "ITERATOR:<Row><Value>BASE_SOURCE</Value></Row>"
+          ]
+        }
+      ]
+    }
+  ]
+}

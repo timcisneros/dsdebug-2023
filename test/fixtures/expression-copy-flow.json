@@ -1,0 +1,83 @@
+{
+  "format": "dsdebug.clm-expression-copy-flow-observations",
+  "version": 1,
+  "verifiedOn": "2026-10-20",
+  "verifiedAt": "2026-10-21T02:42:18.274Z",
+  "clmVersion": "26.7.0.2131",
+  "provenance": "Synthetic expressions submitted to workflowDataService.compileExpression in the authenticated CLM designer. All eight expressions compiled successfully and their local analyzer results matched the recorded expectations. Compilation verifies validity only; runtime persistence was not tested.",
+  "expressions": [
+    {
+      "name": "Copied struct auto-property",
+      "code": "var value = (Counter)_context.Variables[\"Payload\"].Value; value.Total++; return value;",
+      "additionalCode": "struct Counter { public int Total { get; set; } }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Nullable as copy",
+      "code": "var value = _context.Variables[\"Payload\"].Value as int?; object copy = value; return copy.ToString();",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Nullable cast copy",
+      "code": "var value = (int?)_context.Variables[\"Payload\"].Value; object copy = value; return copy.ToString();",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Scalar pattern copy",
+      "code": "var raw = _context.Variables[\"Payload\"].Value; if (raw is int value) return value.ToString(); return null;",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Conditional replaced struct member",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; value.Child = new System.Xml.XmlDocument(); Box? optional = value; var child = optional?.Child; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Direct replaced struct member",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; value.Child = new System.Xml.XmlDocument(); var child = value.Child; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Unrelated struct member update",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; var other = new Box(); other.Child = new System.Xml.XmlDocument(); var child = value.Child; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "child.InnerXml"
+      },
+      "clmAccepted": true
+    },
+    {
+      "name": "Unrelated struct member control",
+      "code": "var value = (Box)_context.Variables[\"Payload\"].Value; var child = value.Child; child.InnerXml = \"<Root/>\"; return null;",
+      "additionalCode": "struct Box { public System.Xml.XmlDocument Child; }",
+      "expected": {
+        "reads": 1,
+        "operation": "mutation",
+        "referenceText": "child.InnerXml"
+      },
+      "clmAccepted": true
+    }
+  ]
+}

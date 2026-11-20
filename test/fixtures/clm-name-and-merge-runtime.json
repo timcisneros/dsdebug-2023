@@ -1,0 +1,2233 @@
+{
+  "format": "dsdebug.clm-name-and-merge-observations",
+  "version": 1,
+  "verifiedAt": "2026-10-27T06:31:13.534260+00:00",
+  "clmVersion": "26.7.0.2148",
+  "provenance": "Synthetic Start → Update Variable → Log steps → Finish in DSDebug Parity Reference Paths. Notifications disabled; no documents, tasks or external calls. Failed steps and incomplete runs are recorded explicitly. Outputs are observed activity logs, decoded once for transport. No values from other workflows were read.",
+  "runs": [
+    {
+      "revision": "1.4",
+      "instanceUid": "edb3bd8c-c8d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "inputs": {
+        "mergeCases": [
+          {
+            "name": "plain",
+            "tag": "<%#Variable.uid%>",
+            "id": "merge-00"
+          },
+          {
+            "name": "named entities",
+            "tag": "&lt;%#Variable.uid%&gt;",
+            "id": "merge-01"
+          },
+          {
+            "name": "decimal entities",
+            "tag": "&#60;%#Variable.uid%&#62;",
+            "id": "merge-02"
+          },
+          {
+            "name": "padded decimal entities",
+            "tag": "&#060;%#Variable.uid%&#062;",
+            "id": "merge-03"
+          },
+          {
+            "name": "hex entities",
+            "tag": "&#x3c;%#Variable.uid%&#x3e;",
+            "id": "merge-04"
+          },
+          {
+            "name": "uppercase hex entities",
+            "tag": "&#X3C;%#Variable.uid%&#X3E;",
+            "id": "merge-05"
+          },
+          {
+            "name": "mixed opening entity",
+            "tag": "&lt;%#Variable.uid%>",
+            "id": "merge-06"
+          },
+          {
+            "name": "mixed closing entity",
+            "tag": "<%#Variable.uid%&gt;",
+            "id": "merge-07"
+          },
+          {
+            "name": "double entities",
+            "tag": "&amp;lt;%#Variable.uid%&amp;gt;",
+            "id": "merge-08"
+          },
+          {
+            "name": "encoded percent",
+            "tag": "&lt;&#37;#Variable.uid&#37;&gt;",
+            "id": "merge-09"
+          },
+          {
+            "name": "encoded hash",
+            "tag": "&lt;%&#35;Variable.uid%&gt;",
+            "id": "merge-10"
+          },
+          {
+            "name": "lowercase namespace",
+            "tag": "<%#variable.uid%>",
+            "id": "merge-11"
+          },
+          {
+            "name": "uppercase namespace",
+            "tag": "<%#VARIABLE.uid%>",
+            "id": "merge-12"
+          },
+          {
+            "name": "mixed namespace",
+            "tag": "<%#vArIaBlE.uid%>",
+            "id": "merge-13"
+          },
+          {
+            "name": "uppercase name",
+            "tag": "<%#Variable.UID%>",
+            "id": "merge-14"
+          },
+          {
+            "name": "mixed name",
+            "tag": "<%#Variable.Uid%>",
+            "id": "merge-15"
+          },
+          {
+            "name": "unqualified name",
+            "tag": "<%#uid%>",
+            "id": "merge-16"
+          },
+          {
+            "name": "leading and trailing spaces",
+            "tag": "<%# Variable.uid %>",
+            "id": "merge-17"
+          },
+          {
+            "name": "trailing space",
+            "tag": "<%#Variable.uid %>",
+            "id": "merge-18"
+          },
+          {
+            "name": "leading newline",
+            "tag": "<%#\nVariable.uid%>",
+            "id": "merge-19"
+          },
+          {
+            "name": "xml namespace",
+            "tag": "<%#XmlVariables.Payload.Root.Value%>",
+            "id": "merge-20"
+          },
+          {
+            "name": "lowercase xml namespace",
+            "tag": "<%#xmlvariables.Payload.Root.Value%>",
+            "id": "merge-21"
+          },
+          {
+            "name": "uppercase xml root",
+            "tag": "<%#XmlVariables.PAYLOAD.Root.Value%>",
+            "id": "merge-22"
+          },
+          {
+            "name": "lowercase xml element",
+            "tag": "<%#XmlVariables.Payload.Root.value%>",
+            "id": "merge-23"
+          },
+          {
+            "name": "wrong namespace for xml",
+            "tag": "<%#Variable.Payload.Root.Value%>",
+            "id": "merge-24"
+          },
+          {
+            "name": "system date",
+            "tag": "<%#System.Date%>",
+            "id": "merge-25"
+          },
+          {
+            "name": "lowercase system namespace",
+            "tag": "<%#system.Date%>",
+            "id": "merge-26"
+          },
+          {
+            "name": "lowercase system name",
+            "tag": "<%#System.date%>",
+            "id": "merge-27"
+          },
+          {
+            "name": "encoded name in raw tag",
+            "tag": "<%#Variable.&#233;%>",
+            "id": "merge-28"
+          },
+          {
+            "name": "encoded name in encoded tag",
+            "tag": "&lt;%#Variable.&#233;%&gt;",
+            "id": "merge-29"
+          },
+          {
+            "name": "encoded brackets",
+            "tag": "<%#Variable.A&#91;B&#93;%>",
+            "id": "merge-30"
+          },
+          {
+            "name": "caret builtin",
+            "tag": "<%#^InstanceTrackActivity%>",
+            "id": "merge-31"
+          },
+          {
+            "name": "prefixed caret builtin",
+            "tag": "<%#Variable.^InstanceTrackActivity%>",
+            "id": "merge-32"
+          },
+          {
+            "name": "plain surrounding markup",
+            "tag": "<b><%#Variable.uid%></b>",
+            "id": "merge-33"
+          },
+          {
+            "name": "encoded surrounding markup",
+            "tag": "&lt;b&gt;<%#Variable.uid%>&lt;/b&gt;",
+            "id": "merge-34"
+          }
+        ],
+        "lookupCases": [
+          {
+            "name": "getter lowercase name",
+            "expression": "GetVariableValue(\"uid\")",
+            "id": "lookup-0"
+          },
+          {
+            "name": "getter uppercase name",
+            "expression": "GetVariableValue(\"UID\")",
+            "id": "lookup-1"
+          },
+          {
+            "name": "getter mixed name",
+            "expression": "GetVariableValue(\"Uid\")",
+            "id": "lookup-2"
+          },
+          {
+            "name": "key lowercase name",
+            "expression": "_context.Variables[\"uid\"].Value",
+            "id": "lookup-3"
+          },
+          {
+            "name": "key uppercase name",
+            "expression": "_context.Variables[\"UID\"].Value",
+            "id": "lookup-4"
+          },
+          {
+            "name": "key mixed name",
+            "expression": "_context.Variables[\"Uid\"].Value",
+            "id": "lookup-5"
+          },
+          {
+            "name": "getter exact xml root",
+            "expression": "GetVariableValue(\"Payload.Root.Value\")",
+            "id": "lookup-6"
+          },
+          {
+            "name": "getter uppercase xml root",
+            "expression": "GetVariableValue(\"PAYLOAD.Root.Value\")",
+            "id": "lookup-7"
+          },
+          {
+            "name": "getter lowercase xml root",
+            "expression": "GetVariableValue(\"payload.Root.Value\")",
+            "id": "lookup-8"
+          },
+          {
+            "name": "getter lowercase xml element",
+            "expression": "GetVariableValue(\"Payload.Root.value\")",
+            "id": "lookup-9"
+          },
+          {
+            "name": "getter lowercase root element",
+            "expression": "GetVariableValue(\"Payload.root.Value\")",
+            "id": "lookup-10"
+          },
+          {
+            "name": "xml uppercase root key",
+            "expression": "_context.XmlVariables[\"PAYLOAD\"].ValueString",
+            "id": "lookup-11"
+          },
+          {
+            "name": "getter unqualified date",
+            "expression": "GetVariableValue(\"Date\")",
+            "id": "lookup-12"
+          },
+          {
+            "name": "getter unqualified lowercase date",
+            "expression": "GetVariableValue(\"date\")",
+            "id": "lookup-13"
+          },
+          {
+            "name": "getter system date",
+            "expression": "GetVariableValue(\"System.Date\")",
+            "id": "lookup-14"
+          },
+          {
+            "name": "getter lowercase system",
+            "expression": "GetVariableValue(\"system.Date\")",
+            "id": "lookup-15"
+          },
+          {
+            "name": "getter lowercase system date",
+            "expression": "GetVariableValue(\"System.date\")",
+            "id": "lookup-16"
+          },
+          {
+            "name": "getter caret builtin",
+            "expression": "GetVariableValue(\"^InstanceTrackActivity\")",
+            "id": "lookup-17"
+          },
+          {
+            "name": "key caret builtin",
+            "expression": "_context.Variables[\"^InstanceTrackActivity\"].Value",
+            "id": "lookup-18"
+          }
+        ],
+        "code": "var results = new System.Collections.Generic.List<string>();\ntry { object value = GetVariableValue(\"uid\"); results.Add(\"lookup-0:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-0:ERROR\"); }\ntry { object value = GetVariableValue(\"UID\"); results.Add(\"lookup-1:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-1:ERROR\"); }\ntry { object value = GetVariableValue(\"Uid\"); results.Add(\"lookup-2:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-2:ERROR\"); }\ntry { object value = _context.Variables[\"uid\"].Value; results.Add(\"lookup-3:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-3:ERROR\"); }\ntry { object value = _context.Variables[\"UID\"].Value; results.Add(\"lookup-4:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-4:ERROR\"); }\ntry { object value = _context.Variables[\"Uid\"].Value; results.Add(\"lookup-5:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-5:ERROR\"); }\ntry { object value = GetVariableValue(\"Payload.Root.Value\"); results.Add(\"lookup-6:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-6:ERROR\"); }\ntry { object value = GetVariableValue(\"PAYLOAD.Root.Value\"); results.Add(\"lookup-7:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-7:ERROR\"); }\ntry { object value = GetVariableValue(\"payload.Root.Value\"); results.Add(\"lookup-8:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-8:ERROR\"); }\ntry { object value = GetVariableValue(\"Payload.Root.value\"); results.Add(\"lookup-9:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-9:ERROR\"); }\ntry { object value = GetVariableValue(\"Payload.root.Value\"); results.Add(\"lookup-10:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-10:ERROR\"); }\ntry { object value = _context.XmlVariables[\"PAYLOAD\"].ValueString; results.Add(\"lookup-11:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-11:ERROR\"); }\ntry { object value = GetVariableValue(\"Date\"); results.Add(\"lookup-12:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-12:ERROR\"); }\ntry { object value = GetVariableValue(\"date\"); results.Add(\"lookup-13:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-13:ERROR\"); }\ntry { object value = GetVariableValue(\"System.Date\"); results.Add(\"lookup-14:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-14:ERROR\"); }\ntry { object value = GetVariableValue(\"system.Date\"); results.Add(\"lookup-15:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-15:ERROR\"); }\ntry { object value = GetVariableValue(\"System.date\"); results.Add(\"lookup-16:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-16:ERROR\"); }\ntry { object value = GetVariableValue(\"^InstanceTrackActivity\"); results.Add(\"lookup-17:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-17:ERROR\"); }\ntry { object value = _context.Variables[\"^InstanceTrackActivity\"].Value; results.Add(\"lookup-18:\" + (value == null ? \"NULL\" : \"TEXT:\"+value.ToString())); } catch (System.Exception) { results.Add(\"lookup-18:ERROR\"); }\nreturn string.Join(\" | \", results.ToArray());",
+        "compiled": {
+          "success": true
+        }
+      },
+      "observations": [
+        {
+          "name": "Compare lookup casing",
+          "stepFailed": false,
+          "messages": [
+            "lookup-0:TEXT:LOCAL_UID | lookup-1:TEXT:LOCAL_UID | lookup-2:TEXT:LOCAL_UID | lookup-3:TEXT:LOCAL_UID | lookup-4:TEXT:LOCAL_UID | lookup-5:TEXT:LOCAL_UID | lookup-6:TEXT:SYNTHETIC_PAYLOAD | lookup-7:TEXT:SYNTHETIC_PAYLOAD | lookup-8:TEXT:SYNTHETIC_PAYLOAD | lookup-9:TEXT: | lookup-10:TEXT: | lookup-11:TEXT:<Root><Value>SYNTHETIC_PAYLOAD</Value></Root> | lookup-12:TEXT:10/27/2026 | lookup-13:TEXT:10/27/2026 | lookup-14:TEXT:10/27/2026 | lookup-15:TEXT:10/27/2026 | lookup-16:TEXT:10/27/2026 | lookup-17:TEXT:True | lookup-18:TEXT:True"
+          ]
+        },
+        {
+          "name": "merge-00 plain",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "plain",
+            "tag": "<%#Variable.uid%>",
+            "id": "merge-00"
+          }
+        },
+        {
+          "name": "merge-01 named entities",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "named entities",
+            "tag": "&lt;%#Variable.uid%&gt;",
+            "id": "merge-01"
+          }
+        },
+        {
+          "name": "merge-02 decimal entities",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "decimal entities",
+            "tag": "&#60;%#Variable.uid%&#62;",
+            "id": "merge-02"
+          }
+        },
+        {
+          "name": "merge-03 padded decimal entities",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "padded decimal entities",
+            "tag": "&#060;%#Variable.uid%&#062;",
+            "id": "merge-03"
+          }
+        },
+        {
+          "name": "merge-04 hex entities",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "hex entities",
+            "tag": "&#x3c;%#Variable.uid%&#x3e;",
+            "id": "merge-04"
+          }
+        },
+        {
+          "name": "merge-05 uppercase hex entities",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "uppercase hex entities",
+            "tag": "&#X3C;%#Variable.uid%&#X3E;",
+            "id": "merge-05"
+          }
+        },
+        {
+          "name": "merge-06 mixed opening entity",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "mixed opening entity",
+            "tag": "&lt;%#Variable.uid%>",
+            "id": "merge-06"
+          }
+        },
+        {
+          "name": "merge-07 mixed closing entity",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "mixed closing entity",
+            "tag": "<%#Variable.uid%&gt;",
+            "id": "merge-07"
+          }
+        },
+        {
+          "name": "merge-08 double entities",
+          "stepFailed": false,
+          "messages": [
+            "<%#Variable.uid%>"
+          ],
+          "input": {
+            "name": "double entities",
+            "tag": "&amp;lt;%#Variable.uid%&amp;gt;",
+            "id": "merge-08"
+          }
+        },
+        {
+          "name": "merge-09 encoded percent",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "encoded percent",
+            "tag": "&lt;&#37;#Variable.uid&#37;&gt;",
+            "id": "merge-09"
+          }
+        },
+        {
+          "name": "merge-10 encoded hash",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "encoded hash",
+            "tag": "&lt;%&#35;Variable.uid%&gt;",
+            "id": "merge-10"
+          }
+        },
+        {
+          "name": "merge-11 lowercase namespace",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "lowercase namespace",
+            "tag": "<%#variable.uid%>",
+            "id": "merge-11"
+          }
+        },
+        {
+          "name": "merge-12 uppercase namespace",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "uppercase namespace",
+            "tag": "<%#VARIABLE.uid%>",
+            "id": "merge-12"
+          }
+        },
+        {
+          "name": "merge-13 mixed namespace",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "mixed namespace",
+            "tag": "<%#vArIaBlE.uid%>",
+            "id": "merge-13"
+          }
+        },
+        {
+          "name": "merge-14 uppercase name",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "uppercase name",
+            "tag": "<%#Variable.UID%>",
+            "id": "merge-14"
+          }
+        },
+        {
+          "name": "merge-15 mixed name",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "mixed name",
+            "tag": "<%#Variable.Uid%>",
+            "id": "merge-15"
+          }
+        },
+        {
+          "name": "merge-16 unqualified name",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "name": "unqualified name",
+            "tag": "<%#uid%>",
+            "id": "merge-16"
+          }
+        },
+        {
+          "name": "merge-17 leading and trailing spaces",
+          "stepFailed": false,
+          "messages": [
+            "Variable.uid"
+          ],
+          "input": {
+            "name": "leading and trailing spaces",
+            "tag": "<%# Variable.uid %>",
+            "id": "merge-17"
+          }
+        },
+        {
+          "name": "merge-18 trailing space",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "name": "trailing space",
+            "tag": "<%#Variable.uid %>",
+            "id": "merge-18"
+          }
+        },
+        {
+          "name": "merge-19 leading newline",
+          "stepFailed": false,
+          "messages": [
+            "\nVariable.uid"
+          ],
+          "input": {
+            "name": "leading newline",
+            "tag": "<%#\nVariable.uid%>",
+            "id": "merge-19"
+          }
+        },
+        {
+          "name": "merge-20 xml namespace",
+          "stepFailed": false,
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ],
+          "input": {
+            "name": "xml namespace",
+            "tag": "<%#XmlVariables.Payload.Root.Value%>",
+            "id": "merge-20"
+          }
+        },
+        {
+          "name": "merge-21 lowercase xml namespace",
+          "stepFailed": false,
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ],
+          "input": {
+            "name": "lowercase xml namespace",
+            "tag": "<%#xmlvariables.Payload.Root.Value%>",
+            "id": "merge-21"
+          }
+        },
+        {
+          "name": "merge-22 uppercase xml root",
+          "stepFailed": false,
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ],
+          "input": {
+            "name": "uppercase xml root",
+            "tag": "<%#XmlVariables.PAYLOAD.Root.Value%>",
+            "id": "merge-22"
+          }
+        },
+        {
+          "name": "merge-23 lowercase xml element",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "name": "lowercase xml element",
+            "tag": "<%#XmlVariables.Payload.Root.value%>",
+            "id": "merge-23"
+          }
+        },
+        {
+          "name": "merge-24 wrong namespace for xml",
+          "stepFailed": true,
+          "messages": [
+            "Notification for error not sent because it is disabled in the start step.",
+            "CLM_STEP_ERROR"
+          ],
+          "input": {
+            "name": "wrong namespace for xml",
+            "tag": "<%#Variable.Payload.Root.Value%>",
+            "id": "merge-24"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "1.5",
+      "instanceUid": "d3f28a6a-c9d1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "inputs": [
+        {
+          "name": "system date",
+          "tag": "<%#System.Date%>",
+          "id": "merge-25"
+        },
+        {
+          "name": "lowercase system namespace",
+          "tag": "<%#system.Date%>",
+          "id": "merge-26"
+        },
+        {
+          "name": "lowercase system name",
+          "tag": "<%#System.date%>",
+          "id": "merge-27"
+        },
+        {
+          "name": "encoded name in raw tag",
+          "tag": "<%#Variable.&#233;%>",
+          "id": "merge-28"
+        },
+        {
+          "name": "encoded name in encoded tag",
+          "tag": "&lt;%#Variable.&#233;%&gt;",
+          "id": "merge-29"
+        },
+        {
+          "name": "encoded brackets",
+          "tag": "<%#Variable.A&#91;B&#93;%>",
+          "id": "merge-30"
+        },
+        {
+          "name": "caret builtin",
+          "tag": "<%#^InstanceTrackActivity%>",
+          "id": "merge-31"
+        },
+        {
+          "name": "prefixed caret builtin",
+          "tag": "<%#Variable.^InstanceTrackActivity%>",
+          "id": "merge-32"
+        },
+        {
+          "name": "plain surrounding markup",
+          "tag": "<b><%#Variable.uid%></b>",
+          "id": "merge-33"
+        },
+        {
+          "name": "encoded surrounding markup",
+          "tag": "&lt;b&gt;<%#Variable.uid%>&lt;/b&gt;",
+          "id": "merge-34"
+        },
+        {
+          "name": "unqualified xml path",
+          "tag": "<%#Payload.Root.Value%>",
+          "id": "extra-0"
+        },
+        {
+          "name": "unqualified xml root",
+          "tag": "<%#Payload%>",
+          "id": "extra-1"
+        },
+        {
+          "name": "unqualified system date",
+          "tag": "<%#Date%>",
+          "id": "extra-2"
+        },
+        {
+          "name": "variable prefixed system date",
+          "tag": "<%#Variable.Date%>",
+          "id": "extra-3"
+        },
+        {
+          "name": "empty namespace scalar child",
+          "tag": "<%#uid.Child%>",
+          "id": "extra-4"
+        },
+        {
+          "name": "scalar namespace child",
+          "tag": "<%#Variable.uid.Child%>",
+          "id": "extra-5"
+        },
+        {
+          "name": "uppercase named entities",
+          "tag": "&LT;%#Variable.uid%&GT;",
+          "id": "extra-6"
+        },
+        {
+          "name": "named entity without semicolon",
+          "tag": "&lt%#Variable.uid%&gt",
+          "id": "extra-7"
+        },
+        {
+          "name": "encoded whitespace in name",
+          "tag": "<%#Variable.uid&#32;%>",
+          "id": "extra-8"
+        },
+        {
+          "name": "entity beyond html4",
+          "tag": "<%#Variable.uid&NewLine;%>",
+          "id": "extra-9"
+        },
+        {
+          "name": "variable namespace xml root",
+          "tag": "<%#Variable.Payload%>",
+          "id": "extra-10"
+        },
+        {
+          "name": "xml namespace scalar root",
+          "tag": "<%#XmlVariables.uid%>",
+          "id": "extra-11"
+        }
+      ],
+      "observations": [
+        {
+          "name": "merge-25 system date",
+          "stepFailed": false,
+          "messages": [
+            "10/27/2026"
+          ],
+          "input": {
+            "name": "system date",
+            "tag": "<%#System.Date%>",
+            "id": "merge-25"
+          }
+        },
+        {
+          "name": "merge-26 lowercase system namespace",
+          "stepFailed": false,
+          "messages": [
+            "10/27/2026"
+          ],
+          "input": {
+            "name": "lowercase system namespace",
+            "tag": "<%#system.Date%>",
+            "id": "merge-26"
+          }
+        },
+        {
+          "name": "merge-27 lowercase system name",
+          "stepFailed": false,
+          "messages": [
+            "10/27/2026"
+          ],
+          "input": {
+            "name": "lowercase system name",
+            "tag": "<%#System.date%>",
+            "id": "merge-27"
+          }
+        },
+        {
+          "name": "merge-28 encoded name in raw tag",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "name": "encoded name in raw tag",
+            "tag": "<%#Variable.&#233;%>",
+            "id": "merge-28"
+          }
+        },
+        {
+          "name": "merge-29 encoded name in encoded tag",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "name": "encoded name in encoded tag",
+            "tag": "&lt;%#Variable.&#233;%&gt;",
+            "id": "merge-29"
+          }
+        },
+        {
+          "name": "merge-30 encoded brackets",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_8"
+          ],
+          "input": {
+            "name": "encoded brackets",
+            "tag": "<%#Variable.A&#91;B&#93;%>",
+            "id": "merge-30"
+          }
+        },
+        {
+          "name": "merge-31 caret builtin",
+          "stepFailed": false,
+          "messages": [
+            "True"
+          ],
+          "input": {
+            "name": "caret builtin",
+            "tag": "<%#^InstanceTrackActivity%>",
+            "id": "merge-31"
+          }
+        },
+        {
+          "name": "merge-32 prefixed caret builtin",
+          "stepFailed": false,
+          "messages": [
+            "True"
+          ],
+          "input": {
+            "name": "prefixed caret builtin",
+            "tag": "<%#Variable.^InstanceTrackActivity%>",
+            "id": "merge-32"
+          }
+        },
+        {
+          "name": "merge-33 plain surrounding markup",
+          "stepFailed": false,
+          "messages": [
+            "<b>LOCAL_UID</b>"
+          ],
+          "input": {
+            "name": "plain surrounding markup",
+            "tag": "<b><%#Variable.uid%></b>",
+            "id": "merge-33"
+          }
+        },
+        {
+          "name": "merge-34 encoded surrounding markup",
+          "stepFailed": false,
+          "messages": [
+            "<b>LOCAL_UID</b>"
+          ],
+          "input": {
+            "name": "encoded surrounding markup",
+            "tag": "&lt;b&gt;<%#Variable.uid%>&lt;/b&gt;",
+            "id": "merge-34"
+          }
+        },
+        {
+          "name": "extra-0 unqualified xml path",
+          "stepFailed": false,
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ],
+          "input": {
+            "name": "unqualified xml path",
+            "tag": "<%#Payload.Root.Value%>",
+            "id": "extra-0"
+          }
+        },
+        {
+          "name": "extra-1 unqualified xml root",
+          "stepFailed": false,
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ],
+          "input": {
+            "name": "unqualified xml root",
+            "tag": "<%#Payload%>",
+            "id": "extra-1"
+          }
+        },
+        {
+          "name": "extra-2 unqualified system date",
+          "stepFailed": false,
+          "messages": [
+            "10/27/2026"
+          ],
+          "input": {
+            "name": "unqualified system date",
+            "tag": "<%#Date%>",
+            "id": "extra-2"
+          }
+        },
+        {
+          "name": "extra-3 variable prefixed system date",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "name": "variable prefixed system date",
+            "tag": "<%#Variable.Date%>",
+            "id": "extra-3"
+          }
+        },
+        {
+          "name": "extra-4 empty namespace scalar child",
+          "stepFailed": true,
+          "messages": [
+            "Notification for error not sent because it is disabled in the start step.",
+            "CLM_STEP_ERROR"
+          ],
+          "input": {
+            "name": "empty namespace scalar child",
+            "tag": "<%#uid.Child%>",
+            "id": "extra-4"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "1.6",
+      "instanceUid": "2393d70b-cad1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Failed",
+      "inputs": {
+        "pairs": [
+          [
+            "uid",
+            "UID"
+          ],
+          [
+            "é",
+            "É"
+          ],
+          [
+            "é",
+            "é"
+          ],
+          [
+            "CaseI",
+            "CASEİ"
+          ],
+          [
+            "CaseI",
+            "CASEı"
+          ],
+          [
+            "Σigma",
+            "ςIGMA"
+          ],
+          [
+            "Straße",
+            "STRASSE"
+          ],
+          [
+            "Straße",
+            "STRAẞE"
+          ],
+          [
+            "LongS",
+            "Longſ"
+          ],
+          [
+            "KeyK",
+            "KeyK"
+          ],
+          [
+            "𐐀",
+            "𐐨"
+          ],
+          [
+            "uid",
+            "uid­"
+          ],
+          [
+            "uid",
+            "u\u0000id"
+          ]
+        ],
+        "getters": [
+          "Variable.uid",
+          "variable.uid",
+          "XmlVariables.Payload.Root.Value",
+          "xmlvariables.Payload.Root.Value",
+          "uid.Child",
+          "Variable.uid.Child",
+          "Variable.Payload",
+          "Variable.Payload.Root.Value",
+          "XmlVariables.uid",
+          "1",
+          "A[B]",
+          "A!B",
+          " Date",
+          "Date ",
+          "System.Date",
+          "system.Date"
+        ],
+        "mergeCases": [
+          {
+            "id": "unqualified-0",
+            "name": "unqualified 1",
+            "tag": "<%#1%>"
+          },
+          {
+            "id": "unqualified-1",
+            "name": "unqualified A[B]",
+            "tag": "<%#A[B]%>"
+          },
+          {
+            "id": "unqualified-2",
+            "name": "unqualified A!B",
+            "tag": "<%#A!B%>"
+          },
+          {
+            "id": "unqualified-3",
+            "name": "unqualified é",
+            "tag": "<%#é%>"
+          },
+          {
+            "name": "uppercase named entities",
+            "tag": "&LT;%#Variable.uid%&GT;",
+            "id": "extra-6"
+          },
+          {
+            "name": "named entity without semicolon",
+            "tag": "&lt%#Variable.uid%&gt",
+            "id": "extra-7"
+          },
+          {
+            "name": "encoded whitespace in name",
+            "tag": "<%#Variable.uid&#32;%>",
+            "id": "extra-8"
+          },
+          {
+            "name": "entity beyond html4",
+            "tag": "<%#Variable.uid&NewLine;%>",
+            "id": "extra-9"
+          },
+          {
+            "name": "variable namespace xml root",
+            "tag": "<%#Variable.Payload%>",
+            "id": "extra-10"
+          },
+          {
+            "name": "scalar namespace child",
+            "tag": "<%#Variable.uid.Child%>",
+            "id": "extra-5"
+          },
+          {
+            "name": "xml namespace scalar root",
+            "tag": "<%#XmlVariables.uid%>",
+            "id": "extra-11"
+          }
+        ],
+        "code": "var results = new System.Collections.Generic.List<string>();\ntry { var getter=GetVariableValue(\"UID\"); object key=_context.Variables[\"UID\"].Value; results.Add(\"pair-0:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"uid\",\"UID\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"uid\",\"UID\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-0:ERROR\");}\ntry { var getter=GetVariableValue(\"É\"); object key=_context.Variables[\"É\"].Value; results.Add(\"pair-1:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"é\",\"É\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"é\",\"É\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-1:ERROR\");}\ntry { var getter=GetVariableValue(\"é\"); object key=_context.Variables[\"é\"].Value; results.Add(\"pair-2:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"é\",\"é\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"é\",\"é\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-2:ERROR\");}\ntry { var getter=GetVariableValue(\"CASEİ\"); object key=_context.Variables[\"CASEİ\"].Value; results.Add(\"pair-3:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"CaseI\",\"CASEİ\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"CaseI\",\"CASEİ\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-3:ERROR\");}\ntry { var getter=GetVariableValue(\"CASEı\"); object key=_context.Variables[\"CASEı\"].Value; results.Add(\"pair-4:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"CaseI\",\"CASEı\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"CaseI\",\"CASEı\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-4:ERROR\");}\ntry { var getter=GetVariableValue(\"ςIGMA\"); object key=_context.Variables[\"ςIGMA\"].Value; results.Add(\"pair-5:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"Σigma\",\"ςIGMA\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"Σigma\",\"ςIGMA\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-5:ERROR\");}\ntry { var getter=GetVariableValue(\"STRASSE\"); object key=_context.Variables[\"STRASSE\"].Value; results.Add(\"pair-6:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"Straße\",\"STRASSE\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"Straße\",\"STRASSE\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-6:ERROR\");}\ntry { var getter=GetVariableValue(\"STRAẞE\"); object key=_context.Variables[\"STRAẞE\"].Value; results.Add(\"pair-7:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"Straße\",\"STRAẞE\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"Straße\",\"STRAẞE\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-7:ERROR\");}\ntry { var getter=GetVariableValue(\"Longſ\"); object key=_context.Variables[\"Longſ\"].Value; results.Add(\"pair-8:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"LongS\",\"Longſ\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"LongS\",\"Longſ\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-8:ERROR\");}\ntry { var getter=GetVariableValue(\"KeyK\"); object key=_context.Variables[\"KeyK\"].Value; results.Add(\"pair-9:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"KeyK\",\"KeyK\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"KeyK\",\"KeyK\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-9:ERROR\");}\ntry { var getter=GetVariableValue(\"𐐨\"); object key=_context.Variables[\"𐐨\"].Value; results.Add(\"pair-10:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"𐐀\",\"𐐨\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"𐐀\",\"𐐨\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-10:ERROR\");}\ntry { var getter=GetVariableValue(\"uid­\"); object key=_context.Variables[\"uid­\"].Value; results.Add(\"pair-11:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"uid\",\"uid­\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"uid\",\"uid­\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-11:ERROR\");}\ntry { var getter=GetVariableValue(\"u\\u0000id\"); object key=_context.Variables[\"u\\u0000id\"].Value; results.Add(\"pair-12:\" + \"G=\"+(getter??\"NULL\")+\";K=\"+(key==null?\"NULL\":key.ToString())+\";O=\"+string.Equals(\"uid\",\"u\\u0000id\",StringComparison.OrdinalIgnoreCase)+\";I=\"+string.Equals(\"uid\",\"u\\u0000id\",StringComparison.InvariantCultureIgnoreCase)); } catch(System.Exception) {results.Add(\"pair-12:ERROR\");}\ntry {results.Add(\"getter-0:\" + (GetVariableValue(\"Variable.uid\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-0:ERROR\");}\ntry {results.Add(\"getter-1:\" + (GetVariableValue(\"variable.uid\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-1:ERROR\");}\ntry {results.Add(\"getter-2:\" + (GetVariableValue(\"XmlVariables.Payload.Root.Value\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-2:ERROR\");}\ntry {results.Add(\"getter-3:\" + (GetVariableValue(\"xmlvariables.Payload.Root.Value\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-3:ERROR\");}\ntry {results.Add(\"getter-4:\" + (GetVariableValue(\"uid.Child\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-4:ERROR\");}\ntry {results.Add(\"getter-5:\" + (GetVariableValue(\"Variable.uid.Child\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-5:ERROR\");}\ntry {results.Add(\"getter-6:\" + (GetVariableValue(\"Variable.Payload\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-6:ERROR\");}\ntry {results.Add(\"getter-7:\" + (GetVariableValue(\"Variable.Payload.Root.Value\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-7:ERROR\");}\ntry {results.Add(\"getter-8:\" + (GetVariableValue(\"XmlVariables.uid\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-8:ERROR\");}\ntry {results.Add(\"getter-9:\" + (GetVariableValue(\"1\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-9:ERROR\");}\ntry {results.Add(\"getter-10:\" + (GetVariableValue(\"A[B]\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-10:ERROR\");}\ntry {results.Add(\"getter-11:\" + (GetVariableValue(\"A!B\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-11:ERROR\");}\ntry {results.Add(\"getter-12:\" + (GetVariableValue(\" Date\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-12:ERROR\");}\ntry {results.Add(\"getter-13:\" + (GetVariableValue(\"Date \")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-13:ERROR\");}\ntry {results.Add(\"getter-14:\" + (GetVariableValue(\"System.Date\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-14:ERROR\");}\ntry {results.Add(\"getter-15:\" + (GetVariableValue(\"system.Date\")??\"NULL\"));} catch(System.Exception) {results.Add(\"getter-15:ERROR\");}\nreturn string.Join(\" | \",results.ToArray());",
+        "compiled": {
+          "success": true
+        }
+      },
+      "observations": [
+        {
+          "name": "Observe unicode and getter namespaces",
+          "stepFailed": false,
+          "messages": [
+            "pair-0:G=LOCAL_UID;K=LOCAL_UID;O=True;I=True | pair-1:G=NAME_MARKER_13;K=NAME_MARKER_13;O=True;I=True | pair-2:G=NAME_MARKER_13;K=NAME_MARKER_13;O=False;I=True | pair-3:G=;K=;O=False;I=False | pair-4:G=;K=;O=False;I=False | pair-5:G=UNICODE_MARKER_1;K=UNICODE_MARKER_1;O=True;I=True | pair-6:G=;K=;O=False;I=False | pair-7:G=UNICODE_MARKER_2;K=UNICODE_MARKER_2;O=False;I=True | pair-8:G=;K=;O=False;I=False | pair-9:G=UNICODE_MARKER_4;K=UNICODE_MARKER_4;O=False;I=True | pair-10:G=UNICODE_MARKER_5;K=UNICODE_MARKER_5;O=True;I=True | pair-11:G=LOCAL_UID;K=LOCAL_UID;O=False;I=True | pair-12:G=LOCAL_UID;K=LOCAL_UID;O=False;I=True | getter-0:LOCAL_UID | getter-1:LOCAL_UID | getter-2:SYNTHETIC_PAYLOAD | getter-3:SYNTHETIC_PAYLOAD | getter-4:ERROR | getter-5:ERROR | getter-6:System.Xml.XmlElement | getter-7:ERROR | getter-8: | getter-9:NAME_MARKER_12 | getter-10:NAME_MARKER_8 | getter-11:NAME_MARKER_4 | getter-12: | getter-13: | getter-14:10/27/2026 | getter-15:10/27/2026"
+          ]
+        },
+        {
+          "name": "unqualified-0 unqualified 1",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_12"
+          ],
+          "input": {
+            "id": "unqualified-0",
+            "name": "unqualified 1",
+            "tag": "<%#1%>"
+          }
+        },
+        {
+          "name": "unqualified-1 unqualified A[B]",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_8"
+          ],
+          "input": {
+            "id": "unqualified-1",
+            "name": "unqualified A[B]",
+            "tag": "<%#A[B]%>"
+          }
+        },
+        {
+          "name": "unqualified-2 unqualified A!B",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_4"
+          ],
+          "input": {
+            "id": "unqualified-2",
+            "name": "unqualified A!B",
+            "tag": "<%#A!B%>"
+          }
+        },
+        {
+          "name": "unqualified-3 unqualified é",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "id": "unqualified-3",
+            "name": "unqualified é",
+            "tag": "<%#é%>"
+          }
+        },
+        {
+          "name": "extra-6 uppercase named entities",
+          "stepFailed": false,
+          "messages": [
+            "&LT;%#Variable.uid%&GT;"
+          ],
+          "input": {
+            "name": "uppercase named entities",
+            "tag": "&LT;%#Variable.uid%&GT;",
+            "id": "extra-6"
+          }
+        },
+        {
+          "name": "extra-7 named entity without semicolon",
+          "stepFailed": false,
+          "messages": [
+            "&lt%#Variable.uid%&gt"
+          ],
+          "input": {
+            "name": "named entity without semicolon",
+            "tag": "&lt%#Variable.uid%&gt",
+            "id": "extra-7"
+          }
+        },
+        {
+          "name": "extra-8 encoded whitespace in name",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "name": "encoded whitespace in name",
+            "tag": "<%#Variable.uid&#32;%>",
+            "id": "extra-8"
+          }
+        },
+        {
+          "name": "extra-9 entity beyond html4",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "name": "entity beyond html4",
+            "tag": "<%#Variable.uid&NewLine;%>",
+            "id": "extra-9"
+          }
+        },
+        {
+          "name": "extra-10 variable namespace xml root",
+          "stepFailed": false,
+          "messages": [
+            "System.Xml.XmlElement"
+          ],
+          "input": {
+            "name": "variable namespace xml root",
+            "tag": "<%#Variable.Payload%>",
+            "id": "extra-10"
+          }
+        },
+        {
+          "name": "extra-5 scalar namespace child",
+          "stepFailed": true,
+          "messages": [
+            "Notification for error not sent because it is disabled in the start step.",
+            "CLM_STEP_ERROR"
+          ],
+          "input": {
+            "name": "scalar namespace child",
+            "tag": "<%#Variable.uid.Child%>",
+            "id": "extra-5"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "1.7",
+      "instanceUid": "fdc4021c-ccd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Completed",
+      "inputs": {
+        "pairs": [
+          [
+            "WidthＡ",
+            "WidthA"
+          ],
+          [
+            "Kanaヿ",
+            "Kanaコト"
+          ],
+          [
+            "Kana㋐",
+            "Kanaア"
+          ]
+        ],
+        "typedCases": [
+          {
+            "id": "typed-0",
+            "name": "typed scalar uppercase",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "UID"
+              }
+            }
+          },
+          {
+            "id": "typed-1",
+            "name": "typed XML uppercase",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "PAYLOAD.Root.Value"
+              }
+            }
+          },
+          {
+            "id": "typed-2",
+            "name": "typed XML lowercase child",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload.Root.value"
+              }
+            }
+          },
+          {
+            "id": "typed-3",
+            "name": "typed system lowercase",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "date"
+              }
+            }
+          },
+          {
+            "id": "typed-4",
+            "name": "typed plain system name",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "date"
+              }
+            }
+          },
+          {
+            "id": "typed-5",
+            "name": "typed qualified getter",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.UID"
+              }
+            }
+          }
+        ],
+        "code": "var results=new System.Collections.Generic.List<string>();results.Add(\"width-0:\"+\"EXACT=\"+GetVariableValue(\"WidthＡ\")+\";QUERY=\"+GetVariableValue(\"WidthA\")+\";I=\"+string.Equals(\"WidthＡ\",\"WidthA\",StringComparison.InvariantCultureIgnoreCase));results.Add(\"width-1:\"+\"EXACT=\"+GetVariableValue(\"Kanaヿ\")+\";QUERY=\"+GetVariableValue(\"Kanaコト\")+\";I=\"+string.Equals(\"Kanaヿ\",\"Kanaコト\",StringComparison.InvariantCultureIgnoreCase));results.Add(\"width-2:\"+\"EXACT=\"+GetVariableValue(\"Kana㋐\")+\";QUERY=\"+GetVariableValue(\"Kanaア\")+\";I=\"+string.Equals(\"Kana㋐\",\"Kanaア\",StringComparison.InvariantCultureIgnoreCase));return string.Join(\" | \",results.ToArray());",
+        "compiled": {
+          "success": true
+        }
+      },
+      "observations": [
+        {
+          "name": "Compare width and kana",
+          "stepFailed": false,
+          "messages": [
+            "width-0:EXACT=WIDTH_MARKER_0;QUERY=;I=False | width-1:EXACT=WIDTH_MARKER_1;QUERY=;I=False | width-2:EXACT=WIDTH_MARKER_2;QUERY=;I=False"
+          ]
+        },
+        {
+          "name": "typed-0 typed scalar uppercase",
+          "stepFailed": false,
+          "messages": [
+            "UID"
+          ],
+          "input": {
+            "id": "typed-0",
+            "name": "typed scalar uppercase",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "UID"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-1 typed XML uppercase",
+          "stepFailed": false,
+          "messages": [
+            "PAYLOAD.Root.Value"
+          ],
+          "input": {
+            "id": "typed-1",
+            "name": "typed XML uppercase",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "PAYLOAD.Root.Value"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-2 typed XML lowercase child",
+          "stepFailed": false,
+          "messages": [
+            "Payload.Root.value"
+          ],
+          "input": {
+            "id": "typed-2",
+            "name": "typed XML lowercase child",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "Payload.Root.value"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-3 typed system lowercase",
+          "stepFailed": false,
+          "messages": [
+            "date"
+          ],
+          "input": {
+            "id": "typed-3",
+            "name": "typed system lowercase",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "date"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-4 typed plain system name",
+          "stepFailed": false,
+          "messages": [
+            "date"
+          ],
+          "input": {
+            "id": "typed-4",
+            "name": "typed plain system name",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "date"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-5 typed qualified getter",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "typed-5",
+            "name": "typed qualified getter",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.UID"
+              }
+            }
+          }
+        },
+        {
+          "name": "extra-11 xml namespace scalar root",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "id": "extra-11",
+            "name": "xml namespace scalar root",
+            "tag": "<%#XmlVariables.uid%>"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "1.8",
+      "instanceUid": "d0b82c69-cdd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Executing",
+      "inputs": {
+        "getters": [
+          "Missing",
+          "Missing.Child",
+          "Variable.Missing",
+          "Variable.UID",
+          "Variable.&#233;",
+          "&#233;",
+          "Variable.&eacute;",
+          " Variable.uid ",
+          "Variable.uid ",
+          "Variable.uid\n",
+          "Variable.uid­",
+          "VARIABLE.uid",
+          "XmlVariables.uid",
+          "Variable.Payload",
+          "System.date"
+        ],
+        "cases": [
+          {
+            "id": "tag-0",
+            "name": "<%#Variable.&Afr;%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.&Afr;%>"
+            }
+          },
+          {
+            "id": "tag-1",
+            "name": "<%#Variable.&Agrave;%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.&Agrave;%>"
+            }
+          },
+          {
+            "id": "tag-2",
+            "name": "<%#Variable.&eacute;%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.&eacute;%>"
+            }
+          },
+          {
+            "id": "tag-3",
+            "name": "<%#Variable.UID%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.UID%>"
+            }
+          },
+          {
+            "id": "tag-4",
+            "name": "<%#uid­%>",
+            "value": {
+              "type": "String",
+              "value": "<%#uid­%>"
+            }
+          },
+          {
+            "id": "tag-5",
+            "name": "<%#Variable.u\u0000id%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.u\u0000id%>"
+            }
+          },
+          {
+            "id": "tag-6",
+            "name": "<%#Missing%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Missing%>"
+            }
+          },
+          {
+            "id": "tag-7",
+            "name": "<%#Missing.Child%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Missing.Child%>"
+            }
+          },
+          {
+            "id": "tag-8",
+            "name": "<%#Variable.Missing%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.Missing%>"
+            }
+          },
+          {
+            "id": "tag-9",
+            "name": "<%#Variable.uid\n%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.uid\n%>"
+            }
+          },
+          {
+            "id": "tag-10",
+            "name": "<%# variable.uid%>",
+            "value": {
+              "type": "String",
+              "value": "<%# variable.uid%>"
+            }
+          },
+          {
+            "id": "tag-11",
+            "name": "<%#uid %>",
+            "value": {
+              "type": "String",
+              "value": "<%#uid %>"
+            }
+          },
+          {
+            "id": "tag-12",
+            "name": "<%#uid\n%>",
+            "value": {
+              "type": "String",
+              "value": "<%#uid\n%>"
+            }
+          },
+          {
+            "id": "tag-13",
+            "name": "<%#Variable.uid­%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.uid­%>"
+            }
+          },
+          {
+            "id": "typed-0",
+            "name": "typed uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "uid"
+              }
+            }
+          },
+          {
+            "id": "typed-1",
+            "name": "typed Variable.uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.uid"
+              }
+            }
+          },
+          {
+            "id": "typed-2",
+            "name": "typed Payload.Root.Value",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Payload.Root.Value"
+              }
+            }
+          },
+          {
+            "id": "typed-3",
+            "name": "typed XmlVariables.Payload.Root.Value",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables.Payload.Root.Value"
+              }
+            }
+          },
+          {
+            "id": "typed-4",
+            "name": "typed <%#Variable.uid%>",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "<%#Variable.uid%>"
+              }
+            }
+          },
+          {
+            "id": "typed-5",
+            "name": "typed Date",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "Date"
+              }
+            }
+          },
+          {
+            "id": "typed-6",
+            "name": "typed System.Date",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "System.Date"
+              }
+            }
+          }
+        ],
+        "code": "var results=new System.Collections.Generic.List<string>();try{results.Add(\"getter-0:\"+(GetVariableValue(\"Missing\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-0:ERROR\");}try{results.Add(\"getter-1:\"+(GetVariableValue(\"Missing.Child\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-1:ERROR\");}try{results.Add(\"getter-2:\"+(GetVariableValue(\"Variable.Missing\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-2:ERROR\");}try{results.Add(\"getter-3:\"+(GetVariableValue(\"Variable.UID\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-3:ERROR\");}try{results.Add(\"getter-4:\"+(GetVariableValue(\"Variable.&#233;\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-4:ERROR\");}try{results.Add(\"getter-5:\"+(GetVariableValue(\"&#233;\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-5:ERROR\");}try{results.Add(\"getter-6:\"+(GetVariableValue(\"Variable.&eacute;\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-6:ERROR\");}try{results.Add(\"getter-7:\"+(GetVariableValue(\" Variable.uid \")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-7:ERROR\");}try{results.Add(\"getter-8:\"+(GetVariableValue(\"Variable.uid \")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-8:ERROR\");}try{results.Add(\"getter-9:\"+(GetVariableValue(\"Variable.uid\\n\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-9:ERROR\");}try{results.Add(\"getter-10:\"+(GetVariableValue(\"Variable.uid­\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-10:ERROR\");}try{results.Add(\"getter-11:\"+(GetVariableValue(\"VARIABLE.uid\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-11:ERROR\");}try{results.Add(\"getter-12:\"+(GetVariableValue(\"XmlVariables.uid\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-12:ERROR\");}try{results.Add(\"getter-13:\"+(GetVariableValue(\"Variable.Payload\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-13:ERROR\");}try{results.Add(\"getter-14:\"+(GetVariableValue(\"System.date\")??\"NULL\"));}catch(System.Exception){results.Add(\"getter-14:ERROR\");}return string.Join(\" | \",results.ToArray());",
+        "compiled": {
+          "success": true
+        }
+      },
+      "observations": [
+        {
+          "name": "Observe text lookups",
+          "stepFailed": false,
+          "messages": [
+            "getter-0: | getter-1: | getter-2: | getter-3:LOCAL_UID | getter-4: | getter-5: | getter-6: | getter-7: | getter-8: | getter-9: | getter-10:LOCAL_UID | getter-11:LOCAL_UID | getter-12: | getter-13:System.Xml.XmlElement | getter-14:10/27/2026"
+          ]
+        },
+        {
+          "name": "tag-0",
+          "stepFailed": false,
+          "messages": [
+            "ENTITY_MARKER_2"
+          ],
+          "input": {
+            "id": "tag-0",
+            "name": "<%#Variable.&Afr;%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.&Afr;%>"
+            }
+          }
+        },
+        {
+          "name": "tag-1",
+          "stepFailed": false,
+          "messages": [
+            "ENTITY_MARKER_1"
+          ],
+          "input": {
+            "id": "tag-1",
+            "name": "<%#Variable.&Agrave;%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.&Agrave;%>"
+            }
+          }
+        },
+        {
+          "name": "tag-2",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "id": "tag-2",
+            "name": "<%#Variable.&eacute;%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.&eacute;%>"
+            }
+          }
+        },
+        {
+          "name": "tag-3",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "tag-3",
+            "name": "<%#Variable.UID%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.UID%>"
+            }
+          }
+        },
+        {
+          "name": "tag-4",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "tag-4",
+            "name": "<%#uid­%>",
+            "value": {
+              "type": "String",
+              "value": "<%#uid­%>"
+            }
+          }
+        },
+        {
+          "name": "tag-5",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "tag-5",
+            "name": "<%#Variable.u\u0000id%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.u\u0000id%>"
+            }
+          }
+        },
+        {
+          "name": "tag-6",
+          "stepFailed": false,
+          "messages": [
+            "Missing"
+          ],
+          "input": {
+            "id": "tag-6",
+            "name": "<%#Missing%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Missing%>"
+            }
+          }
+        },
+        {
+          "name": "tag-7",
+          "stepFailed": false,
+          "messages": [
+            "Missing.Child"
+          ],
+          "input": {
+            "id": "tag-7",
+            "name": "<%#Missing.Child%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Missing.Child%>"
+            }
+          }
+        },
+        {
+          "name": "tag-8",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "id": "tag-8",
+            "name": "<%#Variable.Missing%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.Missing%>"
+            }
+          }
+        },
+        {
+          "name": "tag-9",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "id": "tag-9",
+            "name": "<%#Variable.uid\n%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.uid\n%>"
+            }
+          }
+        },
+        {
+          "name": "tag-10",
+          "stepFailed": false,
+          "messages": [
+            "variable.uid"
+          ],
+          "input": {
+            "id": "tag-10",
+            "name": "<%# variable.uid%>",
+            "value": {
+              "type": "String",
+              "value": "<%# variable.uid%>"
+            }
+          }
+        },
+        {
+          "name": "tag-11",
+          "stepFailed": false,
+          "messages": [
+            "uid"
+          ],
+          "input": {
+            "id": "tag-11",
+            "name": "<%#uid %>",
+            "value": {
+              "type": "String",
+              "value": "<%#uid %>"
+            }
+          }
+        },
+        {
+          "name": "tag-12",
+          "stepFailed": false,
+          "messages": [
+            "uid\n"
+          ],
+          "input": {
+            "id": "tag-12",
+            "name": "<%#uid\n%>",
+            "value": {
+              "type": "String",
+              "value": "<%#uid\n%>"
+            }
+          }
+        },
+        {
+          "name": "tag-13",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "tag-13",
+            "name": "<%#Variable.uid­%>",
+            "value": {
+              "type": "String",
+              "value": "<%#Variable.uid­%>"
+            }
+          }
+        },
+        {
+          "name": "typed-0",
+          "stepFailed": false,
+          "messages": [
+            "uid"
+          ],
+          "input": {
+            "id": "typed-0",
+            "name": "typed uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "uid"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-1",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "typed-1",
+            "name": "typed Variable.uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.uid"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-2",
+          "stepFailed": false,
+          "messages": [
+            "Payload.Root.Value"
+          ],
+          "input": {
+            "id": "typed-2",
+            "name": "typed Payload.Root.Value",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Payload.Root.Value"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-3",
+          "stepFailed": false,
+          "messages": [
+            "SYNTHETIC_PAYLOAD"
+          ],
+          "input": {
+            "id": "typed-3",
+            "name": "typed XmlVariables.Payload.Root.Value",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "Xml",
+                "value": "XmlVariables.Payload.Root.Value"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-4",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "typed-4",
+            "name": "typed <%#Variable.uid%>",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "<%#Variable.uid%>"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-5",
+          "stepFailed": false,
+          "messages": [
+            "Date"
+          ],
+          "input": {
+            "id": "typed-5",
+            "name": "typed Date",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "Date"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-6",
+          "stepFailed": false,
+          "messages": [
+            "10/27/2026"
+          ],
+          "input": {
+            "id": "typed-6",
+            "name": "typed System.Date",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "System",
+                "value": "System.Date"
+              }
+            }
+          }
+        }
+      ],
+      "finishStepObservation": {
+        "status": "Executing",
+        "count": 25,
+        "updated": "2026-10-26T23:12:48.213",
+        "end": {
+          "status": "completed",
+          "history": {
+            "2026-10-26T00:00:00": [
+              {
+                "ActivityTime": "11:12 PM",
+                "ActivityDescription": [
+                  "Action initiated.",
+                  "Action completed with output ''"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "revision": "1.9",
+      "instanceUid": "e13cb098-cfd1-f111-9798-9440c983dcd5",
+      "statusAtObservation": "Executing",
+      "inputs": {
+        "cases": [
+          {
+            "id": "typed-entity-0",
+            "name": "Variable.&#233;",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.&#233;"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-1",
+            "name": "Variable.&eacute;",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.&eacute;"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-2",
+            "name": "Variable.&Afr;",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.&Afr;"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-3",
+            "name": "<%#Variable.&eacute;%>",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "<%#Variable.&eacute;%>"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-4",
+            "name": "Variable.uid ",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.uid "
+              }
+            }
+          },
+          {
+            "id": "typed-entity-5",
+            "name": " Variable.uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": " Variable.uid"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-6",
+            "name": "variable.uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "variable.uid"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-7",
+            "name": "System.date",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "System.date"
+              }
+            }
+          },
+          {
+            "id": "typed-entity-8",
+            "name": "^InstanceTrackActivity",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "^InstanceTrackActivity"
+              }
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "name": "typed-entity-0",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "id": "typed-entity-0",
+            "name": "Variable.&#233;",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.&#233;"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-1",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "id": "typed-entity-1",
+            "name": "Variable.&eacute;",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.&eacute;"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-2",
+          "stepFailed": false,
+          "messages": [
+            "ENTITY_MARKER_2"
+          ],
+          "input": {
+            "id": "typed-entity-2",
+            "name": "Variable.&Afr;",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.&Afr;"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-3",
+          "stepFailed": false,
+          "messages": [
+            "NAME_MARKER_13"
+          ],
+          "input": {
+            "id": "typed-entity-3",
+            "name": "<%#Variable.&eacute;%>",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "<%#Variable.&eacute;%>"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-4",
+          "stepFailed": false,
+          "messages": [],
+          "input": {
+            "id": "typed-entity-4",
+            "name": "Variable.uid ",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "Variable.uid "
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-5",
+          "stepFailed": false,
+          "messages": [
+            "Variable.uid"
+          ],
+          "input": {
+            "id": "typed-entity-5",
+            "name": " Variable.uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": " Variable.uid"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-6",
+          "stepFailed": false,
+          "messages": [
+            "LOCAL_UID"
+          ],
+          "input": {
+            "id": "typed-entity-6",
+            "name": "variable.uid",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "variable.uid"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-7",
+          "stepFailed": false,
+          "messages": [
+            "10/27/2026"
+          ],
+          "input": {
+            "id": "typed-entity-7",
+            "name": "System.date",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "System.date"
+              }
+            }
+          }
+        },
+        {
+          "name": "typed-entity-8",
+          "stepFailed": false,
+          "messages": [
+            "^InstanceTrackActivity"
+          ],
+          "input": {
+            "id": "typed-entity-8",
+            "name": "^InstanceTrackActivity",
+            "value": {
+              "type": "Variable",
+              "value": {
+                "type": "String",
+                "value": "^InstanceTrackActivity"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

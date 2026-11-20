@@ -1,0 +1,620 @@
+{
+  "description": "Live CLM InspectorWrapper initialization of the 18 distinct catalog defaults used by visibility predicates. Each absent radio/dropdown selector was rendered alone on a detached cell; its visibility rule was omitted to isolate control initialization. These observations do not assert workflow execution or all conditional-control interactions.",
+  "verifiedAt": "2026-10-27T04:14:47.311Z",
+  "scriptPath": "https://ux.springcm.com/CLMRes/AppResources.26.7.0.2148/Web/scripts/atlasworkflow.js?v=2148f",
+  "workflowUnchanged": true,
+  "cases": [
+    {
+      "activityName": "CopyMoveDocumentActivity",
+      "property": "action",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Select an action",
+        "expression": true,
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Move",
+              "value": "move",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Make a Copy",
+              "value": "copy",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "move",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "move"
+      }
+    },
+    {
+      "activityName": "ApproveDocumentsActivity",
+      "property": "assigneeType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "assignees",
+        "label": "Assign to a user or task group?",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Assign to a user",
+              "value": "user",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Assign to a task group",
+              "value": "workerpool",
+              "valueType": "String"
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "user",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "user"
+      }
+    },
+    {
+      "activityName": "ApproveDocumentsActivity",
+      "property": "stepCancellationUserType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "stepCancellation",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Individual user(s)",
+              "value": "user",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Users in task group",
+              "value": "workerpool",
+              "valueType": "String"
+            }
+          }
+        ],
+        "when": [
+          {
+            "customEqObject": {
+              "enableUserStepCancellation": {
+                "type": "Bool",
+                "value": true
+              }
+            },
+            "otherwise": {
+              "unset": true
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "user",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "user"
+      }
+    },
+    {
+      "activityName": "UpdateDocumentMetadataActivity",
+      "property": "entityType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Method",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Choose attribute",
+              "value": "accordion",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "XML",
+              "value": "xml",
+              "valueType": "String"
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "accordion",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "accordion"
+      }
+    },
+    {
+      "activityName": "UpdateXMLVariableFromCSVActivity",
+      "property": "configurationType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Configuration Document",
+              "value": "document",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Configuration Variable",
+              "value": "variable",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "document",
+        "valueType": "String",
+        "when": [
+          {
+            "customEqObject": {
+              "selectConfigurationDocument": {
+                "type": "Bool",
+                "value": true
+              }
+            },
+            "otherwise": {
+              "unset": true
+            }
+          }
+        ]
+      },
+      "actual": {
+        "type": "String",
+        "value": "document"
+      }
+    },
+    {
+      "activityName": "CompareDocumentVersionsActivity",
+      "property": "resultDocumentTypeProperty",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Save new document as?",
+        "expression": true,
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "New Version",
+              "value": "Version",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "New Document",
+              "value": "New Document",
+              "valueType": "String"
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "Version",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "Version"
+      }
+    },
+    {
+      "activityName": "ReviewAndSendForSignatureActivity",
+      "property": "useDSTemplates",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "documentGroup",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Documents",
+              "value": "document",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Documents and Templates",
+              "value": "esignatureDocuments",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "document",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "document"
+      }
+    },
+    {
+      "activityName": "WaitForSignatureActivity",
+      "property": "waitType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Wait Type",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Document",
+              "value": "document",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Envelope ID",
+              "value": "envelopeId",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "document",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "document"
+      }
+    },
+    {
+      "activityName": "WriteTextDocumentActivity",
+      "property": "textSourceType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Select Text Source",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Text",
+              "value": "text",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Variable",
+              "value": "variable",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "text",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "text"
+      }
+    },
+    {
+      "activityName": "SplitDocumentActivity",
+      "property": "splitMethod",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Select the split method",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Split via Page(s)",
+              "value": "pages",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Split via XML",
+              "value": "xml",
+              "valueType": "String"
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "pages",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "pages"
+      }
+    },
+    {
+      "activityName": "DocLauncherActivity",
+      "property": "entityType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Select Input Variable",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Update Value(s)",
+              "value": "variable",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Variable",
+              "value": "xml",
+              "valueType": "String"
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "variable",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "variable"
+      }
+    },
+    {
+      "activityName": "FindEOSParentFolderActivity",
+      "property": "entityType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Select a document or a folder?",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Select a document",
+              "value": "document",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Select a folder",
+              "value": "folder",
+              "valueType": "String"
+            }
+          }
+        ],
+        "attrs": {
+          "is-required": "true"
+        },
+        "defaultPropertyValue": "document",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "document"
+      }
+    },
+    {
+      "activityName": "HttpClientActivity",
+      "property": "connectionMethod",
+      "contract": {
+        "type": "springcm-dropdown",
+        "group": "Step Properties",
+        "label": "Connection method",
+        "attrs": {
+          "is-required": "true",
+          "label-info-text": "Use App Center to manage connections securely without storing credentials in your workflow."
+        },
+        "expression": false,
+        "options": [
+          {
+            "name": "Manual",
+            "value": "Manual"
+          },
+          {
+            "name": "App Center (Recommended)",
+            "value": "App Center"
+          }
+        ],
+        "defaultPropertyValue": "App Center",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "App Center"
+      }
+    },
+    {
+      "activityName": "WatermarkDocumentActivity",
+      "property": "watermarkType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Watermark Type",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Text",
+              "value": "text",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Image",
+              "value": "image",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "text",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "text"
+      }
+    },
+    {
+      "activityName": "SearchActivity",
+      "property": "searchType",
+      "contract": {
+        "type": "springcm-dropdown",
+        "group": "Step Properties",
+        "expression": true,
+        "label": "Search Type",
+        "options": [
+          {
+            "name": "Documents",
+            "value": "Documents"
+          },
+          {
+            "name": "Folders",
+            "value": "Folders"
+          },
+          {
+            "name": "Documents and Folders",
+            "value": "Documents and Folders"
+          }
+        ],
+        "defaultPropertyValue": "Documents and Folders",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "Documents and Folders"
+      }
+    },
+    {
+      "activityName": "CreateDocumentActivity",
+      "property": "sourceType",
+      "contract": {
+        "type": "springcm-dropdown",
+        "group": "instructions",
+        "label": "Source",
+        "attrs": {
+          "is-required": "true"
+        },
+        "options": [
+          {
+            "name": "Salesforce",
+            "value": "Salesforce"
+          },
+          {
+            "name": "SpringCM",
+            "value": "SpringCM"
+          }
+        ],
+        "defaultPropertyValue": "Salesforce",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "Salesforce"
+      }
+    },
+    {
+      "activityName": "ConvertJsonToXmlActivity",
+      "property": "conversionType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Conversion Type",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "JSON to XML",
+              "value": "jsonToXml",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "XML to JSON",
+              "value": "xmlToJson",
+              "valueType": "String"
+            }
+          }
+        ],
+        "defaultPropertyValue": "jsonToXml",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "jsonToXml"
+      }
+    },
+    {
+      "activityName": "ConvertJsonToXmlActivity",
+      "property": "xmlToJsonChooserType",
+      "contract": {
+        "type": "springcm-radio-group",
+        "group": "Step Properties",
+        "label": "Type",
+        "radioOptions": [
+          {
+            "attrs": {
+              "label": "Document",
+              "value": "document",
+              "valueType": "String"
+            }
+          },
+          {
+            "attrs": {
+              "label": "Variable",
+              "value": "variable",
+              "valueType": "String"
+            }
+          }
+        ],
+        "when": [
+          {
+            "customEqObject": {
+              "conversionType": {
+                "type": "String",
+                "value": "xmlToJson"
+              }
+            },
+            "otherwise": {
+              "unset": true
+            }
+          }
+        ],
+        "defaultPropertyValue": "document",
+        "valueType": "String"
+      },
+      "actual": {
+        "type": "String",
+        "value": "document"
+      }
+    }
+  ]
+}

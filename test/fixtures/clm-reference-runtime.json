@@ -1,0 +1,239 @@
+{
+  "format": "dsdebug.clm-reference-runtime-observations",
+  "version": 1,
+  "verifiedAt": "2026-10-27T05:09:46.376Z",
+  "clmVersion": "26.7.0.2148",
+  "workflow": {
+    "name": "DSDebug Parity Reference Paths",
+    "revision": "1.3",
+    "instanceUid": "bac21251-c4d1-f111-9798-9440c983dcd5",
+    "status": "Completed"
+  },
+  "provenance": "Executed Start → Update Variable → Log → Log → Finish in CLM with synthetic values. No notifications, tasks, documents, or external-service calls. Compiler acceptance was checked separately before publishing. Outputs are the completed activity log, decoded from HTML; no runtime values from other workflows were read.",
+  "scope": "These observations establish the listed lookup and merge cases. They do not prove that arbitrary C# expressions execute successfully, or that expression mutations persist.",
+  "lookupCases": [
+    {
+      "name": "get unqualified date",
+      "expression": "GetVariableValue(\"Date\")",
+      "outcome": "TEXT:10/27/2026",
+      "targetKind": "path"
+    },
+    {
+      "name": "variables unqualified date",
+      "expression": "_context.Variables[\"Date\"].Value",
+      "outcome": "TEXT:",
+      "targetKind": "key"
+    },
+    {
+      "name": "get system date",
+      "expression": "GetVariableValue(\"System.Date\")",
+      "outcome": "TEXT:10/27/2026",
+      "targetKind": "path"
+    },
+    {
+      "name": "variables system date",
+      "expression": "_context.Variables[\"System.Date\"].Value",
+      "outcome": "TEXT:",
+      "targetKind": "key"
+    },
+    {
+      "name": "get root",
+      "expression": "GetVariableValue(\"Payload\")",
+      "outcome": "TEXT:SYNTHETIC_PAYLOAD",
+      "targetKind": "path"
+    },
+    {
+      "name": "get child",
+      "expression": "GetVariableValue(\"Payload.Root.Value\")",
+      "outcome": "TEXT:SYNTHETIC_PAYLOAD",
+      "targetKind": "path"
+    },
+    {
+      "name": "get missing child",
+      "expression": "GetVariableValue(\"Payload.Root.Missing\")",
+      "outcome": "TEXT:",
+      "targetKind": "path"
+    },
+    {
+      "name": "variables root",
+      "expression": "_context.Variables[\"Payload\"].Value",
+      "outcome": "TEXT:System.Xml.XmlElement",
+      "targetKind": "key"
+    },
+    {
+      "name": "variables child",
+      "expression": "_context.Variables[\"Payload.Root.Value\"].Value",
+      "outcome": "TEXT:",
+      "targetKind": "key"
+    },
+    {
+      "name": "xml root",
+      "expression": "_context.XmlVariables[\"Payload\"].ValueString",
+      "outcome": "TEXT:<Root><Value>SYNTHETIC_PAYLOAD</Value></Root>",
+      "targetKind": "key"
+    },
+    {
+      "name": "xml child",
+      "expression": "_context.XmlVariables[\"Payload.Root.Value\"].ValueString",
+      "outcome": "ERROR",
+      "targetKind": "key"
+    },
+    {
+      "name": "get percent",
+      "expression": "GetVariableValue(\"Discount%\")",
+      "outcome": "TEXT:SYNTHETIC_PERCENT",
+      "targetKind": "path"
+    },
+    {
+      "name": "variables percent",
+      "expression": "_context.Variables[\"Discount%\"].Value",
+      "outcome": "TEXT:SYNTHETIC_PERCENT",
+      "targetKind": "key"
+    },
+    {
+      "name": "get local uid",
+      "expression": "GetVariableValue(\"uid\")",
+      "outcome": "TEXT:LOCAL_UID",
+      "targetKind": "path"
+    },
+    {
+      "name": "get reserved system",
+      "expression": "GetVariableValue(\"System.uid\")",
+      "outcome": "NONLOCAL_SYSTEM_VALUE",
+      "targetKind": "path"
+    },
+    {
+      "name": "variables system child",
+      "expression": "_context.Variables[\"System.Root.uid\"].Value",
+      "outcome": "TEXT:",
+      "targetKind": "key"
+    },
+    {
+      "name": "get system child",
+      "expression": "GetVariableValue(\"System.Root.uid\")",
+      "outcome": "TEXT:",
+      "targetKind": "path"
+    },
+    {
+      "name": "xml system child",
+      "expression": "_context.XmlVariables[\"System.Root.uid\"].ValueString",
+      "outcome": "ERROR",
+      "targetKind": "key"
+    }
+  ],
+  "mergeCases": [
+    {
+      "name": "A",
+      "tag": "<%#Variable.A%>",
+      "syntheticValue": "NAME_MARKER_0",
+      "outcome": "NAME_MARKER_0",
+      "expanded": true
+    },
+    {
+      "name": "Discount%",
+      "tag": "<%#Variable.Discount%%>",
+      "syntheticValue": "SYNTHETIC_PERCENT",
+      "outcome": "<%#Variable.Discount%%>",
+      "expanded": false
+    },
+    {
+      "name": "A%B",
+      "tag": "<%#Variable.A%B%>",
+      "syntheticValue": "NAME_MARKER_2",
+      "outcome": "<%#Variable.A%B%>",
+      "expanded": false
+    },
+    {
+      "name": "%",
+      "tag": "<%#Variable.%%>",
+      "syntheticValue": "NAME_MARKER_3",
+      "outcome": "<%#Variable.%%>",
+      "expanded": false
+    },
+    {
+      "name": "A!B",
+      "tag": "<%#Variable.A!B%>",
+      "syntheticValue": "NAME_MARKER_4",
+      "outcome": "NAME_MARKER_4",
+      "expanded": true
+    },
+    {
+      "name": "A=B",
+      "tag": "<%#Variable.A=B%>",
+      "syntheticValue": "NAME_MARKER_5",
+      "outcome": "NAME_MARKER_5",
+      "expanded": true
+    },
+    {
+      "name": "A,B",
+      "tag": "<%#Variable.A,B%>",
+      "syntheticValue": "NAME_MARKER_6",
+      "outcome": "NAME_MARKER_6",
+      "expanded": true
+    },
+    {
+      "name": "A|B",
+      "tag": "<%#Variable.A|B%>",
+      "syntheticValue": "NAME_MARKER_7",
+      "outcome": "NAME_MARKER_7",
+      "expanded": true
+    },
+    {
+      "name": "A[B]",
+      "tag": "<%#Variable.A[B]%>",
+      "syntheticValue": "NAME_MARKER_8",
+      "outcome": "NAME_MARKER_8",
+      "expanded": true
+    },
+    {
+      "name": "A{B}",
+      "tag": "<%#Variable.A{B}%>",
+      "syntheticValue": "NAME_MARKER_9",
+      "outcome": "NAME_MARKER_9",
+      "expanded": true
+    },
+    {
+      "name": "A`B",
+      "tag": "<%#Variable.A`B%>",
+      "syntheticValue": "NAME_MARKER_10",
+      "outcome": "NAME_MARKER_10",
+      "expanded": true
+    },
+    {
+      "name": "A\\B",
+      "tag": "<%#Variable.A\\B%>",
+      "syntheticValue": "NAME_MARKER_11",
+      "outcome": "NAME_MARKER_11",
+      "expanded": true
+    },
+    {
+      "name": "1",
+      "tag": "<%#Variable.1%>",
+      "syntheticValue": "NAME_MARKER_12",
+      "outcome": "NAME_MARKER_12",
+      "expanded": true
+    },
+    {
+      "name": "é",
+      "tag": "<%#Variable.é%>",
+      "syntheticValue": "NAME_MARKER_13",
+      "outcome": "NAME_MARKER_13",
+      "expanded": true
+    },
+    {
+      "name": "日",
+      "tag": "<%#Variable.日%>",
+      "syntheticValue": "NAME_MARKER_14",
+      "outcome": "NAME_MARKER_14",
+      "expanded": true
+    }
+  ],
+  "controls": [
+    "NORMAL_TAG:LOCAL_UID",
+    "XML_TAG:SYNTHETIC_PAYLOAD"
+  ],
+  "rawLogs": {
+    "lookupLog": "get unqualified date:TEXT:10/27/2026 | variables unqualified date:TEXT: | get system date:TEXT:10/27/2026 | variables system date:TEXT: | get root:TEXT:SYNTHETIC_PAYLOAD | get child:TEXT:SYNTHETIC_PAYLOAD | get missing child:TEXT: | variables root:TEXT:System.Xml.XmlElement | variables child:TEXT: | xml root:TEXT:<Root><Value>SYNTHETIC_PAYLOAD</Value></Root> | xml child:ERROR | get percent:TEXT:SYNTHETIC_PERCENT | variables percent:TEXT:SYNTHETIC_PERCENT | get local uid:TEXT:LOCAL_UID | get reserved system:NONLOCAL_SYSTEM_VALUE | variables system child:TEXT: | get system child:TEXT: | xml system child:ERROR",
+    "mergeLog": "NORMAL_TAG:LOCAL_UID | XML_TAG:SYNTHETIC_PAYLOAD | A=NAME_MARKER_0 | Discount%=<%#Variable.Discount%%> | A%B=<%#Variable.A%B%> | %=<%#Variable.%%> | A!B=NAME_MARKER_4 | A=B=NAME_MARKER_5 | A,B=NAME_MARKER_6 | A|B=NAME_MARKER_7 | A[B]=NAME_MARKER_8 | A{B}=NAME_MARKER_9 | A`B=NAME_MARKER_10 | A\\B=NAME_MARKER_11 | 1=NAME_MARKER_12 | é=NAME_MARKER_13 | 日=NAME_MARKER_14"
+  }
+}
