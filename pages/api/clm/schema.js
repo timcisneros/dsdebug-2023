@@ -1,4 +1,5 @@
-import { importClmVariableSchema } from '../../../src/server/clmBrowserSchema';
+import { serviceFailure } from '../../../src/utils/serviceErrors.js';
+import { importClmVariableSchema } from '../../../src/server/clmBrowserSchema.js';
 
 export default async function handler(request, response) {
     if (request.method !== 'POST') {
@@ -9,9 +10,7 @@ export default async function handler(request, response) {
     }
     const { action, xml, uid, displayType } = request.body || {};
     if (typeof xml === 'string' && xml.length > 2_000_000) {
-        return response.status(400).json({
-            error: 'XML input is limited to 2,000,000 characters.',
-        });
+        return response.status(400).json(serviceFailure('SCHEMA_LIMIT'));
     }
     const debugUrl =
         process.env.DSDEBUG_CLM_CATALOG_BROWSER_URL;
@@ -32,12 +31,7 @@ export default async function handler(request, response) {
             configured: true,
             ...result,
         });
-    } catch (error) {
-        return response.status(502).json({
-            error:
-                error instanceof Error
-                    ? error.message
-                    : 'Unable to import the CLM variable schema.',
-        });
+    } catch {
+        return response.status(502).json(serviceFailure('SCHEMA_UNAVAILABLE'));
     }
 }

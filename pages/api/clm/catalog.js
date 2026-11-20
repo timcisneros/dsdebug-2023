@@ -1,7 +1,8 @@
+import { serviceFailure } from '../../../src/utils/serviceErrors.js';
 import {
     fetchClmCatalog,
     supportedKinds,
-} from '../../../src/server/clmCatalog';
+} from '../../../src/server/clmCatalog.js';
 
 export default async function handler(request, response) {
     if (request.method !== 'GET') {
@@ -22,20 +23,13 @@ export default async function handler(request, response) {
         });
     }
     if (query.length > 200) {
-        return response.status(400).json({
-            error: 'Catalog queries are limited to 200 characters.',
-        });
+        return response.status(400).json(serviceFailure('CATALOG_QUERY_LIMIT'));
     }
 
     try {
         const result = await fetchClmCatalog({ kind, query });
         return response.status(200).json(result);
-    } catch (error) {
-        return response.status(502).json({
-            error:
-                error instanceof Error
-                    ? error.message
-                    : 'Unable to load the CLM catalog.',
-        });
+    } catch {
+        return response.status(502).json(serviceFailure('CATALOG_UNAVAILABLE'));
     }
 }

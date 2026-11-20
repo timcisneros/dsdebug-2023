@@ -1,7 +1,8 @@
+import { serviceFailure } from '../../../src/utils/serviceErrors.js';
 import {
     allowedActions,
     requestClmWebServices,
-} from '../../../src/server/clmWebServices';
+} from '../../../src/server/clmWebServices.js';
 
 export default async function handler(request, response) {
     if (!['GET', 'POST'].includes(request.method)) {
@@ -32,12 +33,7 @@ export default async function handler(request, response) {
             wsdl: request.body?.wsdl,
         });
         return response.status(200).json(result);
-    } catch (error) {
-        return response.status(502).json({
-            error:
-                error instanceof Error
-                    ? error.message
-                    : 'Unable to load CLM web services.',
-        });
+    } catch {
+        return response.status(502).json(serviceFailure('WEB_SERVICES_UNAVAILABLE'));
     }
 }
