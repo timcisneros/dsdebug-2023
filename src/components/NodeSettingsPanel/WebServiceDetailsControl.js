@@ -1,3 +1,4 @@
+import { readServiceResponse, serviceErrorMessage } from '../../utils/serviceErrors';
 import { useMemo, useState } from 'react';
 import {
     Box,
@@ -32,13 +33,7 @@ const requestWebServices = async (action, wsdl) => {
                 ? undefined
                 : JSON.stringify({ action, wsdl }),
     });
-    const payload = await response.json();
-    if (!response.ok) {
-        throw new Error(
-            payload.error || 'Unable to load CLM web services.'
-        );
-    }
-    return payload;
+    return readServiceResponse(response, 'WEB_SERVICES_UNAVAILABLE');
 };
 
 export default function WebServiceDetailsControl({ value, onChange }) {
@@ -75,9 +70,7 @@ export default function WebServiceDetailsControl({ value, onChange }) {
             return result;
         } catch (requestError) {
             setError(
-                requestError instanceof Error
-                    ? requestError.message
-                    : 'Unable to load CLM web services.'
+                serviceErrorMessage(requestError, 'WEB_SERVICES_UNAVAILABLE')
             );
             return null;
         } finally {
@@ -205,8 +198,7 @@ export default function WebServiceDetailsControl({ value, onChange }) {
                                     )}
                                     {configured === false && (
                                         <Text color="gray.600">
-                                            Live CLM web-service access is
-                                            not configured.
+                                            {serviceErrorMessage(null, 'WEB_SERVICES_UNAVAILABLE')}
                                         </Text>
                                     )}
                                     {view === 'list' && (

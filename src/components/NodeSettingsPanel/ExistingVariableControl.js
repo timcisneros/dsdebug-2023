@@ -4,6 +4,7 @@ import {
     NativeSelect,
 } from '@chakra-ui/react';
 import { FiPlus, FiTrash2 } from 'react-icons/fi';
+import { FieldAnchor } from './FieldNavigation';
 import { useWorkflowMetadata } from '../../contexts/NodeContext';
 import {
     createVariableReference,
@@ -16,15 +17,16 @@ const VariableSelect = ({
     onChange,
     onRemove,
 }) => {
+    const storedName = typeof value === 'string' ? value : value?.value;
     const referencedVariable = variables.find(
-        (variable) => variable.value.name === value?.value
+        (variable) => variable.value.name === storedName
     );
     return (
         <Flex gap={2} width="100%">
             <NativeSelect.Root flex="1">
                 <NativeSelect.Field
                     aria-label="Workflow variable"
-                    value={referencedVariable?.value.name || value?.value || ''}
+                    value={storedName || ''}
                     onChange={(event) => {
                         const variable = variables.find(
                             (candidate) =>
@@ -33,15 +35,15 @@ const VariableSelect = ({
                         );
                         if (variable) {
                             onChange(
-                                createVariableReference(variable)
+                                typeof value === 'string' ? variable.value.name : createVariableReference(variable)
                             );
                         }
                     }}
                 >
                     <option value="" />
-                    {!referencedVariable && value?.value && (
-                        <option value={value.value}>
-                            {value.value} (unavailable)
+                    {!referencedVariable && storedName && (
+                        <option value={storedName}>
+                            {storedName}
                         </option>
                     )}
                     {variables.map((variable) => (
@@ -98,8 +100,8 @@ export default function ExistingVariableControl({
     return (
         <Flex direction="column" gap={2} width="100%">
             {values.map((item, index) => (
+                <FieldAnchor key={`${item?.type || 'variable'}-${item?.value || index}`} path={String(index)}>
                 <VariableSelect
-                    key={`${item?.type || 'variable'}-${item?.value || index}`}
                     variables={variables}
                     value={item}
                     onChange={(nextValue) =>
@@ -120,6 +122,7 @@ export default function ExistingVariableControl({
                         )
                     }
                 />
+                </FieldAnchor>
             ))}
             <Button
                 size="sm"

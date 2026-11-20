@@ -1,6 +1,8 @@
 import {
     useCallback,
     useEffect,
+    useId,
+    useImperativeHandle,
     useMemo,
     useRef,
     useState,
@@ -13,6 +15,7 @@ import {
     Checkbox,
     NativeSelect,
     Box,
+    Heading,
     RadioGroup,
     Textarea,
     Text,
@@ -20,7 +23,7 @@ import {
     IconButton,
     Badge,
 } from '@chakra-ui/react';
-import { FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiChevronRight, FiEye, FiEyeOff } from 'react-icons/fi';
 import {
     usePanelVisibility,
     useWorkflowActions,
@@ -32,6 +35,7 @@ import StructuredField from './StructuredField';
 import SpringCMChooser from './SpringCMChooser';
 import OutputVariableControl from './OutputVariableControl';
 import ExistingVariableControl from './ExistingVariableControl';
+import { knownClmVariableTypes } from '../../utils/clmVariableTypes';
 import ESignatureRecipientsControl from './ESignatureRecipientsControl';
 import ESignatureDocumentsControl from './ESignatureDocumentsControl';
 import ChildWorkflowControl from './ChildWorkflowControl';
@@ -40,12 +44,18 @@ import ImportedJsonControl from './ImportedJsonControl';
 import ExpressionBuilder from './ExpressionBuilder';
 import WebServiceDetailsControl from './WebServiceDetailsControl';
 import RichTextControl from './RichTextControl';
-import { displayNameMapping } from './InputData';
-import { stepFieldDefaultMapping } from '../SidePanel/Steps/StepData';
+import { FieldNavigationContext, clearTraceField, revealTraceField } from './FieldNavigation';
+import { formatTraceLocation } from '../../utils/traceLocation';
 import {
-    applyDraftValues,
-    updateValueAtPath,
-} from '../../utils/nodeDraft';
+    getDisplayName,
+    getNodeValidationErrors,
+    getPathParts,
+    getValueAtPath,
+    getVisibleFieldConfigs,
+    groupVisibleFields,
+    hydrateSelectedNodeFields,
+} from './fieldPresentation';
+import { applyDraftValues } from '../../utils/nodeDraft';
 import {
     coerceFieldInputValue,
     createFieldDraft,
@@ -57,171 +67,6 @@ import {
 import {
     hasFieldValue,
 } from '../../utils/fieldValidation';
-import {
-    getImportedFieldConfigs,
-} from '../../utils/importedFieldConfiguration';
-import {
-    isClmContractFieldVisible,
-} from '../../utils/clmEditorContracts';
-
-const pathPartsCache = new Map();
-const getPathParts = (path) => {
-    let pathParts = pathPartsCache.get(path);
-    if (!pathParts) {
-        pathParts = path.split('.');
-        pathPartsCache.set(path, pathParts);
-    }
-    return pathParts;
-};
-
-const compiledDisplayNameMapping = Object.fromEntries(
-    Object.entries(displayNameMapping).map(([activityName, fieldConfigs]) => [
-        activityName,
-        fieldConfigs.map((fieldConfig) => ({
-            ...fieldConfig,
-            pathParts: getPathParts(fieldConfig.path),
-            dependencyConfigs: (
-                Array.isArray(fieldConfig.config?.dependsOn)
-                    ? fieldConfig.config.dependsOn
-                    : fieldConfig.config?.dependsOn
-                      ? [fieldConfig.config.dependsOn]
-                      : []
-            ).map((dependency) => ({
-                ...dependency,
-                pathParts: getPathParts(dependency.path),
-            })),
-        })),
-    ])
-);
-
-const getActivityFieldConfigs = (activityName) =>
-    compiledDisplayNameMapping[activityName] ||
-    compiledDisplayNameMapping.default;
-
-const doesPathMatchPattern = (patternParts, pathParts) =>
-    patternParts.length === pathParts.length &&
-    patternParts.every(
-        (patternPart, index) =>
-            patternPart === '*' || patternPart === pathParts[index]
-    );
-
-const getDisplayName = (path, activityName) => {
-    const pathParts = getPathParts(path);
-    const matchingConfig = getActivityFieldConfigs(activityName).find(
-        (config) => doesPathMatchPattern(config.pathParts, pathParts)
-    );
-    return matchingConfig?.config?.displayName || path;
-};
-
-const getValueAtPath = (currentValue, pathParts, pathIndex = 0) => {
-    if (pathIndex === pathParts.length) return currentValue;
-    if (currentValue === null || currentValue === undefined) return undefined;
-
-    const currentPart = pathParts[pathIndex];
-    if (currentPart === '*') {
-        const values = Array.isArray(currentValue)
-            ? currentValue
-            : Object.values(currentValue);
-        for (const value of values) {
-            const result = getValueAtPath(value, pathParts, pathIndex + 1);
-            if (result !== undefined) return result;
-        }
-        return undefined;
-    }
-
-    return getValueAtPath(
-        currentValue[currentPart],
-        pathParts,
-        pathIndex + 1
-    );
-};
-
-export const getNodeFieldConfigs = (node) => {
-    const activityName = node?.data?.activityName || 'default';
-    const configuredFields = getActivityFieldConfigs(activityName);
-    return [
-        ...configuredFields,
-        ...getImportedFieldConfigs(node, configuredFields),
-    ];
-};
-
-export const getVisibleFieldConfigs = (node) =>
-    getNodeFieldConfigs(node).filter((fieldConfig) => {
-        if (
-            fieldConfig.config?.editorVisible === false ||
-            fieldConfig.path ===
-                'data.customActionButtonMode.value'
-        ) {
-            return false;
-        }
-        if (
-            !isClmContractFieldVisible(
-                node,
-                fieldConfig.config?.visibilityRules
-            )
-        ) {
-            return false;
-        }
-        return fieldConfig.dependencyConfigs.every((dependency) => {
-            const dependencyValue = getValueAtPath(node, dependency.pathParts);
-            const actualValue = dependencyValue?.value ?? dependencyValue;
-            return actualValue === dependency.value;
-        });
-    });
-
-export const hydrateSelectedNodeFields = (node) => {
-    const activityName = node?.data?.activityName;
-    const defaults = stepFieldDefaultMapping[activityName]?.type;
-    if (!defaults) return node;
-
-    const configuredProperties = new Set(
-        getActivityFieldConfigs(activityName)
-            .filter(
-                (field) =>
-                    field.pathParts?.length === 3 &&
-                    field.pathParts[0] === 'data' &&
-                    field.pathParts[2] === 'value'
-            )
-            .map((field) => field.pathParts[1])
-    );
-
-    return Object.entries(defaults).reduce(
-        (hydratedNode, [property, wrapper]) => {
-            if (
-                !configuredProperties.has(property) ||
-                hydratedNode.data?.[property] !== undefined ||
-                !wrapper ||
-                typeof wrapper.type !== 'string'
-            ) {
-                return hydratedNode;
-            }
-            return updateValueAtPath(
-                hydratedNode,
-                ['data', property],
-                structuredClone(wrapper)
-            );
-        },
-        node
-    );
-};
-
-export const getNodeValidationErrors = (node) =>
-    getVisibleFieldConfigs(node)
-        .filter(
-            (field) =>
-                field.config?.required &&
-                !hasFieldValue(
-                    field,
-                    getValueAtPath(node, field.pathParts)
-                )
-        )
-        .map((field) => ({
-            path: field.path,
-            displayName: getDisplayName(
-                field.path,
-                node?.data?.activityName || 'default'
-            ),
-        }));
 
 const withValidationState = (
     node,
@@ -268,6 +113,7 @@ const SettingsCheckbox = ({ checked, onCheckedChange, children }) => (
 
 const SettingsField = memo(function SettingsField({
     field,
+    fieldOwner,
     inputValue,
     editedNode,
     currentActivityName,
@@ -281,6 +127,12 @@ const SettingsField = memo(function SettingsField({
     const isError =
         field.config?.required && !hasFieldValue(field, inputValue);
     const serializedField = getSerializedField(editedNode, field);
+    const userInput = (currentActivityName === 'ResourceVariableActivity' && field.path === 'data.to.value') ||
+        (currentActivityName === 'FindUserActivity' && ['data.searchField.value', 'data.searchValue.value'].includes(field.path));
+    const directUserVariable = userInput && serializedField?.type === 'Variable' &&
+        typeof inputValue?.value === 'string' && typeof inputValue?.type === 'string';
+    const directResourceText = currentActivityName === 'ResourceVariableActivity' && field.path === 'data.to.value' &&
+        serializedField?.type === 'String' && typeof inputValue === 'string';
     const isExpression =
         serializedField?.type === 'Expression' ||
         (inputValue &&
@@ -318,7 +170,7 @@ const SettingsField = memo(function SettingsField({
             value={
                 isExpression
                     ? serializedField
-                    : { type: 'Expression', value: undefined }
+                    : undefined
             }
             onSave={saveExpression}
             onClear={clearExpression}
@@ -326,7 +178,12 @@ const SettingsField = memo(function SettingsField({
     ) : null;
 
     return (
+        <FieldNavigationContext.Provider value={{ owner: fieldOwner, path: field.path }}>
         <Field.Root
+            data-field-owner={fieldOwner}
+            data-field-path={field.path}
+            data-field-root="true"
+            tabIndex={-1}
             required={field.config.required}
             invalid={isError}
             width="100%"
@@ -380,6 +237,23 @@ const SettingsField = memo(function SettingsField({
                 >
                     {inputValue.code || 'Empty expression'}
                 </Box>
+            ) : directUserVariable ? (
+                <ExistingVariableControl
+                    control={{ variableTypes: [...knownClmVariableTypes] }}
+                    value={inputValue}
+                    onChange={(nextValue) => handleStructuredNodeUpdate(updateConfiguredField(editedNode, field, nextValue))}
+                />
+            ) : directResourceText ? (
+                <Input
+                    aria-label={field.config.displayName || 'User'}
+                    value={inputValue}
+                    onChange={(event) => handleStructuredNodeUpdate(updateConfiguredField(editedNode, field, event.target.value))}
+                />
+            ) : field.config.type === 'ReadOnly' ? (
+                <Textarea
+                    readOnly
+                    value={typeof inputValue === 'string' ? inputValue : JSON.stringify(inputValue, null, 2) ?? ''}
+                />
             ) : field.config.type === 'Bool' ? (
                 <CustomCheckbox
                     editedNode={editedNode}
@@ -658,6 +532,7 @@ const SettingsField = memo(function SettingsField({
                 <Field.ErrorText>This field is required.</Field.ErrorText>
             )}
         </Field.Root>
+        </FieldNavigationContext.Provider>
     );
 }, (previousProps, nextProps) => {
     const fieldType = nextProps.field.config.type;
@@ -665,6 +540,7 @@ const SettingsField = memo(function SettingsField({
 
     return (
         previousProps.field === nextProps.field &&
+        previousProps.fieldOwner === nextProps.fieldOwner &&
         previousProps.inputValue === nextProps.inputValue &&
         previousProps.currentActivityName === nextProps.currentActivityName &&
         previousProps.displayPaths === nextProps.displayPaths &&
@@ -679,9 +555,19 @@ const SettingsField = memo(function SettingsField({
     );
 });
 
-const DeepFieldExplorer = ({ selectedNode }) => {
+const DeepFieldExplorer = ({ selectedNode, ref }) => {
     const { handleUpdateNode } = useWorkflowActions();
     const { isVisible, handleToggleVisibility } = usePanelVisibility();
+    const fieldOwner = useId();
+    const additionalFieldsRef = useRef(null);
+    const [fieldNavigation, setFieldNavigation] = useState(null);
+    const handledFieldNavigation = useRef(null);
+    useImperativeHandle(ref, () => ({
+        revealField: (reference) => {
+            clearTraceField(fieldOwner);
+            setFieldNavigation(reference ? { ...reference } : null);
+        },
+    }), [fieldOwner]);
     const synchronizedNode = useMemo(() => {
         const hydratedNode =
             hydrateSelectedNodeFields(selectedNode);
@@ -707,13 +593,9 @@ const DeepFieldExplorer = ({ selectedNode }) => {
         synchronizedNodeRef.current = synchronizedNode;
     }, [synchronizedNode]);
 
-    useEffect(() => {
-        if (synchronizedNode === selectedNode) return;
-        const frameId = requestAnimationFrame(() =>
-            handleUpdateNode(synchronizedNode)
-        );
-        return () => cancelAnimationFrame(frameId);
-    }, [handleUpdateNode, selectedNode, synchronizedNode]);
+    // Hydrated defaults belong to the editor draft. Opening settings (including
+    // navigation from a trace) must not modify the export or create undo history.
+    // The persistence handlers below commit them only after an explicit edit.
 
     // const [displayOptions, setDisplayOptions] = useState({
     //     json: false, index: false, paths: false,
@@ -751,6 +633,39 @@ const DeepFieldExplorer = ({ selectedNode }) => {
         () => getVisibleFieldConfigs(editedNode),
         [editedNode]
     );
+    const activityName = editedNode?.data?.activityName || 'default';
+    const fieldGroups = useMemo(
+        () => groupVisibleFields(activityName, visibleFields),
+        [activityName, visibleFields]
+    );
+    const navigationProperty = fieldNavigation?.path?.split('.')[0];
+    const hasNavigationField = visibleFields.some((field) => field.pathParts[1] === navigationProperty);
+    const navigationInAdditionalFields = fieldGroups.some((group) => group.collapsible &&
+        group.fields.some((field) => field.pathParts[1] === navigationProperty));
+    // A trace may point at an imported field excluded by CLM visibility rules,
+    // or at a declaration managed in the Variables pane. Inspect its stored
+    // value without enabling that field or changing the workflow configuration.
+    const inspectedValue = fieldNavigation && !hasNavigationField
+        ? getValueAtPath(selectedNode.data, getPathParts(fieldNavigation.path)) : undefined;
+    useEffect(() => {
+        if (!isVisible || !fieldNavigation || handledFieldNavigation.current === fieldNavigation) return;
+        handledFieldNavigation.current = fieldNavigation;
+        if (navigationInAdditionalFields && additionalFieldsRef.current) {
+            additionalFieldsRef.current.open = true;
+        }
+        return revealTraceField(fieldOwner, fieldNavigation);
+    }, [fieldNavigation, fieldOwner, isVisible, navigationInAdditionalFields]);
+
+    const commitDraftValues = useCallback((values) => {
+        const original = synchronizedNodeRef.current;
+        const changedProperties = new Set([...values.keys()]
+            .map((path) => getPathParts(path)[1]).filter(Boolean));
+        const updated = synchronizeConditionalFields(
+            applyNodeDraftValues(original, values),
+            changedProperties
+        );
+        handleUpdateNode(updated, original.data);
+    }, [handleUpdateNode]);
 
     const scheduleNodePersistence = useCallback(
         (nextDraftValues) => {
@@ -759,20 +674,7 @@ const DeepFieldExplorer = ({ selectedNode }) => {
             persistenceTimerRef.current = setTimeout(() => {
                 if (pendingDraftValuesRef.current !== nextDraftValues) return;
                 pendingDraftValuesRef.current = null;
-                const updatedNode = applyNodeDraftValues(
-                    synchronizedNodeRef.current,
-                    nextDraftValues
-                );
-                handleUpdateNode(
-                    synchronizeConditionalFields(
-                        updatedNode,
-                        new Set(
-                            [...nextDraftValues.keys()]
-                                .map((path) => getPathParts(path)[1])
-                                .filter(Boolean)
-                        )
-                    )
-                );
+                commitDraftValues(nextDraftValues);
                 setDraftValues((currentDraftValues) =>
                     currentDraftValues === nextDraftValues
                         ? new Map()
@@ -780,7 +682,7 @@ const DeepFieldExplorer = ({ selectedNode }) => {
                 );
             }, 180);
         },
-        [handleUpdateNode]
+        [commitDraftValues]
     );
 
     const persistPendingNode = useCallback((clearDraft) => {
@@ -788,21 +690,9 @@ const DeepFieldExplorer = ({ selectedNode }) => {
         const pendingDraftValues = pendingDraftValuesRef.current;
         if (!pendingDraftValues) return;
         pendingDraftValuesRef.current = null;
-        handleUpdateNode(
-            synchronizeConditionalFields(
-                applyNodeDraftValues(
-                    synchronizedNodeRef.current,
-                    pendingDraftValues
-                ),
-                new Set(
-                    [...pendingDraftValues.keys()]
-                        .map((path) => getPathParts(path)[1])
-                        .filter(Boolean)
-                )
-            )
-        );
+        commitDraftValues(pendingDraftValues);
         if (clearDraft) setDraftValues(new Map());
-    }, [handleUpdateNode]);
+    }, [commitDraftValues]);
 
     const flushNodePersistence = useCallback(
         () => persistPendingNode(true),
@@ -842,7 +732,7 @@ const DeepFieldExplorer = ({ selectedNode }) => {
             clearTimeout(persistenceTimerRef.current);
             pendingDraftValuesRef.current = null;
             setDraftValues(new Map());
-            handleUpdateNode(validatedNode);
+            handleUpdateNode(validatedNode, synchronizedNodeRef.current.data);
         },
         [handleUpdateNode]
     );
@@ -850,6 +740,7 @@ const DeepFieldExplorer = ({ selectedNode }) => {
     return (
         <>
             <IconButton
+                aria-label={isVisible ? 'Hide step settings' : 'Show step settings'}
                 pos="absolute"
                 right={5}
                 top="64px"
@@ -861,7 +752,10 @@ const DeepFieldExplorer = ({ selectedNode }) => {
             </IconButton>
             {isVisible && (
                 <Box
+                    role="region"
+                    aria-label="Step settings"
                     w="20rem"
+                    flexShrink={0}
                     backgroundColor="#fff"
                     borderLeft="1px solid #ccc"
                     overflowY="auto"
@@ -887,21 +781,19 @@ const DeepFieldExplorer = ({ selectedNode }) => {
                         </Flex>
                         <Box>
                             <Box p={4}>
-                                <VStack gap={4}>
-                                    {visibleFields.map((field) => (
+                                <VStack gap={6} align="stretch">
+                                    {fieldGroups.map((group) => {
+                                        const fields = group.fields.map((field) => (
                                             <SettingsField
                                                 key={field.path}
                                                 field={field}
+                                                fieldOwner={fieldOwner}
                                                 inputValue={getValueAtPath(
                                                     editedNode,
                                                     field.pathParts
                                                 )}
                                                 editedNode={editedNode}
-                                                currentActivityName={
-                                                    editedNode?.data
-                                                        ?.activityName ||
-                                                    'default'
-                                                }
+                                                currentActivityName={activityName}
                                                 displayPaths={displayPaths}
                                                 displayIsArray={
                                                     displayIsArray
@@ -919,7 +811,31 @@ const DeepFieldExplorer = ({ selectedNode }) => {
                                                     getNestedValue
                                                 }
                                             />
-                                        ))}
+                                        ));
+                                        if (group.collapsible) return (
+                                            <Box as="details" ref={additionalFieldsRef} key={group.key} className="additional-step-fields">
+                                                <Box as="summary" fontWeight="semibold" fontSize="sm">
+                                                    <FiChevronRight aria-hidden="true" focusable="false" />
+                                                    {group.label}
+                                                </Box>
+                                                <VStack mt={4} gap={4} align="stretch">{fields}</VStack>
+                                            </Box>
+                                        );
+                                        return (
+                                            <VStack key={group.key} as={group.label ? 'section' : 'div'}
+                                                aria-label={group.label || undefined} gap={4} align="stretch">
+                                                {group.label && <Heading as="h3" size="sm">{group.label}</Heading>}
+                                                {fields}
+                                            </VStack>
+                                        );
+                                    })}
+                                    {fieldNavigation && !hasNavigationField && (
+                                        <Field.Root data-field-owner={fieldOwner} data-field-path={`data.${fieldNavigation.path}`} tabIndex={-1}>
+                                            <Field.Label>{formatTraceLocation(fieldNavigation)}</Field.Label>
+                                            <Textarea readOnly value={typeof inspectedValue === 'string' ? inspectedValue : JSON.stringify(inspectedValue, null, 2) ?? ''} />
+                                            <Field.HelperText>This stored value is not editable in the current step settings.</Field.HelperText>
+                                        </Field.Root>
+                                    )}
                                 </VStack>
                             </Box>
                         </Box>

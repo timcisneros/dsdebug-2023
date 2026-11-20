@@ -15,6 +15,28 @@ a {
     box-sizing: border-box;
 }
 
+.additional-step-fields > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.additional-step-fields > summary::-webkit-details-marker {
+    display: none;
+}
+
+.additional-step-fields > summary > svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+}
+
+.additional-step-fields[open] > summary > svg {
+    transform: rotate(90deg);
+}
+
 .react-flow__node-StepNode {
     background-color: white;
 }

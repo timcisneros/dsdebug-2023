@@ -310,9 +310,7 @@ const CollapsibleTree = ({ definedVariable }) => {
                       value: {
                           ...definedVariable.value,
                           description,
-                          isSecret:
-                              variableType === 'Text' &&
-                              isSecret === true,
+                          isSecret: isSecret === true,
                       },
                   }
                 : createDefinedVariableForType(variableType, {
@@ -594,9 +592,6 @@ const CollapsibleTree = ({ definedVariable }) => {
                                     const nextType =
                                         event.target.value;
                                     setVariableType(nextType);
-                                    if (nextType !== 'Text') {
-                                        setIsSecret(false);
-                                    }
                                 }}
                             >
                                 {variableTypeOptions.map(
@@ -615,7 +610,6 @@ const CollapsibleTree = ({ definedVariable }) => {
                     </Field.Root>
                     <Checkbox.Root
                         checked={isSecret}
-                        disabled={variableType !== 'Text'}
                         onCheckedChange={({ checked }) =>
                             setIsSecret(checked === true)
                         }
@@ -667,6 +661,9 @@ const CollapsibleTree = ({ definedVariable }) => {
                                     }
                                 >
                                     <option value="" />
+                                    {iteratorPath && !iteratorSelections.some(selection => selection.value === iteratorPath) && (
+                                        <option value={iteratorPath}>{iteratorPath}</option>
+                                    )}
                                     {iteratorSelections.map(
                                         (selection) => (
                                             <option

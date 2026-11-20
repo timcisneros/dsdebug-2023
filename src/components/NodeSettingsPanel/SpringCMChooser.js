@@ -18,6 +18,7 @@ import {
     sourceUsesGuid,
 } from '../../utils/springCMChooserValue';
 import TenantCatalogSearch from './TenantCatalogSearch';
+import { FieldAnchor, useFieldPath } from './FieldNavigation';
 
 const sourceLabels = {
     default: 'Default',
@@ -101,6 +102,7 @@ export default function SpringCMChooser({
     isArray,
     onChange,
 }) {
+    const field = useFieldPath();
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState(() =>
         value === undefined ? undefined : structuredClone(value)
@@ -155,7 +157,8 @@ export default function SpringCMChooser({
                 const source = getChooserSource(item, control);
                 const unverified = source === 'preserved';
                 return (
-                    <Box
+                    <FieldAnchor
+                        path={isArray ? String(index) : ''}
                         key={index}
                         borderWidth="1px"
                         borderColor="gray.200"
@@ -220,6 +223,7 @@ export default function SpringCMChooser({
                                 tenant-backed editor is unavailable.
                             </Text>
                         ) : source === 'variable' ? (
+                            <FieldAnchor path="value.value" width="100%">
                             <NativeSelect.Root width="100%">
                                 <NativeSelect.Field
                                     aria-label="Workflow variable"
@@ -242,6 +246,9 @@ export default function SpringCMChooser({
                                     }}
                                 >
                                     <option value="" />
+                                    {readChooserValue(item) && !filteredVariables.some(variable => variable.value.name === readChooserValue(item)) && (
+                                        <option value={readChooserValue(item)}>{readChooserValue(item)}</option>
+                                    )}
                                     {filteredVariables.map((variable) => (
                                         <option
                                             key={variable.value.name}
@@ -254,12 +261,14 @@ export default function SpringCMChooser({
                                 </NativeSelect.Field>
                                 <NativeSelect.Indicator />
                             </NativeSelect.Root>
+                            </FieldAnchor>
                         ) : source === 'default' ? (
                             <Text fontSize="sm" color="gray.600">
                                 Use the workflow&apos;s default
                                 participant.
                             </Text>
                         ) : (
+                            <FieldAnchor path={typeof item?.value === 'object' ? 'value.value' : 'value'} width="100%">
                             <Input
                                 aria-label={sourceLabels[source] || source}
                                 placeholder={
@@ -280,8 +289,9 @@ export default function SpringCMChooser({
                                     )
                                 }
                             />
+                            </FieldAnchor>
                         )}
-                    </Box>
+                    </FieldAnchor>
                 );
             })}
             {(isArray || items.length === 0) && (
@@ -346,6 +356,8 @@ export default function SpringCMChooser({
     return (
         <>
             <Button
+                data-field-owner={field.owner}
+                data-field-editor={field.path}
                 width="100%"
                 variant="outline"
                 onClick={() => {
@@ -366,11 +378,12 @@ export default function SpringCMChooser({
                 }
                 size="lg"
                 placement="center"
+                scrollBehavior="inside"
             >
                 <Portal>
                     <Dialog.Backdrop />
                     <Dialog.Positioner>
-                        <Dialog.Content>
+                        <Dialog.Content data-field-owner={field.owner} data-field-path={field.path} data-field-dialog={field.path} tabIndex={-1}>
                             <Dialog.Header>
                                 <Dialog.Title>{details.title}</Dialog.Title>
                             </Dialog.Header>

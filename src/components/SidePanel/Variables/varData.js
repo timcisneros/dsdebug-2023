@@ -523,8 +523,7 @@ export const createDefinedVariableForType = (
             description,
             displayType,
             ...clonedTemplate.value,
-            isSecret:
-                displayType === 'Text' ? isSecret === true : false,
+            isSecret: isSecret === true,
         },
     };
 };

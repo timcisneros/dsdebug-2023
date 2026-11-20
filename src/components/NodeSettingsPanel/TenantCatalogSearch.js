@@ -1,3 +1,4 @@
+import { readServiceResponse, serviceErrorMessage } from '../../utils/serviceErrors';
 import { useState } from 'react';
 import {
     Button,
@@ -25,12 +26,7 @@ export default function TenantCatalogSearch({
             const response = await fetch(
                 `/api/clm/catalog?kind=${encodeURIComponent(kind)}&query=${encodeURIComponent(query)}`
             );
-            const payload = await response.json();
-            if (!response.ok) {
-                throw new Error(
-                    payload.error || 'Unable to search the CLM catalog.'
-                );
-            }
+            const payload = await readServiceResponse(response, 'CATALOG_UNAVAILABLE');
             setConfigured(payload.configured === true);
             const nextItems = Array.isArray(payload.items)
                 ? payload.items
@@ -46,9 +42,7 @@ export default function TenantCatalogSearch({
             );
         } catch (searchError) {
             setError(
-                searchError instanceof Error
-                    ? searchError.message
-                    : 'Unable to search the CLM catalog.'
+                serviceErrorMessage(searchError, 'CATALOG_UNAVAILABLE')
             );
         } finally {
             setLoading(false);
@@ -75,7 +69,7 @@ export default function TenantCatalogSearch({
             </Flex>
             {configured === false && (
                 <Text fontSize="sm" color="gray.600">
-                    Live CLM catalog access is not configured.
+                    {serviceErrorMessage(null, 'CATALOG_UNAVAILABLE')}
                 </Text>
             )}
             {error && (

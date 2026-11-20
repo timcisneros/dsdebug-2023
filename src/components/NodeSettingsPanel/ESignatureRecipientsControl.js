@@ -13,6 +13,7 @@ import {
 import { FiPlus, FiTrash2 } from 'react-icons/fi';
 import { useWorkflowMetadata } from '../../contexts/NodeContext';
 import ExpressionBuilder from './ExpressionBuilder';
+import { FieldAnchor, useFieldPath } from './FieldNavigation';
 import TenantCatalogSearch from './TenantCatalogSearch';
 import {
     createESignatureRecipient,
@@ -36,6 +37,7 @@ const readReferenceValue = (reference) => {
 
 const ReferenceEditor = ({
     label,
+    path,
     reference,
     modes,
     variables,
@@ -51,7 +53,7 @@ const ReferenceEditor = ({
         ? selectableModes
         : [mode, ...selectableModes];
     return (
-        <Box width="100%">
+        <FieldAnchor path={path} width="100%">
             <Flex align="center" gap={2} mb={1}>
                 <Text as="label" flex="1" fontSize="sm">
                     {label}
@@ -90,6 +92,7 @@ const ReferenceEditor = ({
                 </NativeSelect.Root>
                 {modes.includes('expression') && (
                     <ExpressionBuilder
+                        valuePath="value"
                         label={label}
                         value={reference}
                         onSave={(expression) =>
@@ -181,7 +184,7 @@ const ReferenceEditor = ({
                     />
                 </Box>
             )}
-        </Box>
+        </FieldAnchor>
     );
 };
 
@@ -201,6 +204,7 @@ export default function ESignatureRecipientsControl({
     value,
     onChange,
 }) {
+    const field = useFieldPath();
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState(() =>
         Array.isArray(value) ? structuredClone(value) : []
@@ -276,7 +280,8 @@ export default function ESignatureRecipientsControl({
                         )
                     );
                 return (
-                    <Box
+                    <FieldAnchor
+                        path={`${index}.value`}
                         key={index}
                         borderWidth="1px"
                         borderColor="gray.200"
@@ -308,6 +313,7 @@ export default function ESignatureRecipientsControl({
                         </Flex>
                         <Flex direction="column" gap={3}>
                             <ReferenceEditor
+                                path="recipient"
                                 label="Recipient"
                                 reference={details.recipient}
                                 modes={[
@@ -338,6 +344,7 @@ export default function ESignatureRecipientsControl({
                             ) && (
                                 <>
                                     <ReferenceEditor
+                                        path="firstName"
                                         label="First name"
                                         reference={details.firstName}
                                         modes={[
@@ -356,6 +363,7 @@ export default function ESignatureRecipientsControl({
                                         }
                                     />
                                     <ReferenceEditor
+                                        path="lastName"
                                         label="Last name"
                                         reference={details.lastName}
                                         modes={[
@@ -381,6 +389,7 @@ export default function ESignatureRecipientsControl({
                                         Recipient type
                                     </Text>
                                     <ExpressionBuilder
+                                        valuePath="recipientType.value"
                                         label="Recipient type"
                                         value={recipientTypeReference}
                                         onSave={(expression) =>
@@ -452,6 +461,7 @@ export default function ESignatureRecipientsControl({
                                 </NativeSelect.Root>
                             </Box>
                             <ReferenceEditor
+                                path="templateRole"
                                 label="Template role"
                                 reference={details.templateRole}
                                 modes={['literal', 'expression']}
@@ -497,6 +507,7 @@ export default function ESignatureRecipientsControl({
                                     Authentication
                                     </Text>
                                     <ExpressionBuilder
+                                        valuePath="recipientAuthenticationType.value"
                                         label="Authentication"
                                         value={authenticationReference}
                                         onSave={(expression) =>
@@ -649,6 +660,7 @@ export default function ESignatureRecipientsControl({
                                 details.host?.type === 'Expression') && (
                                 <>
                                     <ReferenceEditor
+                                        path="host"
                                         label="Host"
                                         reference={details.host}
                                         modes={[
@@ -674,6 +686,7 @@ export default function ESignatureRecipientsControl({
                                         }
                                     />
                                     <ReferenceEditor
+                                        path="hostFirstName"
                                         label="Host first name"
                                         reference={
                                             details.hostFirstName
@@ -694,6 +707,7 @@ export default function ESignatureRecipientsControl({
                                         }
                                     />
                                     <ReferenceEditor
+                                        path="hostLastName"
                                         label="Host last name"
                                         reference={details.hostLastName}
                                         modes={[
@@ -714,7 +728,7 @@ export default function ESignatureRecipientsControl({
                                 </>
                             )}
                         </Flex>
-                    </Box>
+                    </FieldAnchor>
                 );
             })}
             <Button
@@ -756,7 +770,7 @@ export default function ESignatureRecipientsControl({
 
     return (
         <>
-            <Button width="100%" variant="outline" onClick={openEditor}>
+            <Button data-field-owner={field.owner} data-field-editor={field.path} width="100%" variant="outline" onClick={openEditor}>
                 {Array.isArray(value) && value.length > 0
                     ? `Edit Recipients (${value.length})`
                     : 'Add Recipients'}
@@ -768,11 +782,12 @@ export default function ESignatureRecipientsControl({
                 }
                 size="xl"
                 placement="center"
+                scrollBehavior="inside"
             >
                 <Portal>
                     <Dialog.Backdrop />
                     <Dialog.Positioner>
-                        <Dialog.Content>
+                        <Dialog.Content data-field-owner={field.owner} data-field-path={field.path} data-field-dialog={field.path} tabIndex={-1}>
                             <Dialog.Header>
                                 <Dialog.Title>Add Recipients</Dialog.Title>
                             </Dialog.Header>

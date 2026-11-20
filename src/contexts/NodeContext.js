@@ -60,7 +60,7 @@ export const useWorkflowHistory = () => useContext(WorkflowHistoryContext);
 export const usePanelVisibility = () => useContext(PanelVisibilityContext);
 export const useSelection = () => useContext(SelectionContext);
 
-export const NodeProvider = ({ children }) => {
+export const NodeProvider = ({ children, initialWorkflow = initialData, initialName = defaultWorkflowName.value }) => {
     const [selectedNodeIds, setSelectedNodeIds] = useState(null);
     const [selectedEdgeId, setSelectedEdgeId] = useState(null);
     const [selectionRevision, setSelectionRevision] = useState(0);
@@ -69,8 +69,8 @@ export const NodeProvider = ({ children }) => {
         null,
         () =>
             createWorkflowHistory(
-                initialData,
-                defaultWorkflowName,
+                initialWorkflow,
+                { type: 'String', value: initialName },
                 defaultDefinedVariables
             )
     );
@@ -157,7 +157,7 @@ export const NodeProvider = ({ children }) => {
         []
     );
     const [defaultNodePositions, setDefaultNodePositions] = useState(() =>
-        getNodePositions(initialData)
+        getNodePositions(initialWorkflow)
     );
     const [isVisible, setIsVisible] = useState(true);
     const newNodesAdded = index.nodeCells.some(
@@ -167,6 +167,7 @@ export const NodeProvider = ({ children }) => {
     const handleToggleVisibility = useCallback(() => {
         setIsVisible((currentVisibility) => !currentVisibility);
     }, []);
+    const showSettings = useCallback(() => setIsVisible(true), []);
 
     const startActivity = index.startActivity;
 
@@ -199,21 +200,32 @@ export const NodeProvider = ({ children }) => {
     );
 
     const handleUpdateNode = useCallback(
-        (editedNode) => {
-            if (!editedNode?.id) return;
+        (editedNode, previousData) => {
+            if (!editedNode?.id || !editedNode.data) return;
+
+            // Settings edit a hydrated copy. Apply only its changes so omitted
+            // export fields stay omitted and explicit unsets survive the merge.
+            const changes = previousData ? Object.fromEntries(
+                Object.entries(editedNode.data).filter(([property, value]) =>
+                    !Object.hasOwn(previousData, property) || !Object.is(value, previousData[property]))
+            ) : editedNode.data;
+            const unsets = previousData ? Object.keys(previousData)
+                .filter((property) => !Object.hasOwn(editedNode.data, property)) : [];
+            if (!unsets.length && !Object.keys(changes).length) return;
 
             const normalizedNodeData = rewriteVariableReferences(
-                editedNode.data,
+                changes,
                 variableRenamesRef.current
             );
 
             setData((currentData) => ({
                 ...currentData,
-                cells: currentData.cells.map((cell) =>
-                    cell.id === editedNode.id
-                        ? { ...cell, ...normalizedNodeData }
-                        : cell
-                ),
+                cells: currentData.cells.map((cell) => {
+                    if (cell.id !== editedNode.id) return cell;
+                    const updated = { ...cell, ...normalizedNodeData };
+                    for (const property of unsets) delete updated[property];
+                    return updated;
+                }),
             }));
         },
         [setData]
@@ -649,8 +661,8 @@ export const NodeProvider = ({ children }) => {
         ]
     );
     const panelVisibilityValue = useMemo(
-        () => ({ isVisible, handleToggleVisibility }),
-        [handleToggleVisibility, isVisible]
+        () => ({ isVisible, handleToggleVisibility, showSettings }),
+        [handleToggleVisibility, isVisible, showSettings]
     );
 
     const activeSelectedNodeIds = useMemo(() => {

@@ -16,7 +16,7 @@ import {
     getNodeFieldConfigs,
     getNodeValidationErrors,
     getVisibleFieldConfigs,
-} from '../NodeSettingsPanel';
+} from '../NodeSettingsPanel/fieldPresentation';
 import {
     applyNodeFieldChange,
     getCellFieldPath,

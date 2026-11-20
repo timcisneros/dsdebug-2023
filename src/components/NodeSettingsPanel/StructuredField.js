@@ -18,6 +18,7 @@ import {
 } from 'react-icons/fi';
 import { useWorkflowMetadata } from '../../contexts/NodeContext';
 import ExpressionBuilder from './ExpressionBuilder';
+import { FieldAnchor, useFieldPath } from './FieldNavigation';
 import TenantCatalogSearch from './TenantCatalogSearch';
 import {
     createVariableSelection,
@@ -49,8 +50,8 @@ const replaceAt = (items, index, replacement) =>
         itemIndex === index ? replacement : item
     );
 
-const Section = ({ title, children, onRemove }) => (
-    <Box width="100%" borderWidth="1px" borderColor="gray.200" p={3}>
+const Section = ({ title, children, onRemove, path = '' }) => (
+    <FieldAnchor path={path} width="100%" borderWidth="1px" borderColor="gray.200" p={3}>
         <Flex align="center" justify="space-between" mb={3}>
             <Text fontSize="sm" fontWeight="semibold">
                 {title}
@@ -69,20 +70,21 @@ const Section = ({ title, children, onRemove }) => (
         <Flex direction="column" gap={3}>
             {children}
         </Flex>
-    </Box>
+    </FieldAnchor>
 );
 
-const LabeledInput = ({ label, value, onChange, type = 'text' }) => (
-    <Box width="100%">
+const LabeledInput = ({ label, value, onChange, type = 'text', path = '' }) => (
+    <FieldAnchor path={path} width="100%">
         <Text as="label" display="block" fontSize="sm" mb={1}>
             {label}
         </Text>
         <Input
+            aria-label={label}
             type={type}
             value={value ?? ''}
             onChange={(event) => onChange(event.target.value)}
         />
-    </Box>
+    </FieldAnchor>
 );
 
 const AddButton = ({ children, onClick }) => (
@@ -94,19 +96,21 @@ const AddButton = ({ children, onClick }) => (
 
 const TypedValueInput = ({
     label,
+    path = '',
     value,
     onChange,
     allowExpression = false,
 }) => {
     const isExpression = value?.type === 'Expression';
     return (
-        <Box width="100%">
+        <FieldAnchor path={path} width="100%">
             <Flex align="center" mb={1}>
                 <Text as="label" flex="1" fontSize="sm">
                     {label}
                 </Text>
                 {(allowExpression || isExpression) && (
                     <ExpressionBuilder
+                        valuePath="value"
                         label={label}
                         value={value}
                         onSave={(expression) =>
@@ -136,6 +140,7 @@ const TypedValueInput = ({
                 </Box>
             ) : (
                 <Input
+                    aria-label={label}
                     value={readTypedValue(value)}
                     onChange={(event) =>
                         onChange(
@@ -147,15 +152,15 @@ const TypedValueInput = ({
                     }
                 />
             )}
-        </Box>
+        </FieldAnchor>
     );
 };
 
-const LiteralOrVariableInput = ({ label, value, onChange }) => {
+const LiteralOrVariableInput = ({ label, value, onChange, path = '' }) => {
     const { definedVariables } = useWorkflowMetadata();
     const isVariable = value?.type === 'Variable';
     return (
-        <Flex direction="column" gap={2}>
+        <FieldAnchor path={path} as={Flex} direction="column" gap={2}>
             <NativeSelect.Root width="100%">
                 <NativeSelect.Field
                     aria-label={`${label} source`}
@@ -223,7 +228,7 @@ const LiteralOrVariableInput = ({ label, value, onChange }) => {
                     onChange={onChange}
                 />
             )}
-        </Flex>
+        </FieldAnchor>
     );
 };
 
@@ -350,6 +355,7 @@ const conditionOperators = [
 
 const ConditionOperand = ({
     label,
+    path = '',
     value,
     onChange,
     allowLiteral = true,
@@ -366,7 +372,7 @@ const ConditionOperand = ({
               ? 'expression'
               : 'literal';
     return (
-        <Flex direction="column" gap={2}>
+        <FieldAnchor path={path} as={Flex} direction="column" gap={2}>
             <NativeSelect.Root width="100%">
                 <NativeSelect.Field
                     aria-label={`${label} source`}
@@ -403,7 +409,7 @@ const ConditionOperand = ({
                 <NativeSelect.Indicator />
             </NativeSelect.Root>
             {mode === 'variable' ? (
-                <NativeSelect.Root width="100%">
+                <FieldAnchor path="value.value" as={NativeSelect.Root} width="100%">
                     <NativeSelect.Field
                         aria-label={`${label} variable`}
                         value={value.value?.value || ''}
@@ -424,6 +430,10 @@ const ConditionOperand = ({
                         }}
                     >
                         <option value="" />
+                        {typeof value.value?.value === 'string' && value.value.value &&
+                            !variableSelections.some(selection => selection.value === value.value.value) && (
+                                <option value={value.value.value}>{value.value.value}</option>
+                            )}
                         {variableSelections.map((selection) => (
                             <option
                                 key={selection.value}
@@ -434,7 +444,7 @@ const ConditionOperand = ({
                         ))}
                     </NativeSelect.Field>
                     <NativeSelect.Indicator />
-                </NativeSelect.Root>
+                </FieldAnchor>
             ) : mode === 'expression' ? (
                 <Flex direction="column" gap={2}>
                     <Box
@@ -447,6 +457,7 @@ const ConditionOperand = ({
                         {value.value?.code || 'Empty expression'}
                     </Box>
                     <ExpressionBuilder
+                        valuePath="value"
                         label={label}
                         value={value}
                         onSave={(expression) =>
@@ -475,7 +486,7 @@ const ConditionOperand = ({
                     onChange={onChange}
                 />
             )}
-        </Flex>
+        </FieldAnchor>
     );
 };
 
@@ -495,16 +506,18 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
                 const valueKey = variableUpdates
                     ? 'variableValue'
                     : 'inputValue';
+                const targetValue = readTypedValue(item[nameKey]);
                 return (
                     <Section
                         key={item.guid || index}
+                        path={String(index)}
                         title={`${variableUpdates ? 'Variable' : 'Value'} ${index + 1}`}
                         onRemove={() =>
                             onChange(items.filter((_, itemIndex) => itemIndex !== index))
                         }
                     >
                         {variableUpdates ? (
-                            <Box width="100%">
+                            <FieldAnchor path={nameKey} width="100%">
                                 <Text
                                     as="label"
                                     display="block"
@@ -516,9 +529,7 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
                                 <NativeSelect.Root width="100%">
                                     <NativeSelect.Field
                                         aria-label="Variable"
-                                        value={readTypedValue(
-                                            item[nameKey]
-                                        )}
+                                        value={targetValue}
                                         onChange={(event) => {
                                             const variable =
                                                 variables.find(
@@ -548,6 +559,10 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
                                         }}
                                     >
                                         <option value="" />
+                                        {typeof targetValue === 'string' && targetValue &&
+                                            !variables.some(variable => variable.value.name === targetValue) && (
+                                            <option value={targetValue}>{targetValue}</option>
+                                        )}
                                         {variables.map(
                                             (variable) => (
                                                 <option
@@ -570,9 +585,10 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
                                     </NativeSelect.Field>
                                     <NativeSelect.Indicator />
                                 </NativeSelect.Root>
-                            </Box>
+                            </FieldAnchor>
                         ) : (
                             <LabeledInput
+                                path={nameKey}
                                 label="Target Identifier"
                                 value={readTypedValue(
                                     item[nameKey]
@@ -592,6 +608,7 @@ const PairList = ({ value, onChange, variableUpdates = false }) => {
                             />
                         )}
                         <TypedValueInput
+                            path={valueKey}
                             label="Value"
                             value={item[valueKey]}
                             allowExpression={variableUpdates}
@@ -624,6 +641,7 @@ const MetadataList = ({ value, onChange }) => {
                 return (
                     <Section
                         key={index}
+                        path={String(index)}
                         title={`Metadata ${index + 1}`}
                         onRemove={() =>
                             onChange(items.filter((_, itemIndex) => itemIndex !== index))
@@ -650,6 +668,7 @@ const MetadataList = ({ value, onChange }) => {
                             }
                         />
                         <LiteralOrVariableInput
+                            path="variableValue"
                             label="New Variable Value"
                             value={item.variableValue}
                             onChange={(variableValue) =>
@@ -678,6 +697,7 @@ const ParentVariableList = ({ value, onChange }) => {
             {items.map((item, index) => (
                 <Section
                     key={index}
+                    path={String(index)}
                     title={`Variable ${index + 1}`}
                     onRemove={() =>
                         onChange(
@@ -705,6 +725,7 @@ const ParentVariableList = ({ value, onChange }) => {
                         }
                     />
                     <ConditionOperand
+                        path="variableValue"
                         label="New Variable Value"
                         value={item.variableValue}
                         onChange={(variableValue) =>
@@ -770,6 +791,7 @@ const OutputList = ({ value, onChange, options = {} }) => {
                 return (
                 <Section
                     key={item.value?.referenceKey || index}
+                    path={String(sourceIndex)}
                     title={`Output ${index + 1}`}
                     onRemove={() =>
                         onChange(
@@ -882,6 +904,7 @@ const StringCollection = ({ value, onChange }) => {
 
 const ConditionGroup = ({
     value,
+    path = '',
     onChange,
     allowExpression = false,
 }) => {
@@ -899,11 +922,12 @@ const ConditionGroup = ({
         });
     };
     return (
-        <Flex direction="column" gap={3} width="100%">
+        <FieldAnchor path={path} as={Flex} direction="column" gap={3} width="100%">
             {conditions.map((condition, index) => (
                 <Box key={condition.guid || index}>
                     {Array.isArray(condition.conditions) ? (
                         <Section
+                            path={`conditions.${index}`}
                             title={`Condition Group ${index + 1}`}
                             onRemove={() =>
                                 onChange({
@@ -932,6 +956,7 @@ const ConditionGroup = ({
                         </Section>
                     ) : (
                         <Section
+                            path={`conditions.${index}`}
                             title={`Condition ${index + 1}`}
                             onRemove={
                                 conditions.length > 1
@@ -948,6 +973,7 @@ const ConditionGroup = ({
                             }
                         >
                             <ConditionOperand
+                                path="leftOperand"
                                 label="Left operand"
                                 value={condition.leftOperand}
                                 allowLiteral={false}
@@ -1004,13 +1030,14 @@ const ConditionGroup = ({
                                 </NativeSelect.Field>
                                 <NativeSelect.Indicator />
                             </NativeSelect.Root>
-                            {!conditionOperators.find(
+                            {(!conditionOperators.find(
                                 (operator) =>
                                     operator.value ===
                                         condition.comparisonOperator &&
                                     operator.unary
-                            ) && (
+                            ) || condition.rightOperand !== undefined) && (
                                 <ConditionOperand
+                                    path="rightOperand"
                                     label="Right operand"
                                     value={
                                         condition.rightOperand
@@ -1080,7 +1107,7 @@ const ConditionGroup = ({
                     Add Group
                 </AddButton>
             </Flex>
-        </Flex>
+        </FieldAnchor>
     );
 };
 
@@ -1098,6 +1125,7 @@ const DecisionList = ({
             {decisions.map((decision, index) => (
                 <Section
                     key={decision.output?.value?.referenceKey || index}
+                    path={`decisions.${index}`}
                     title={`Decision ${index + 1}`}
                     onRemove={() =>
                         onChange({
@@ -1128,6 +1156,7 @@ const DecisionList = ({
                         }
                     />
                     <ConditionGroup
+                        path="condition"
                         value={decision.condition}
                         allowExpression={allowExpression}
                         onChange={(condition) =>
@@ -1211,6 +1240,7 @@ const TimerList = ({ value, onChange, options = {} }) => {
             {timers.map((timer, index) => (
                 <Section
                     key={timer.output?.value?.referenceKey || index}
+                    path={String(index)}
                     title={`Timer ${index + 1}`}
                     onRemove={() =>
                         onChange(timers.filter((_, itemIndex) => itemIndex !== index))
@@ -1221,6 +1251,7 @@ const TimerList = ({ value, onChange, options = {} }) => {
                             Timeout
                         </Text>
                         <ExpressionBuilder
+                            valuePath="initial.value"
                             label="Timeout"
                             value={timer.initial}
                             onSave={(expression) =>
@@ -1449,6 +1480,7 @@ const structuredTitles = {
 };
 
 export default function StructuredField({ kind, options, value, onChange }) {
+    const field = useFieldPath();
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState(() =>
         value === undefined ? undefined : structuredClone(value)
@@ -1482,6 +1514,8 @@ export default function StructuredField({ kind, options, value, onChange }) {
     return (
         <>
             <Button
+                data-field-owner={field.owner}
+                data-field-editor={field.path}
                 width="100%"
                 variant="outline"
                 onClick={() => {
@@ -1502,11 +1536,12 @@ export default function StructuredField({ kind, options, value, onChange }) {
                 }
                 size="xl"
                 placement="center"
+                scrollBehavior="inside"
             >
                 <Portal>
                     <Dialog.Backdrop />
                     <Dialog.Positioner>
-                        <Dialog.Content>
+                        <Dialog.Content data-field-owner={field.owner} data-field-path={field.path} data-field-dialog={field.path} tabIndex={-1}>
                             <Dialog.Header>
                                 <Dialog.Title>{title}</Dialog.Title>
                             </Dialog.Header>

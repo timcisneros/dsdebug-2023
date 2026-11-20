@@ -1,3 +1,4 @@
+import { readServiceResponse, serviceError, serviceErrorMessage } from '../../../utils/serviceErrors';
 import { useMemo, useState } from 'react';
 import {
     Box,
@@ -174,27 +175,15 @@ export default function VariableSchemaEditor({
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body),
             });
-            const payload = await response.json();
-            if (!response.ok) {
-                throw new Error(
-                    payload.error ||
-                        'Unable to import the variable schema.'
-                );
-            }
-            if (payload.configured !== true) {
-                throw new Error(
-                    'Authenticated CLM schema import is not configured.'
-                );
-            }
+            const payload = await readServiceResponse(response, 'SCHEMA_UNAVAILABLE');
+            if (payload.configured !== true) throw serviceError('SCHEMA_UNAVAILABLE');
             setDraft(structuredClone(payload.schema));
             setSelectedGuid(
                 payload.schema?.nodes?.[0]?.guid || ''
             );
         } catch (importError) {
             setError(
-                importError instanceof Error
-                    ? importError.message
-                    : 'Unable to import the variable schema.'
+                serviceErrorMessage(importError, 'SCHEMA_UNAVAILABLE')
             );
         } finally {
             setImporting(false);

@@ -18,6 +18,7 @@ import {
     createVariableReference,
     isAllowedOutputVariable,
 } from '../../utils/outputVariableValue';
+import { FieldAnchor } from './FieldNavigation';
 
 const variableTypeLabels = {
     Actor: 'Actor',
@@ -42,8 +43,9 @@ export default function OutputVariableControl({
             ),
         [control, definedVariables]
     );
+    const storedName = typeof value === 'string' ? value : value?.value;
     const referencedVariable = variables.find(
-        (variable) => variable.value.name === value?.value
+        (variable) => variable.value.name === storedName
     );
     const [mode, setMode] = useState('existing');
     const [newName, setNewName] = useState('');
@@ -66,7 +68,7 @@ export default function OutputVariableControl({
             setError(result.error);
             return;
         }
-        onChange(createVariableReference(variable));
+        onChange(typeof value === 'string' ? variable.value.name : createVariableReference(variable));
         setNewName('');
         setError('');
         setMode('existing');
@@ -99,10 +101,11 @@ export default function OutputVariableControl({
                 </Flex>
             </RadioGroup.Root>
             {mode === 'existing' ? (
+                <FieldAnchor path={typeof value === 'string' ? '' : 'value'}>
                 <NativeSelect.Root width="100%">
                     <NativeSelect.Field
                         aria-label="Output variable"
-                        value={referencedVariable?.value.name || value?.value || ''}
+                        value={storedName || ''}
                         onChange={(event) => {
                             const variable = variables.find(
                                 (candidate) =>
@@ -110,15 +113,15 @@ export default function OutputVariableControl({
                             );
                             if (variable) {
                                 onChange(
-                                    createVariableReference(variable)
+                                    typeof value === 'string' ? variable.value.name : createVariableReference(variable)
                                 );
                             }
                         }}
                     >
                         <option value="" />
-                        {!referencedVariable && value?.value && (
-                            <option value={value.value}>
-                                {value.value} (unavailable)
+                        {!referencedVariable && storedName && (
+                            <option value={storedName}>
+                                {storedName}
                             </option>
                         )}
                         {variables.map((variable) => (
@@ -135,6 +138,7 @@ export default function OutputVariableControl({
                     </NativeSelect.Field>
                     <NativeSelect.Indicator />
                 </NativeSelect.Root>
+                </FieldAnchor>
             ) : (
                 <Field.Root invalid={Boolean(error)}>
                     <Flex gap={2} width="100%">

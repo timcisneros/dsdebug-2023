@@ -1,3 +1,4 @@
+import { readServiceResponse, serviceErrorMessage } from '../../utils/serviceErrors';
 import { useMemo, useRef, useState } from 'react';
 import {
     Box,
@@ -17,13 +18,17 @@ import {
     normalizeExpressionPayload,
 } from '../../utils/expressionValue';
 import { flattenVariableSelections } from '../../utils/variableSchema';
+import { FieldAnchor, useFieldPath } from './FieldNavigation';
 
 export default function ExpressionBuilder({
     label,
     value,
     onSave,
     onClear,
+    valuePath = '',
 }) {
+    const field = useFieldPath();
+    const expressionPath = [field.path, valuePath].filter(Boolean).join('.');
     const { definedVariables } = useWorkflowMetadata();
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState(() =>
@@ -84,22 +89,20 @@ export default function ExpressionBuilder({
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(draft),
             });
-            const payload = await response.json();
-            if (!response.ok) {
-                throw new Error(
-                    payload.error || 'Unable to compile the expression.'
-                );
-            }
+            const payload = await readServiceResponse(response, 'EXPRESSION_UNAVAILABLE');
             if (payload.configured !== true) {
                 setOutput(
-                    'Live CLM expression compilation is not configured. Configure the server-side expression bridge before saving.'
+                    serviceErrorMessage(null, 'EXPRESSION_UNAVAILABLE')
                 );
                 return;
             }
-            if (payload.success !== true) {
+            if (payload.success !== true && payload.success !== false) {
+                setOutput(serviceErrorMessage(null, 'EXPRESSION_UNAVAILABLE'));
+                return;
+            }
+            if (payload.success === false) {
                 setOutput(
                     payload.output ||
-                        payload.error ||
                         'The expression did not compile.'
                 );
                 return;
@@ -108,9 +111,7 @@ export default function ExpressionBuilder({
             close();
         } catch (error) {
             setOutput(
-                error instanceof Error
-                    ? error.message
-                    : 'Unable to compile the expression.'
+                serviceErrorMessage(error, 'EXPRESSION_UNAVAILABLE')
             );
         } finally {
             setCompiling(false);
@@ -121,6 +122,8 @@ export default function ExpressionBuilder({
         <>
             <IconButton
                 aria-label={`Open ${label} expression builder`}
+                data-field-owner={field.owner}
+                data-field-editor={isExpression ? expressionPath : undefined}
                 title="Expression Builder"
                 size="xs"
                 variant="ghost"
@@ -136,11 +139,12 @@ export default function ExpressionBuilder({
                 }}
                 size="xl"
                 placement="center"
+                scrollBehavior="inside"
             >
                 <Portal>
                     <Dialog.Backdrop />
                     <Dialog.Positioner>
-                        <Dialog.Content>
+                        <Dialog.Content data-field-owner={field.owner} data-field-path={expressionPath} data-field-dialog={expressionPath} tabIndex={-1}>
                             <Dialog.Header>
                                 <Dialog.Title>
                                     Expression Builder
@@ -164,6 +168,8 @@ export default function ExpressionBuilder({
                                             C# Input
                                         </Text>
                                         <Textarea
+                                            data-field-owner={field.owner}
+                                            data-field-path={`${expressionPath}.code`}
                                             ref={editorRef}
                                             aria-label={`${label} C# expression`}
                                             value={draft.code}
@@ -258,7 +264,7 @@ export default function ExpressionBuilder({
                                         Clear
                                     </Button>
                                     {draft.additionalCode && (
-                                        <Box>
+                                        <FieldAnchor path={[valuePath, 'additionalCode'].filter(Boolean).join('.')}>
                                             <Text
                                                 fontWeight="semibold"
                                                 mb={1}
@@ -275,7 +281,7 @@ export default function ExpressionBuilder({
                                             >
                                                 {draft.additionalCode}
                                             </Box>
-                                        </Box>
+                                        </FieldAnchor>
                                     )}
                                     <Box>
                                         <Text
