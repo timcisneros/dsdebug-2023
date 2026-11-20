@@ -662,7 +662,7 @@ test('unknown access stays visible and separate from reads and writes in the pan
         assert.match(await mixed.locator('.variable-trace-access').textContent(), /Write \+ unknown/i);
         await page.waitForFunction((ids) => ids.every((id) => {
             const node = document.querySelector(`[data-workflow-active="true"] .react-flow__node[data-id="${id}"]`);
-            return node?.classList.contains('variable-trace-has-unknown') && getComputedStyle(node).outlineStyle === 'dashed';
+            return node?.classList.contains('variable-trace-has-unknown') && getComputedStyle(node, '::after').borderStyle === 'dashed';
         }), [unknownStep.id, mixedStep.id]);
 
         await panel.getByLabel('Reference type').selectOption('unknown');
