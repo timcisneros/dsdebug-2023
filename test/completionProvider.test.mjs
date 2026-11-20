@@ -77,6 +77,19 @@ const completionContext = (overrides) => ({
     ...overrides,
 });
 
+test('completes variable trace names', () => {
+    const traceDependencies = {
+        ...dependencies,
+        getWorkflowIndex: () => ({
+            ...workflowIndex,
+            startActivity: { definedVariables: { value: [{ value: { name: 'Contract' } }] } },
+        }),
+    };
+    assert.deepEqual(resolveConsoleCompletions(completionContext({
+        commandName: 'variable', words: ['variable', 'trace', ''],
+    }), traceDependencies), ['Contract']);
+});
+
 test('completion provider returns only active references for the resource', () => {
     assert.deepEqual(
         resolveConsoleCompletions(completionContext(), dependencies),

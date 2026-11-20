@@ -10,6 +10,12 @@ import {
     shouldCompleteNodeReference,
 } from '../src/components/ConsoleContainer/completionCandidates.js';
 
+test('offers structured variable trace properties to pipeline commands', () => {
+    const properties = getPipelinePropertyCandidates([{ name: 'variable', args: ['trace', 'Contract'] }]);
+    for (const property of ['references', 'summary', 'steps', 'routes', 'diagnostics']) assert.ok(properties.includes(property));
+    assert.equal(properties.includes('activityName'), false);
+});
+
 test('collects deep object and array property paths', () => {
     const value = {
         data: {

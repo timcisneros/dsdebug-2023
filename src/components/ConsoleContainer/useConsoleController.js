@@ -24,6 +24,9 @@ import {
     resolveNodeFieldConfig,
 } from '../../utils/fieldConfiguration';
 import { findWorkflowVariableReferences } from '../../utils/variableMerge';
+import { buildVariableTraceIndex, traceVariable } from '../../utils/variableTrace';
+import { loadTraceNames } from '../../utils/loadTraceNames.js';
+import { loadExpressionAnalysis } from '../../utils/loadExpressionAnalysis';
 import {
     traceWorkflowGraph,
     validateWorkflowGraph,
@@ -52,7 +55,6 @@ import {
     beginCommandExecution,
     finishCommandExecution,
     setStdoutSuppressed,
-    throwIfCommandAborted,
 } from './commandRuntime';
 import {
     getPropertyPathValue,
@@ -113,6 +115,9 @@ const useConsoleController = ({
     const pendingResizeHeightRef = useRef(null);
     const resizeFrameRef = useRef(null);
     const commandInputRef = useRef(null);
+    useEffect(() => () => {
+        activeCommandControllerRef.current?.abort();
+    }, []);
 
     const {
         createDefinedVariable,
@@ -229,7 +234,9 @@ const useConsoleController = ({
                 onStatus,
                 resolveCommand,
                 setOutputSuppressed: setStdoutSuppressed,
-                throwIfAborted: throwIfCommandAborted,
+                // Bind cancellation to this workflow's execution, even if a
+                // different workflow starts a command after a tab switch.
+                throwIfAborted: () => controller.signal.throwIfAborted(),
             };
             executionStatus = await executeParsedCommands({
                 ...executionOptions,
@@ -631,7 +638,7 @@ const useConsoleController = ({
         return { ok: true, value: variables };
     };
 
-    const handleVariableCommand = (action, ...args) => {
+    const handleVariableCommand = async (action, ...args) => {
         if (!action) return showHelp('variable');
         action = action.toLowerCase();
         if (action === 'list') {
@@ -639,6 +646,26 @@ const useConsoleController = ({
                 return reportUnexpectedArguments('variable list');
             }
             return handleVariablesCommand();
+        }
+
+        if (action === 'trace') {
+            if (args.length !== 1) return reportUnexpectedArguments('variable trace <name>');
+            const data = getData();
+            const initial = buildVariableTraceIndex(data);
+            let analyses;
+            let names;
+            try {
+                analyses = await loadExpressionAnalysis(initial.expressions);
+                names = await loadTraceNames(buildVariableTraceIndex(data, analyses).nameRequests);
+            }
+            catch (error) { console.error('dsdebug-log', error.message); return { ok: false }; }
+            const trace = traceVariable(buildVariableTraceIndex(data, analyses, names), args[0]);
+            if (!trace) {
+                console.error('dsdebug-log', `Variable '${args[0]}' was not found.`);
+                return { ok: false };
+            }
+            console.log('dsdebug-log', trace);
+            return { ok: true, value: trace };
         }
 
         if (action === 'references') {
@@ -1977,17 +2004,11 @@ const useConsoleController = ({
         return { ok: false };
     };
 
-    const logsEndRef = useRef(null);
-
-    const scrollToBottom = () => {
-        logsEndRef.current?.scrollIntoView({
-            // behavior: 'smooth',
-            block: 'end',
-        });
-    };
+    const consoleOutputRef = useRef(null);
 
     useEffect(() => {
-        scrollToBottom();
+        const output = consoleOutputRef.current;
+        if (output) output.scrollTop = output.scrollHeight;
     }, [logs]);
 
     useEffect(() => {
@@ -2085,7 +2106,7 @@ const useConsoleController = ({
         inputVisible,
         isExpanded,
         logs,
-        logsEndRef,
+        consoleOutputRef,
         maxConsoleHeight,
         setCommandHistory,
         setLogs,

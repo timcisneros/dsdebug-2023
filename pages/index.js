@@ -1,5 +1,4 @@
-import WorkflowDiagram from '../src/components/WorkflowDiagram';
-import Header from '../src/components/Header';
+import WorkflowWorkspace from '../src/components/WorkflowWorkspace';
 import Head from 'next/head';
 
 export default function Home() {
@@ -8,10 +7,7 @@ export default function Home() {
             <Head>
                 <title>DSDebug</title>
             </Head>
-            <div>
-                <Header />
-                <WorkflowDiagram />
-            </div>
+            <WorkflowWorkspace />
         </>
     );
 }

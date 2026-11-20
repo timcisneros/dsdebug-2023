@@ -38,6 +38,7 @@ const DefaultCustomEdge = ({
     style = {},
     markerEnd,
     label,
+    data,
 }) => {
     const edgeColor = '#f0f0f0'; // Customize the color here, or pass it as a prop to the component
     const offset = getEdgeOffset({
@@ -74,6 +75,7 @@ const DefaultCustomEdge = ({
                             borderRadius: 3,
                             zIndex: 1000,
                             cursor: 'pointer',
+                            opacity: data?.traceMuted ? 0.3 : 1,
                         }}
                         className="nodrag nopan"
                     >

@@ -1,5 +1,6 @@
 import React, {
     useEffect,
+    useId,
     useState,
     useMemo,
     useRef,
@@ -10,9 +11,11 @@ import {
     MarkerType,
     Controls,
     ControlButton,
+    Panel,
     MiniMap,
     Background,
     useNodesState,
+    getViewportForBounds,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import StepNode from './NodeTypes/StepNode';
@@ -30,8 +33,10 @@ import {
     useWorkflowHistory,
     useWorkflowIndex,
     useWorkflowMetadata,
+    usePanelVisibility,
 } from '../contexts/NodeContext';
 import SidePanel from './SidePanel';
+import { PalettePlacementContext } from './SidePanel/Steps/Step';
 import { v4 as uuidv4 } from 'uuid'; // Import uuidv4 to generate unique IDs
 import LaneNode from './NodeTypes/LaneNode';
 import ConsoleContainer from './ConsoleContainer';
@@ -47,6 +52,8 @@ import {
     STEP_DRAG_DATA_TYPE,
 } from '../utils/stepDragData';
 import { getAvailableTemplateNames } from '../utils/templateNames';
+import { projectVariableTrace, traceVariable } from '../utils/variableTrace';
+import useVariableTraceIndex from '../hooks/useVariableTraceIndex';
 
 const proOptions = { hideAttribution: true };
 
@@ -206,6 +213,10 @@ const FlowCanvas = React.memo(
         onDragOver,
         onDrop,
         onConnect,
+        connectionPrompt,
+        onToggleConnection,
+        onConnectionNodeClick,
+        connectionSource,
         onNodesDelete,
         onEdgesDelete,
         onPaneClick,
@@ -213,8 +224,16 @@ const FlowCanvas = React.memo(
         minimapVisible,
         onMinimapVisible,
         reactFlowWrapper,
+        allowInitialFit,
     }) => {
+        const flowId = useId();
         const [nodes, setNodes, applyNodesChange] = useNodesState(externalNodes);
+        const [viewport, setViewport] = useState({ x: 0, y: 0, zoom: 1 });
+        const [fitOnOpen, setFitOnOpen] = useState(true);
+        const rememberViewport = useCallback((_event, nextViewport) => {
+            setViewport(nextViewport);
+            setFitOnOpen(false);
+        }, []);
         const previousExternalNodesRef = useRef(
             new Map(externalNodes.map((node) => [node.id, node]))
         );
@@ -236,7 +255,14 @@ const FlowCanvas = React.memo(
                         return currentNode;
                     }
 
-                    return { ...currentNode, ...externalNode };
+                    return {
+                        ...currentNode,
+                        ...externalNode,
+                        // An absent external class clears a previous trace.
+                        className: externalNode.className,
+                        // Projection updates must not clear the current canvas selection.
+                        selected: currentNode?.selected ?? externalNode.selected,
+                    };
                 });
             });
             previousExternalNodesRef.current = new Map(
@@ -284,13 +310,23 @@ const FlowCanvas = React.memo(
             [onPaneClick, setNodes]
         );
 
+        const connecting = Boolean(connectionPrompt);
+        const displayedNodes = useMemo(() => connecting ? nodes.map((node) => ({
+            ...node,
+            selectable: false,
+            className: node.id === connectionSource
+                ? [node.className, 'connection-source'].filter(Boolean).join(' ')
+                : node.className,
+        })) : nodes, [connecting, connectionSource, nodes]);
+
         return (
             <Flex h="100%" ref={reactFlowWrapper}>
                 <ReactFlow
+                    id={`workflow-flow-${flowId.replace(/:/g, '')}`}
                     deleteKeyCode={deleteKeyCode}
                     proOptions={proOptions}
                     minZoom={0.1}
-                    nodes={nodes}
+                    nodes={displayedNodes}
                     edges={edges}
                     nodeTypes={nodeTypes}
                     edgeTypes={edgeTypes}
@@ -302,10 +338,22 @@ const FlowCanvas = React.memo(
                     onDragOver={onDragOver}
                     onDrop={onDrop}
                     onConnect={onConnect}
+                    onNodeClick={onConnectionNodeClick}
+                    nodesDraggable={!connecting}
+                    nodesConnectable={!connecting}
+                    elementsSelectable={!connecting}
+                    autoPanOnNodeFocus={!connecting}
+                    zoomOnDoubleClick={!connecting}
                     onNodesDelete={onNodesDelete}
                     onEdgesDelete={onEdgesDelete}
                     onPaneClick={handleCanvasPaneClick}
-                    fitView
+                    // Remember each workflow's viewport for Activity restores.
+                    // Feeding animation frames back as a controlled viewport
+                    // can interrupt an in-progress pan with a stale frame.
+                    defaultViewport={viewport}
+                    onViewportChange={setViewport}
+                    onMoveEnd={rememberViewport}
+                    fitView={fitOnOpen && allowInitialFit}
                     elevateEdgesOnSelect
                     nodesFocusable
                     onlyRenderVisibleElements
@@ -315,6 +363,12 @@ const FlowCanvas = React.memo(
                     connectionLineComponent={ConnectionLine}
                 >
                     <Background variant="cross" gap={25} />
+                    <Panel position="top-left" className="workflow-connect">
+                        <button type="button" aria-pressed={Boolean(connectionPrompt)} onClick={onToggleConnection}>
+                            {connectionPrompt ? 'Cancel connection' : 'Connect nodes'}
+                        </button>
+                        {connectionPrompt && <span role="status">{connectionPrompt}</span>}
+                    </Panel>
                     <Controls>
                         <ControlButton
                             onClick={onReset}
@@ -356,6 +410,11 @@ FlowCanvas.displayName = 'FlowCanvas';
 
 const WorkflowDiagram = () => {
     const { data } = useWorkflowData();
+    const [reactFlowInstance, setReactFlowInstance] = useState(null);
+    const { showSettings } = usePanelVisibility();
+    const settingsPanelRef = useRef(null);
+    const [traceNavigation, setTraceNavigation] = useState(null);
+    const handledTraceNavigation = useRef(null);
     const workflowIndex = useWorkflowIndex();
     const {
         generateUniqueName,
@@ -422,6 +481,48 @@ const WorkflowDiagram = () => {
     const selectedEdgeSourceNode = selectedEdge
         ? flowNodesById.get(selectedEdge.source) ?? null
         : null;
+
+    const traceIndex = useVariableTraceIndex(data);
+    const [traceSelection, setTraceSelection] = useState({ name: '', access: 'all', path: '' });
+    // A different Start id identifies a replacement workflow. Keeping selection
+    // separate from graph selection lets inspection coexist with tracing.
+    const workflowIdentity = workflowIndex.startActivity?.id ?? null;
+    const activeTraceName = traceSelection.workflowIdentity === workflowIdentity &&
+        traceIndex.variables.some((variable) => variable.name === traceSelection.name)
+        ? traceSelection.name : '';
+    const tracePath = traceIndex.variables.find((variable) => variable.name === activeTraceName)
+        ?.references.some((ref) => ref.value === traceSelection.path) ? traceSelection.path : '';
+    const variableTrace = useMemo(() => traceVariable(traceIndex, activeTraceName, {
+        access: traceSelection.access, path: tracePath,
+    }), [activeTraceName, traceIndex, tracePath, traceSelection.access]);
+    const traceProjection = useMemo(() => projectVariableTrace(externalNodes, edges, variableTrace),
+        [externalNodes, edges, variableTrace]);
+    const selectTraceVariable = useCallback((name) => {
+        setTraceSelection({ name, access: 'all', path: '', workflowIdentity });
+    }, [workflowIdentity]);
+    const focusTraceStep = useCallback((id, reference = null) => {
+        if (!flowNodesById.has(id)) return;
+        setSelectedEdgeId(null);
+        setSelectedNodeIds([id]);
+        showSettings();
+        setTraceNavigation({ id, reference });
+    }, [flowNodesById, showSettings, setSelectedEdgeId, setSelectedNodeIds]);
+    const fitVariableTrace = useCallback(() => {
+        if (!variableTrace?.steps.length) return;
+        void reactFlowInstance?.fitView({
+            nodes: variableTrace.routes.nodeIds.map((id) => ({ id })),
+            padding: 0.25, maxZoom: 1.2, duration: 250,
+        });
+    }, [reactFlowInstance, variableTrace]);
+    const tracePanelProps = useMemo(() => ({
+        index: traceIndex, trace: variableTrace, selectedName: activeTraceName,
+        onSelect: selectTraceVariable, access: traceSelection.access,
+        onAccessChange: (access) => setTraceSelection((selection) => ({ ...selection, access })),
+        path: tracePath,
+        onPathChange: (path) => setTraceSelection((selection) => ({ ...selection, path })),
+        onFocusStep: focusTraceStep, onFit: fitVariableTrace,
+    }), [traceIndex, variableTrace, activeTraceName, selectTraceVariable, traceSelection.access,
+        tracePath, focusTraceStep, fitVariableTrace]);
 
     const handleNodeSelectionChanges = useCallback(
         (changes) => {
@@ -551,7 +652,6 @@ const WorkflowDiagram = () => {
     }, []);
 
     const reactFlowWrapper = useRef(null);
-    const [reactFlowInstance, setReactFlowInstance] = useState(null);
 
     const handleDragOver = useCallback((event) => {
         if (Array.from(event.dataTransfer.types).includes(STEP_DRAG_DATA_TYPE)) {
@@ -716,16 +816,14 @@ const WorkflowDiagram = () => {
         ]
     );
 
-    const handleDrop = useCallback(
-        async (event) => {
+    const placePaletteItem = useCallback(
+        (nodeData, clientX, clientY) => {
             if (data) {
-                event.preventDefault();
-                const nodeData = readStepDragData(event.dataTransfer);
                 if (!nodeData || !reactFlowInstance) return;
 
                 const flowPosition = reactFlowInstance.screenToFlowPosition({
-                    x: event.clientX,
-                    y: event.clientY,
+                    x: clientX,
+                    y: clientY,
                 });
                 const position = snapToCanvasGrid({
                     x: flowPosition.x - 50,
@@ -780,12 +878,7 @@ const WorkflowDiagram = () => {
 
                 if (nodeData.stepType === 'Template') {
                     // Get the drop position
-                    const dropPosition = snapToCanvasGrid(
-                        reactFlowInstance.screenToFlowPosition({
-                            x: event.clientX,
-                            y: event.clientY,
-                        })
-                    );
+                    const dropPosition = snapToCanvasGrid(flowPosition);
 
                     const requestedTemplate =
                         typeof nodeData.stepData === 'object'
@@ -819,9 +912,53 @@ const WorkflowDiagram = () => {
         ]
     );
 
+    const [paletteItem, setPaletteItem] = useState(null);
+    const [connection, setConnection] = useState(null);
+    const palettePlacement = useMemo(() => ({
+        item: paletteItem,
+        select: (item) => {
+            setConnection(null);
+            setPaletteItem((current) =>
+                current?.stepType === item.stepType && current.activityName === item.activityName &&
+                    current.stepData === item.stepData ? null : item);
+        },
+    }), [paletteItem]);
+    const cancelPalettePlacement = useCallback(() => setPaletteItem(null), []);
+    const handleCanvasClick = useCallback((event) => {
+        if (paletteItem) {
+            placePaletteItem(paletteItem, event.clientX, event.clientY);
+            cancelPalettePlacement();
+            return;
+        }
+        if (!connection) handlePaneClick();
+    }, [cancelPalettePlacement, connection, handlePaneClick, paletteItem, placePaletteItem]);
+
+    useEffect(() => {
+        if (!paletteItem && !connection) return;
+        const handleEscape = (event) => {
+            if (event.key === 'Escape') {
+                cancelPalettePlacement();
+                setConnection(null);
+            }
+        };
+        window.addEventListener('keydown', handleEscape);
+        return () => window.removeEventListener('keydown', handleEscape);
+    }, [cancelPalettePlacement, connection, paletteItem]);
+
+    const handleDrop = useCallback((event) => {
+        event.preventDefault();
+        const nodeData = readStepDragData(event.dataTransfer);
+        if (!nodeData) return;
+        placePaletteItem(nodeData, event.clientX, event.clientY);
+        cancelPalettePlacement();
+    }, [cancelPalettePlacement, placePaletteItem]);
+
     const sidePanelComponent = useMemo(
-        () => <SidePanel definedVariables={definedVariables} />,
-        [definedVariables]
+        () => <PalettePlacementContext.Provider value={palettePlacement}>
+            <SidePanel definedVariables={definedVariables} variableTrace={tracePanelProps}
+                placementName={paletteItem?.stepName} onCancelPlacement={cancelPalettePlacement} />
+        </PalettePlacementContext.Provider>,
+        [cancelPalettePlacement, definedVariables, paletteItem, palettePlacement, tracePanelProps]
     );
 
     const [splitHeight, setSplitHeight] = useState(150); // Initial height of the bottom resizable box
@@ -830,6 +967,7 @@ const WorkflowDiagram = () => {
         if (selectedNodes) {
             return (
                 <DeepFieldExplorer
+                    ref={settingsPanelRef}
                     key={`${selectedNodes[0]?.id}:${selectionRevision}`}
                     selectedNode={selectedNodes[0]}
                 />
@@ -849,6 +987,24 @@ const WorkflowDiagram = () => {
         selectedNodes,
         selectionRevision,
     ]);
+
+    useEffect(() => {
+        if (!traceNavigation || handledTraceNavigation.current === traceNavigation || !reactFlowInstance) return;
+        const frame = requestAnimationFrame(() => {
+            handledTraceNavigation.current = traceNavigation;
+            if (selectedNodeIds?.length !== 1 || selectedNodeIds[0] !== traceNavigation.id) return;
+            // Settings have now mounted. Read the actual canvas size instead of
+            // fitting against React Flow's size from before the panel opened.
+            const canvas = reactFlowWrapper.current;
+            if (canvas?.clientWidth && canvas.clientHeight) {
+                const bounds = reactFlowInstance.getNodesBounds([{ id: traceNavigation.id }]);
+                const viewport = getViewportForBounds(bounds, canvas.clientWidth, canvas.clientHeight, 0.1, 1.2, 0.6);
+                void reactFlowInstance.setViewport(viewport, { duration: 250 });
+            }
+            settingsPanelRef.current?.revealField(traceNavigation.reference);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [reactFlowInstance, selectedNodeIds, traceNavigation]);
 
     const handleNodeDelete = useCallback(
         (nodes) => {
@@ -967,6 +1123,37 @@ const WorkflowDiagram = () => {
         console.log('dsdebug-log', '- Link Added:', { source, target });
     }, [setData]);
 
+    const toggleConnection = useCallback(() => {
+        cancelPalettePlacement();
+        handlePaneClick();
+        setConnection((current) => current ? null : {});
+    }, [cancelPalettePlacement, handlePaneClick]);
+    const sourceNode = flowNodesById.get(connection?.source);
+    const connectionPrompt = connection && (connection.message || (sourceNode
+        ? `Tap the destination for ${sourceNode.data.name?.value || 'the selected node'}.`
+        : 'Tap the source node.'));
+    const handleConnectionNodeClick = useCallback((_event, node) => {
+        if (!connection) return;
+        if (!['StepNode', 'CircleNode', 'DiamondNode'].includes(node.type)) {
+            setConnection({ ...connection, message: 'Tap a workflow step.' });
+            return;
+        }
+        if (!sourceNode) {
+            if (node.data.activityName === 'EndActivity') {
+                setConnection({ message: 'End has no outgoing connection. Tap another source.' });
+                return;
+            }
+            setConnection({ source: node.id });
+            return;
+        }
+        if (node.id === sourceNode.id || node.data.activityName === 'StartActivity') {
+            setConnection({ source: sourceNode.id, message: 'Tap a different destination with an input.' });
+            return;
+        }
+        onConnect({ source: sourceNode.id, target: node.id });
+        setConnection(null);
+    }, [connection, onConnect, sourceNode]);
+
     const [minimapVisible, setMinimapVisible] = useState(false);
     const minimapVisibleRef = useRef(minimapVisible);
 
@@ -1070,17 +1257,25 @@ const WorkflowDiagram = () => {
                     {/* Workflow canvas and resizable console */}
                     <Flex
                         flex="1"
+                        minWidth={0}
                         position="relative"
                         overflow="hidden"
                         flexDir="column"
+                        data-placing-step={paletteItem ? 'true' : undefined}
                     >
+                        {variableTrace && (
+                            <div className="variable-trace-active" aria-label="Active variable trace">
+                                <span>Tracing <strong>{activeTraceName}</strong></span>
+                                <button type="button" onClick={() => selectTraceVariable('')}>Clear trace</button>
+                            </div>
+                        )}
                         <Grid
                             h="100%" // Use Grid to divide the space vertically
                             templateRows={`minmax(0, 1fr) ${splitHeight}px`} // Set two rows, the first will adjust automatically, and the second will be controlled by the splitHeight state
                         >
                             <FlowCanvas
-                                externalNodes={externalNodes}
-                                edges={edges}
+                                externalNodes={traceProjection.nodes}
+                                edges={traceProjection.edges}
                                 selectedNodeIds={selectedNodeIds}
                                 onNodeSelectionChanges={
                                     handleNodeSelectionChanges
@@ -1092,13 +1287,18 @@ const WorkflowDiagram = () => {
                                 onDragOver={handleDragOver}
                                 onDrop={handleDrop}
                                 onConnect={onConnect}
+                                connectionPrompt={connectionPrompt}
+                                connectionSource={sourceNode?.id}
+                                onToggleConnection={toggleConnection}
+                                onConnectionNodeClick={connection ? handleConnectionNodeClick : undefined}
                                 onNodesDelete={handleNodeDelete}
                                 onEdgesDelete={handleEdgesDelete}
-                                onPaneClick={handlePaneClick}
+                                onPaneClick={handleCanvasClick}
                                 onReset={handleReset}
                                 minimapVisible={minimapVisible}
                                 onMinimapVisible={handleMinimapVisible}
                                 reactFlowWrapper={reactFlowWrapper}
+                                allowInitialFit={!traceNavigation}
                             />
 
                             <ConsoleContainer

@@ -54,7 +54,7 @@ const ConsolePanel = memo(function ConsolePanel({
     inputVisible,
     isExpanded,
     logs,
-    logsEndRef,
+    consoleOutputRef,
     maxConsoleHeight,
     onClear,
     setCommandHistory,
@@ -108,6 +108,7 @@ const ConsolePanel = memo(function ConsolePanel({
                     pointerEvents={inputVisible ? 'auto' : 'none'}
                 >
                     <Box
+                        ref={consoleOutputRef}
                         borderTop="1px solid #2C2C2C"
                         width="100%"
                         flex="1"
@@ -122,7 +123,6 @@ const ConsolePanel = memo(function ConsolePanel({
                         onPointerDown={focusConsoleOutput}
                     >
                         <LogsContainer
-                            ref={logsEndRef}
                             logs={logs}
                             setLogs={setLogs}
                         />

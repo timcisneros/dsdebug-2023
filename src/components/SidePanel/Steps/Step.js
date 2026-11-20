@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import SvgIcon from '../../ui/SvgIcon';
 import { STEP_DRAG_DATA_TYPE } from '../../../utils/stepDragData';
+
+export const PalettePlacementContext = createContext(null);
 
 const Step = ({
     stepName,
@@ -16,6 +18,10 @@ const Step = ({
     const animationFrameRef = useRef(null);
     const dragPositionRef = useRef({ x: 0, y: 0 });
     const nativeDragImageRef = useRef(null);
+    const suppressTapRef = useRef(false);
+    const placement = useContext(PalettePlacementContext);
+    const selected = placement?.item?.stepType === stepType &&
+        placement.item.activityName === activityName && placement.item.stepData === stepData;
     const [isDragging, setIsDragging] = useState(false);
 
     const updateDragPreviewPosition = () => {
@@ -50,6 +56,7 @@ const Step = ({
     }, [isDragging]);
 
     const onDragStart = (event) => {
+        suppressTapRef.current = true;
         event.dataTransfer.setData(
             STEP_DRAG_DATA_TYPE,
             JSON.stringify({
@@ -83,11 +90,21 @@ const Step = ({
 
     return (
         <>
-            <div
+            <button
+                type="button"
+                aria-pressed={Boolean(selected)}
+                onClick={(event) => {
+                    if (event.detail !== 0 && suppressTapRef.current) return;
+                    placement?.select({ stepType, activityName, stepData, stepName });
+                }}
                 draggable
                 onDragStart={onDragStart}
                 onDragEnd={onDragEnd}
                 onDrag={onDrag}
+                onPointerDown={(event) => {
+                    suppressTapRef.current = false;
+                    event.currentTarget.draggable = event.pointerType !== 'touch';
+                }}
                 ref={dragImageRef}
                 style={{
                     position: 'relative',
@@ -111,7 +128,12 @@ const Step = ({
                     alignItems: 'center',
                     justifyContent: 'space-around',
                     cursor: 'move', // Add a cursor move on hover to indicate it's movable
+                    userSelect: 'none',
+                    WebkitUserSelect: 'none',
+                    WebkitTouchCallout: 'none',
                     backgroundColor: '#fff',
+                    outline: selected ? '2px solid #2563eb' : undefined,
+                    outlineOffset: selected ? '-2px' : undefined,
                     opacity: isDragging ? 0 : 1, // Hide the original component during drag
                 }}
             >
@@ -120,7 +142,7 @@ const Step = ({
                     src={`step-images/${stepImage}`}
                 />
                 <div>{stepName}</div>
-            </div>
+            </button>
 
             {/* Create the custom drag image */}
             {isDragging &&

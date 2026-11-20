@@ -10,8 +10,9 @@ import CollapsibleTree from './Variables/CollapsibleTree';
 import Search from './Search';
 import TemplateList from './Steps/TemplateList';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import VariableTracePanel from './Variables/VariableTracePanel';
 
-const SidePanel = ({ definedVariables }) => {
+const SidePanel = ({ definedVariables, variableTrace, placementName, onCancelPlacement }) => {
     // State to control the width of the SidePanel
     const [panelWidth, setPanelWidth] = useState(350);
     const [isPanelOpen, setIsPanelOpen] = useState(true);
@@ -48,8 +49,9 @@ const SidePanel = ({ definedVariables }) => {
 
     return (
         <>
-            <Box position="relative">
+            <Box position="relative" flexShrink={0}>
                 <IconButton
+                    aria-label={isPanelOpen ? 'Collapse sidebar' : 'Expand sidebar'}
                     size="lg"
                     width="42px"
                     height="42px"
@@ -84,13 +86,13 @@ const SidePanel = ({ definedVariables }) => {
                             fitted
                             overflow="hidden"
                             lazyMount
-                            unmountOnExit
                         >
                             <Tabs.List>
                                 <Tabs.Trigger value="steps">Steps</Tabs.Trigger>
                                 <Tabs.Trigger value="variables">
                                     Variables
                                 </Tabs.Trigger>
+                                <Tabs.Trigger value="trace">Trace</Tabs.Trigger>
                             </Tabs.List>
                             <Box
                                 flex="1"
@@ -105,8 +107,17 @@ const SidePanel = ({ definedVariables }) => {
                                     px={4}
                                     py={3}
                                 >
+                                    {placementName && (
+                                        <div className="palette-placement">
+                                            <span role="status">Tap the canvas to place {placementName}.</span>
+                                            <button type="button" onClick={onCancelPlacement}>Cancel</button>
+                                        </div>
+                                    )}
                                     <TemplateList />
                                     <StepList />
+                                </Tabs.Content>
+                                <Tabs.Content value="trace" overflowY="auto" height="100%" px={4} py={3}>
+                                    <VariableTracePanel {...variableTrace} />
                                 </Tabs.Content>
                                 <Tabs.Content
                                     value="variables"

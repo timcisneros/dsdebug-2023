@@ -110,6 +110,7 @@ export const commandDefinitions = [
             { name: 'rename', usage: '<oldName> <newName>', description: 'Rename it and update references' },
             { name: 'delete', usage: '<name>', description: 'Delete an unreferenced variable' },
             { name: 'references', usage: '<name>', description: 'List variable references' },
+            { name: 'trace', usage: '<name>', description: 'Analyze reads, writes, expressions, and possible connecting routes' },
         ],
     },
     {

@@ -148,6 +148,9 @@ export const getPipelinePropertyCandidates = (
             if (action === 'references') {
                 return ['id', 'name', 'activityName', 'path', 'value'];
             }
+            if (action === 'trace') {
+                return ['version', 'filters', 'variable', 'summary', 'references', 'steps', 'routes', 'diagnostics', 'limitations'];
+            }
             if (['rename', 'delete'].includes(action)) return ['.'];
             return [];
         }

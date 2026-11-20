@@ -37,9 +37,186 @@ a {
     transform: rotate(90deg);
 }
 
+.palette-placement {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 8px;
+    background: var(--chakra-colors-bg);
+    color: var(--chakra-colors-fg);
+    border: 1px solid var(--chakra-colors-border);
+    font-size: 0.875rem;
+}
+
+.palette-placement button {
+    margin-inline-start: 8px;
+    text-decoration: underline;
+}
+
+[data-placing-step="true"] .react-flow__pane {
+    cursor: crosshair;
+}
+
+.workflow-connect {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100% - 30px);
+    font-size: 0.875rem;
+}
+
+.workflow-connect button,
+.workflow-connect [role="status"] {
+    padding: 6px 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    color: #18181b;
+}
+
+.workflow-connect button {
+    min-height: 36px;
+    cursor: pointer;
+}
+
+.react-flow__node.connection-source {
+    outline: 3px solid #2563eb;
+    outline-offset: 4px;
+}
+
+.workspace-header {
+    position: fixed; inset: 0 0 auto; height: 3rem; z-index: 20;
+    display: flex; align-items: center; gap: 8px; padding: 0 8px 0 0;
+    background: #212121; color: #fff; border-bottom: 1px solid #414141;
+}
+.workflow-tab-strip {
+    display: flex; align-items: center; flex: 0 1 auto; min-width: 0; height: 100%;
+}
+.workflow-tabs {
+    display: flex; align-items: stretch; flex: 0 1 auto; min-width: 0; height: 100%;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #737373 transparent;
+}
+.workflow-tab {
+    display: flex; flex: 0 0 auto; align-items: center; min-width: 140px; max-width: 280px;
+    border-right: 1px solid #414141; border-bottom: 2px solid transparent; padding-right: 8px;
+}
+.workflow-tab:hover { background: #2c2c2c; }
+.workflow-tab[data-active="true"] { background: #383838; border-bottom-color: #93c5fd; }
+.workflow-tab [role="tab"] {
+    display: flex; align-items: center; gap: 7px; min-width: 0;
+    padding: 8px 16px; font-size: var(--chakra-font-sizes-sm); line-height: 20px;
+    font-weight: var(--chakra-font-weights-medium); height: 100%; text-align: left; flex: 1;
+}
+.workflow-tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workflow-tab-dirty { color: #fbbf24; font-size: 9px; flex-shrink: 0; }
+.workspace-header button { cursor: pointer; }
+.workspace-header button:disabled { opacity: .35; cursor: default; }
+.workspace-header button:focus-visible, .workflow-tab-rename:focus-visible {
+    outline: 2px solid #93c5fd; outline-offset: -3px;
+}
+.workflow-tab-close { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; color: #b8bec7; border-radius: 4px; }
+.workspace-actions { display: flex; gap: 2px; flex-shrink: 0; margin-left: auto; }
+.workspace-actions > button, .workflow-tab-new { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 5px; font-size: 18px; }
+.workflow-tab-new { flex: 0 0 32px; margin-left: 4px; }
+.workspace-actions > button:hover:not(:disabled), .workflow-tab-new:hover, .workflow-tab-close:hover { background: #525252; color: white; }
+.workflow-tab-rename { width: 190px; min-width: 0; margin: 0 8px 0 16px; color: white; background: #212121; padding: 5px; font-size: var(--chakra-font-sizes-sm); line-height: 20px; font-weight: var(--chakra-font-weights-medium); border: 1px solid #93c5fd; border-radius: 3px; }
+.workspace-error {
+    position: absolute; right: 10px; top: 52px; max-width: min(540px, calc(100vw - 20px));
+    display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px;
+    font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+    background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px;
+    box-shadow: 0 4px 12px #0002;
+}
+.workspace-error button { flex-shrink: 0; padding: 3px; }
+@media (max-width: 600px) {
+    .workspace-header { gap: 4px; padding-right: 4px; }
+    .workspace-actions { gap: 0; }
+    .workspace-actions > button { width: 28px; }
+    /* Reserve space for the plus button and toolbar so the close button stays visible. */
+    .workflow-tab { max-width: min(180px, calc(100vw - 156px)); }
+}
+
 .react-flow__node-StepNode {
     background-color: white;
 }
+
+/* Tracing is a canvas projection; it never changes exported workflow data. */
+/* React Flow owns the node's focus outline. Keep the trace ring independent. */
+.react-flow__node:is(.variable-trace-read, .variable-trace-write, .variable-trace-readwrite, .variable-trace-unknown, .variable-trace-context)::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 3px solid var(--trace-ring-color);
+    border-radius: inherit;
+    pointer-events: none;
+}
+.react-flow__node.variable-trace-read { --trace-ring-color: #2563eb; }
+.react-flow__node.variable-trace-write { --trace-ring-color: #c2410c; }
+.react-flow__node.variable-trace-readwrite { --trace-ring-color: #7c3aed; }
+.react-flow__node:is(.variable-trace-unknown, .variable-trace-context) { --trace-ring-color: #64748b; }
+.react-flow__node:is(.variable-trace-has-unknown, .variable-trace-unknown, .variable-trace-context)::after { border-style: dashed; }
+.react-flow__node.variable-trace-context::after { inset: -6px; border-width: 2px; }
+.react-flow__node.variable-trace-muted { opacity: .3; }
+.react-flow__edge.variable-trace-muted { opacity: .2; }
+.react-flow__node.variable-trace-muted.selected,
+.react-flow__node.variable-trace-muted:hover { opacity: .8; }
+
+/* Use the sidebar's typography and neutral surfaces; color only identifies access. */
+.variable-trace-panel { color: var(--chakra-colors-fg); font-size: var(--chakra-font-sizes-sm); line-height: 20px; }
+.variable-trace-results { margin-top: 8px; }
+.variable-trace-current { margin-bottom: 8px; font-weight: 500; overflow-wrap: anywhere; }
+.variable-trace-panel button, .variable-trace-panel summary { cursor: pointer; }
+.variable-trace-panel button:focus-visible, .variable-trace-panel summary:focus-visible {
+    outline: 2px solid var(--chakra-colors-color-palette-focus-ring, #525252); outline-offset: -2px;
+}
+.variable-trace-picker-filter { padding: 8px; border-bottom: 1px solid var(--chakra-colors-border); flex-shrink: 0; }
+.variable-trace-picker { margin: 0; min-height: 0; overflow-y: auto; flex: 1; }
+.variable-trace-picker .variable-trace-empty { margin: 0; padding: 12px; }
+.variable-trace-choice {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--chakra-colors-border);
+}
+.variable-trace-choice:hover, .variable-trace-choice[data-highlighted] { background: var(--chakra-colors-gray-100); }
+.variable-trace-choice[data-state="checked"] { background: var(--chakra-colors-gray-200); }
+.variable-trace-choice-name { min-width: 0; overflow-wrap: anywhere; }
+.variable-trace-choice-name > span { display: block; }
+.variable-trace-type, .variable-trace-count { color: var(--chakra-colors-fg-muted); font-size: var(--chakra-font-sizes-xs); }
+.variable-trace-count { flex-shrink: 0; }
+.variable-trace-summary { margin: 12px 0; color: var(--chakra-colors-fg-muted); }
+.variable-trace-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.variable-trace-path { margin-bottom: 12px; }
+.variable-trace-path label { display: block; margin-bottom: 6px; }
+.variable-trace-empty { margin: 16px 0; color: var(--chakra-colors-fg-muted); }
+.variable-trace-step { padding: 12px 0; border-bottom: 1px solid var(--chakra-colors-border); }
+.variable-trace-step-title { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 4px 12px; text-align: left; }
+.variable-trace-step-title > span:first-child { overflow-wrap: anywhere; min-width: 0; flex: 1; font-weight: 500; }
+.variable-trace-step-title:hover > span:first-child { text-decoration: underline; }
+.variable-trace-access { display: inline-flex; align-items: center; gap: 6px; font-size: var(--chakra-font-sizes-xs); white-space: nowrap; color: var(--chakra-colors-fg-muted); }
+.variable-trace-access::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--trace-access-color); }
+.variable-trace-access-read { --trace-access-color: #2563eb; }
+.variable-trace-access-write { --trace-access-color: #c2410c; }
+.variable-trace-access-readwrite { --trace-access-color: #7c3aed; }
+.variable-trace-access-unknown { --trace-access-color: #64748b; }
+.variable-trace-step summary { width: fit-content; margin-top: 4px; color: var(--chakra-colors-fg-muted); }
+.variable-trace-panel ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.variable-trace-panel li { border-top: 1px solid var(--chakra-colors-border); padding: 8px 0; font-size: var(--chakra-font-sizes-xs); }
+.variable-trace-panel code { display: block; overflow-wrap: anywhere; white-space: pre-wrap; margin-top: 4px; font-size: var(--chakra-font-sizes-xs); }
+.variable-trace-location { margin-top: 4px; color: var(--chakra-colors-fg-muted); overflow-wrap: anywhere; }
+.variable-trace-field-link { text-align: left; color: var(--chakra-colors-fg); text-decoration: underline; text-underline-offset: 2px; }
+[data-trace-field="true"] { outline: 2px solid var(--chakra-colors-color-palette-focus-ring, #525252); outline-offset: 4px; border-radius: var(--chakra-radii-sm); }
+.variable-trace-related { margin: 12px 0; overflow-wrap: anywhere; }
+.variable-trace-related button, .variable-trace-notes button { display: block; text-decoration: underline; text-align: left; }
+.variable-trace-notes { margin: 16px 0; color: var(--chakra-colors-fg-muted); }
+.variable-trace-active {
+    position: absolute; top: 12px; right: 12px; z-index: 5; display: flex;
+    align-items: center; gap: 16px; max-width: calc(100% - 70px);
+    padding: 8px 12px; border: 1px solid var(--chakra-colors-border); border-radius: var(--chakra-radii-sm);
+    background: var(--chakra-colors-bg); color: var(--chakra-colors-fg); box-shadow: var(--chakra-shadows-xs); font-size: var(--chakra-font-sizes-sm);
+}
+.variable-trace-active span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.variable-trace-active button { flex-shrink: 0; cursor: pointer; text-decoration: underline; }
+.variable-trace-active button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .react-resizable-handle {
     opacity: 0;

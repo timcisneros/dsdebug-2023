@@ -1,4 +1,4 @@
-import { forwardRef, memo, useEffect, useState } from 'react';
+import { forwardRef, memo, useEffect, useRef, useState } from 'react';
 import {
     Button,
     Code,
@@ -231,6 +231,7 @@ const ConsoleEntries = memo(function ConsoleEntries({
 });
 
 const LogsContainer = memo(forwardRef(({ logs, setLogs }, ref) => {
+    const initialized = useRef(false);
     useEffect(() => {
         const originalMethods = Object.fromEntries(
             consoleMethods.map((method) => [method, window.console[method]])
@@ -268,7 +269,10 @@ const LogsContainer = memo(forwardRef(({ logs, setLogs }, ref) => {
             };
         });
 
-        window.console.log('dsdebug-log', 'DSDebug console ready.');
+        if (!initialized.current) {
+            window.console.log('dsdebug-log', 'DSDebug console ready.');
+            initialized.current = true;
+        }
 
         return () => {
             consoleMethods.forEach((method) => {

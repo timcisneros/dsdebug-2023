@@ -354,7 +354,7 @@ export const resolveConsoleCompletions = (
                 if (argumentIndex === 0) candidates = variableActions;
                 else if (
                     argumentIndex === 1 &&
-                    ['rename', 'delete', 'references'].includes(actionName)
+                    ['rename', 'delete', 'references', 'trace'].includes(actionName)
                 ) {
                     candidates = variableNames;
                 } else if (argumentIndex === 2 && actionName === 'create') {
