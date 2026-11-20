@@ -228,34 +228,49 @@ export const replaceSerializedField = (
 
 export const createExpressionValue = createExpressionPayload;
 
-const normalizeFieldPath = (path) =>
-    String(path).replace(/^data\./i, '').toLowerCase();
+export const getCellFieldPath = (path) => path.replace(/^data\./, '');
 
 export const resolveNodeFieldConfig = (fields, requestedField) => {
-    const requestedPath = normalizeFieldPath(requestedField);
-    const exactMatches = fields.filter(
-        (field) => normalizeFieldPath(field.path) === requestedPath
-    );
-    if (exactMatches.length === 1) {
-        return { ok: true, value: exactMatches[0] };
-    }
+    const matchPaths = (path, getPath) => {
+        const exactMatches = fields.filter((field) => getPath(field) === path);
+        if (exactMatches.length) return exactMatches;
+        const foldedPath = path.toLowerCase();
+        return fields.filter(
+            (field) => getPath(field)?.toLowerCase() === foldedPath
+        );
+    };
 
-    const topLevelMatches = fields.filter(
-        (field) =>
-            field.pathParts?.length === 3 &&
-            field.pathParts[0] === 'data' &&
-            field.pathParts[2] === 'value' &&
-            field.pathParts[1].toLowerCase() === requestedPath
-    );
-    if (topLevelMatches.length === 1) {
-        return { ok: true, value: topLevelMatches[0] };
+    const findMatches = (path) => {
+        const fullPathMatches = matchPaths(
+            path,
+            (field) => getCellFieldPath(field.path)
+        );
+        if (fullPathMatches.length) return fullPathMatches;
+        return matchPaths(
+            path,
+            (field) =>
+                field.pathParts?.length === 3 &&
+                field.pathParts[0] === 'data' &&
+                field.pathParts[2] === 'value'
+                    ? field.pathParts[1]
+                    : undefined
+        );
+    };
+
+    const path = String(requestedField);
+    let matches = findMatches(path);
+    if (matches.length === 0 && /^data\./i.test(path)) {
+        matches = findMatches(path.slice('data.'.length));
+    }
+    if (matches.length === 1) {
+        return { ok: true, value: matches[0] };
     }
 
     return {
         ok: false,
         error:
-            exactMatches.length > 1 || topLevelMatches.length > 1
-                ? `Field '${requestedField}' is ambiguous; use its full path.`
+            matches.length > 1
+                ? `Field '${requestedField}' is ambiguous; use the exact spelling of its full path.`
                 : `Field '${requestedField}' is not configured for this node.`,
     };
 };
@@ -436,4 +451,4 @@ export const getNodeFieldCommandCandidates = ({
                 field.config.schemaType !== 'Expression'
             );
         })
-        .map((field) => field.pathParts[1]);
+        .map((field) => getCellFieldPath(field.path));

@@ -19,6 +19,7 @@ import {
 } from '../NodeSettingsPanel';
 import {
     applyNodeFieldChange,
+    getCellFieldPath,
     getNodeFieldCommandCandidates,
     resolveNodeFieldConfig,
 } from '../../utils/fieldConfiguration';
@@ -549,26 +550,32 @@ const useConsoleController = ({
             return { ok: errors.length === 0, value: issues };
         }
 
-        const nodes = getWorkflowProjection().externalNodes;
+        const { nodeCells } = getWorkflowIndex();
         const targetId = idOrAlias ? resolveAlias(idOrAlias) : null;
         const nodesToValidate = targetId
-            ? nodes.filter((node) => node.id === targetId)
-            : nodes;
+            ? nodeCells.filter((cell) => cell.id === targetId)
+            : nodeCells;
 
         if (targetId && nodesToValidate.length === 0) {
             console.error('dsdebug-log', `Node '${targetId}' was not found.`);
             return { ok: false };
         }
 
-        const invalidNodes = nodesToValidate.flatMap((node) => {
-            const missingFields = getNodeValidationErrors(node);
+        const invalidNodes = nodesToValidate.flatMap((cell) => {
+            const missingFields = getNodeValidationErrors({
+                id: cell.id,
+                data: cell,
+            }).map((field) => ({
+                ...field,
+                path: getCellFieldPath(field.path),
+            }));
             return missingFields.length === 0
                 ? []
                 : [
                       {
-                          id: node.id,
-                          name: node.data?.name?.value ?? node.data?.name,
-                          activityName: node.data?.activityName,
+                          id: cell.id,
+                          name: cell.name?.value ?? cell.name,
+                          activityName: cell.activityName,
                           missingFields,
                       },
                   ];
@@ -1545,7 +1552,7 @@ const useConsoleController = ({
     ) => {
         const resolvedItemId = resolveAlias(itemId);
         const currentItem = getWorkflowIndex().cellsById.get(resolvedItemId);
-        if (!currentItem) {
+        if (!currentItem || currentItem.type === 'springcm.Link') {
             console.error(
                 'dsdebug-log',
                 `Node '${resolvedItemId}' was not found.`

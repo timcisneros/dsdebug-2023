@@ -13,6 +13,7 @@ import {
     synchronizeConditionalFields,
     updateConfiguredField,
 } from '../src/utils/fieldConfiguration.js';
+import { createImportedFieldConfig } from '../src/utils/importedFieldConfiguration.js';
 
 const optionalField = {
     pathParts: ['data', 'assignedWorkerPools', 'value'],
@@ -284,6 +285,14 @@ test('resolves configured fields by property or full path', () => {
             path: 'data.newFolder.value',
             pathParts: ['data', 'newFolder', 'value'],
         },
+        {
+            path: 'data.data.value',
+            pathParts: ['data', 'data', 'value'],
+        },
+        {
+            path: 'data.value.value',
+            pathParts: ['data', 'value', 'value'],
+        },
     ];
 
     assert.equal(
@@ -298,10 +307,23 @@ test('resolves configured fields by property or full path', () => {
         resolveNodeFieldConfig(fields, 'data.newFolder.value').value,
         fields[0]
     );
+    assert.equal(resolveNodeFieldConfig(fields, 'data.value').value, fields[1]);
     assert.match(
         resolveNodeFieldConfig(fields, 'missing').error,
         /not configured/
     );
+});
+
+test('resolves case-sensitive imported field keys by exact spelling', () => {
+    const wrapper = { type: 'String', value: 'example' };
+    const fields = ['CustomField', 'customField'].map((property) =>
+        createImportedFieldConfig(property, wrapper)
+    );
+
+    assert.equal(resolveNodeFieldConfig(fields, 'CustomField.value').value, fields[0]);
+    assert.equal(resolveNodeFieldConfig(fields, 'customField.value').value, fields[1]);
+    assert.equal(resolveNodeFieldConfig(fields, 'DATA.CustomField.value').value, fields[0]);
+    assert.match(resolveNodeFieldConfig(fields, 'CUSTOMFIELD.value').error, /ambiguous/);
 });
 
 test('schema-backed field changes create optional wrappers and switch modes', () => {
@@ -541,7 +563,7 @@ test('field command completion respects mode capabilities', () => {
 
     assert.deepEqual(
         getNodeFieldCommandCandidates({ fields, mode: 'set', node }),
-        ['literal']
+        ['literal.value']
     );
     assert.deepEqual(
         getNodeFieldCommandCandidates({
@@ -549,10 +571,10 @@ test('field command completion respects mode capabilities', () => {
             mode: 'expression',
             node,
         }),
-        ['literal', 'importedExpression']
+        ['literal.value', 'importedExpression.value']
     );
     assert.deepEqual(
         getNodeFieldCommandCandidates({ fields, mode: 'unset', node }),
-        ['literal']
+        ['literal.value']
     );
 });
