@@ -26,7 +26,7 @@ if (
     (outputFlagIndex >= 0 && !outputPath)
 ) {
     console.error(
-        'Usage: npm run capture:clm-catalog -- <getDesignerPresentation.json> [--output <capture.json>]'
+        'Usage: pnpm run capture:clm-catalog <getDesignerPresentation.json> [--output <capture.json>]'
     );
     process.exitCode = 1;
 } else {

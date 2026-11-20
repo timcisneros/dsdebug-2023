@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local C# compiler/analyzer outputs
+/services/clm-expression-compiler/bin/
+/services/clm-expression-compiler/obj/

@@ -2,15 +2,18 @@
   "name": "dsdebug-2023",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.5.1",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "pnpm compiler:build && next dev",
+    "build": "pnpm compiler:build && next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test test/*.test.mjs",
+    "test": "pnpm compiler:build && node --test test/*.test.mjs",
+    "test:tracer-ui": "pnpm run build && node --test test/variableTrace.browser.mjs",
+    "test:ui": "pnpm run build && node --test test/*.browser.mjs",
     "report:field-parity": "node scripts/report-field-parity.mjs",
     "report:editor-contract-parity": "node scripts/report-clm-editor-contract-parity.mjs",
     "verify:clm-export": "node scripts/verify-clm-export.mjs",
@@ -26,7 +29,7 @@
     "probe:clm-document-catalog": "node scripts/probe-clm-document-catalog.mjs",
     "capture:clm-editor-contracts": "node scripts/capture-clm-editor-contracts.mjs",
     "clm:parity-runner": "node scripts/clm-parity-runner.mjs",
-    "compiler:build": "dotnet build services/clm-expression-compiler/ClmExpressionCompiler.csproj",
+    "compiler:build": "node scripts/build-expression-analyzer.mjs",
     "compiler:run": "dotnet run --project services/clm-expression-compiler/ClmExpressionCompiler.csproj --urls http://127.0.0.1:5055"
   },
   "dependencies": {
@@ -45,9 +48,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "19.2.17",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.11"
-  },
-  "overrides": {
-    "postcss": "8.5.10"
+    "eslint-config-next": "^16.2.11",
+    "playwright-core": "1.64.1"
   }
 }

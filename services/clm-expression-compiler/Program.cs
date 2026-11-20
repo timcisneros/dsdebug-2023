@@ -6,6 +6,36 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
+// Local, non-executing batch analysis used by the tracer. Keep stdout JSON-only.
+if (args.Contains("--name-keys"))
+{
+    // A host override enabling invariant-globalization mode silently changes
+    // these comparisons to ordinal behavior. Never return misleading keys.
+    if (!StringComparer.InvariantCultureIgnoreCase.Equals("é", "e\u0301") ||
+        StringComparer.InvariantCultureIgnoreCase.Equals("Ａ", "A"))
+        throw new InvalidOperationException("Linguistic name comparison is unavailable.");
+    var names = System.Text.Json.JsonSerializer.Deserialize<string[]>(await Console.In.ReadToEndAsync()) ?? [];
+    if (names.Length > 4096 || names.Any(name => name is null || name.Length > 100_000) || names.Sum(name => name.Length) > 1_000_000)
+        throw new ArgumentException("Name batch exceeds the size limit.");
+    var compare = System.Globalization.CultureInfo.InvariantCulture.CompareInfo;
+    var keys = names.Select(name => Convert.ToBase64String(compare.GetSortKey(name,
+        System.Globalization.CompareOptions.IgnoreCase).KeyData));
+    Console.Write(System.Text.Json.JsonSerializer.Serialize(keys));
+    return;
+}
+
+if (args.Contains("--trace"))
+{
+    var json = new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web);
+    var requests = System.Text.Json.JsonSerializer.Deserialize<ExpressionRequest[]>(await Console.In.ReadToEndAsync(), json) ?? [];
+    if (requests.Length > 128 || requests.Sum(r => (r.Code?.Length ?? 0) + (r.AdditionalCode?.Length ?? 0)) > 1_000_000)
+        throw new ArgumentException("Trace batch exceeds the source limit.");
+    var analyzer = new VariableReferenceAnalyzer();
+    var results = requests.Select(analyzer.Analyze).ToArray();
+    Console.Write(System.Text.Json.JsonSerializer.Serialize(results, json));
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = 256 * 1024);
@@ -169,7 +199,7 @@ public sealed class ClmExpressionCompiler
                 {
                     _context = context;
         #line 1 "Expression"
-        {{code}}
+        {{code}};
         #line default
                 }
 
