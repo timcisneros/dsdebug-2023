@@ -219,11 +219,14 @@ export const replaceSerializedField = (
 ) => {
     const property = getFieldProperty(field.pathParts);
     if (!property) return node;
-    return updateValueAtPath(node, ['data', property], {
-        ...(node.data?.[property] || {}),
-        type,
-        value,
-    });
+    return synchronizeConditionalFields(
+        updateValueAtPath(node, ['data', property], {
+            ...(node.data?.[property] || {}),
+            type,
+            value,
+        }),
+        new Set([property])
+    );
 };
 
 export const createExpressionValue = createExpressionPayload;

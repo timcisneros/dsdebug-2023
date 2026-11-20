@@ -94,7 +94,7 @@ test('SpringCM predicates distinguish wrapper types and support not-equal rules'
     );
 });
 
-test('settings manifest covers every authenticated designer property', () => {
+test('settings manifest covers every authenticated configuration field without fabricating action-button values', () => {
     for (const [activityName, activity] of Object.entries(
         capture.activities
     )) {
@@ -103,13 +103,26 @@ test('settings manifest covers every authenticated designer property', () => {
                 field.path.replace(/^data\./, '').split('.')[0]
             )
         );
-        for (const property of Object.keys(activity.props || {})) {
+        for (const [property, contract] of Object.entries(activity.props || {})) {
+            if (contract.type === 'springcm-link' && (contract.hrefSource || contract.actionSource)) {
+                assert.equal(properties.has(property), false, `${activityName}.${property} is a presentation action`);
+                continue;
+            }
             assert.ok(
                 properties.has(property),
                 `${activityName}.${property}`
             );
         }
     }
+});
+
+test('dynamic dropdowns without captured choices expose their stored value without fabricating options', () => {
+    const fields = getClmContractFields('HttpClientActivity');
+    const connection = fields.find(field => field.path === 'data.connectionName.value');
+    assert.equal(connection.config.type, 'ReadOnly');
+    assert.equal(connection.config.choices, undefined);
+    assert.equal(connection.config.control.expression, true);
+    assert.equal(fields.find(field => field.path === 'data.connectionMethod.value').config.type, 'Choice');
 });
 
 test('conditional unsets react only to changed SpringCM dependencies', () => {

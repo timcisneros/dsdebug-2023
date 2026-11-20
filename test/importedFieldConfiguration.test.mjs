@@ -333,14 +333,14 @@ test('parity report covers all bundled activity data without hiding static gaps'
 
     assert.equal(report.freshStepActivityCount, 101);
     assert.equal(report.configuredActivityCount, 103);
-    assert.equal(report.fieldCount, 1033);
+    assert.equal(report.fieldCount, 1035);
     assert.deepEqual(report.evidence, {
         'fresh-step': 866,
         'template-export': 27,
         'bundled-export': 0,
-        'configured-reference': 140,
+        'configured-reference': 142,
     });
-    assert.equal(report.referenceOnlyCount, 140);
+    assert.equal(report.referenceOnlyCount, 142);
     assert.equal(report.referenceOnlyBehaviorUnverifiedCount, 0);
     assert.equal(report.unmodeledOfficialActivityCount, 10);
     assert.equal(

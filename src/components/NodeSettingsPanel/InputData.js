@@ -464,7 +464,6 @@ const baseDisplayNameMapping = {
                 displayName: 'Open-in Behavior',
                 type: 'String',
                 required: true,
-                editorVisible: false,
                 dependsOn: {
                     path: 'data.addCustomAction',
                     value: true,
@@ -8521,10 +8520,6 @@ const cancellationFields = [
                 'Allow additional users or task groups to cancel workflow step',
             type: 'Bool',
             schemaType: 'Bool',
-            dependsOn: {
-                path: 'data.enableStepCancellation',
-                value: true,
-            },
         },
     },
 ];
@@ -8844,7 +8839,6 @@ const fieldTypeOverrides = new Map([
     ['data.dueDate.value', 'Date'],
     ['data.resultLimit.value', 'Number'],
     ['data.resultlimit.value', 'Number'],
-    ['data.loopMax.value', 'Number'],
     ['data.expirationDays.value', 'Number'],
     ['data.watermarkTextFontSize.value', 'Number'],
     ['data.watermarkOpacity.value', 'Number'],

@@ -18246,6 +18246,96 @@
           },
           "valueType": "String"
         },
+        "connectionMethod": {
+          "type": "springcm-dropdown",
+          "group": "Step Properties",
+          "label": "Connection method",
+          "attrs": {
+            "is-required": "true",
+            "label-info-text": "Use App Center to manage connections securely without storing credentials in your workflow."
+          },
+          "expression": false,
+          "options": [
+            {
+              "name": "Manual",
+              "value": "Manual"
+            },
+            {
+              "name": "App Center (Recommended)",
+              "value": "App Center"
+            }
+          ],
+          "defaultPropertyValue": "App Center",
+          "valueType": "String"
+        },
+        "connectionName": {
+          "type": "springcm-dropdown-dynamic-options",
+          "group": "Step Properties",
+          "label": "Connection",
+          "expression": true,
+          "dataSource": "httpClientConnections",
+          "valueType": "String",
+          "attrs": {
+            "is-required": "true"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "connectionMethod": {
+                  "type": "String",
+                  "value": "App Center"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        },
+        "addConnectionLink": {
+          "type": "springcm-link",
+          "group": "Step Properties",
+          "label": "Add New Connection",
+          "hrefSource": "appCenterAppUrl",
+          "attrs": {
+            "target": "_blank"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "connectionMethod": {
+                  "type": "String",
+                  "value": "App Center"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        },
+        "manageConnectionsLink": {
+          "type": "springcm-link",
+          "group": "Step Properties",
+          "label": "Manage Connection",
+          "hrefSource": "appCenterManageUrl",
+          "attrs": {
+            "target": "_blank"
+          },
+          "when": [
+            {
+              "customEqObject": {
+                "connectionMethod": {
+                  "type": "String",
+                  "value": "App Center"
+                }
+              },
+              "otherwise": {
+                "unset": true
+              }
+            }
+          ]
+        },
         "headers": {
           "type": "springcm-input-update",
           "group": "Step Properties",

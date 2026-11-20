@@ -1,85 +1,11 @@
+import { evaluateClmPredicate, evaluateClmPredicateWithLookup, unknownClmValue } from './clmPredicates.js';
+export { evaluateClmPredicate } from './clmPredicates.js';
+
 import editorContractsCapture from '../clm-editor-contracts.capture.json' with { type: 'json' };
 
 const activities = editorContractsCapture.activities || {};
 
 const isTrue = (value) => value === true || value === 'true';
-
-const getNodePropertyValue = (node, property) => {
-    const field = node?.data?.[property];
-    return field?.value ?? field;
-};
-
-const hasSerializedValue = (node, property) => {
-    const field = node?.data?.[property];
-    if (field === null || field === undefined) return false;
-    if (typeof field !== 'object' || !Object.hasOwn(field, 'value')) {
-        return true;
-    }
-    if (Array.isArray(field.value)) return field.value.length > 0;
-    return field.value !== null && field.value !== undefined;
-};
-
-export const evaluateClmPredicate = (predicate, node) => {
-    if (!predicate || typeof predicate !== 'object') return true;
-    if (Array.isArray(predicate.or)) {
-        return predicate.or.some((item) =>
-            evaluateClmPredicate(item, node)
-        );
-    }
-    if (Array.isArray(predicate.and)) {
-        return predicate.and.every((item) =>
-            evaluateClmPredicate(item, node)
-        );
-    }
-
-    if (
-        predicate.customObjectMatchesTypeAndValue &&
-        typeof predicate.customObjectMatchesTypeAndValue ===
-            'object'
-    ) {
-        return Object.entries(
-            predicate.customObjectMatchesTypeAndValue
-        ).every(([property, expected]) => {
-            const actual = node?.data?.[property];
-            return (
-                actual?.type === expected?.type &&
-                actual?.value === expected?.value
-            );
-        });
-    }
-
-    if (
-        predicate.customEqObject &&
-        typeof predicate.customEqObject === 'object'
-    ) {
-        return Object.entries(predicate.customEqObject).every(
-            ([property, expected]) =>
-                getNodePropertyValue(node, property) ===
-                (expected?.value ?? expected)
-        );
-    }
-
-    if (
-        predicate.customNotEqObject &&
-        typeof predicate.customNotEqObject === 'object'
-    ) {
-        return Object.entries(predicate.customNotEqObject).every(
-            ([property, expected]) =>
-                getNodePropertyValue(node, property) !==
-                (expected?.value ?? expected)
-        );
-    }
-
-    if (
-        predicate.customObjectValueExists &&
-        typeof predicate.customObjectValueExists === 'object'
-    ) {
-        return Object.keys(predicate.customObjectValueExists).every(
-            (property) => hasSerializedValue(node, property)
-        );
-    }
-    return true;
-};
 
 export const getClmVisibilityRules = (propertyContract) =>
     (propertyContract?.when || []).filter(
@@ -90,7 +16,7 @@ export const getClmVisibilityRules = (propertyContract) =>
     );
 
 export const isClmContractFieldVisible = (node, rules = []) =>
-    rules.every((rule) => evaluateClmPredicate(rule, node));
+    rules.every((rule) => evaluateClmPredicate(rule, node) !== false);
 
 const choicesFromContract = (contract) =>
     (contract.radioOptions || contract.options || []).map(
@@ -188,6 +114,9 @@ const chooserControlFromContract = (contract) => {
 };
 
 const getContractInputType = (contract) => {
+    // Runtime dropdown choices are not part of the captured catalog. Keep the
+    // stored selection inspectable without inventing options or an empty list.
+    if (contract.type === 'springcm-dropdown-dynamic-options' && !contract.options?.length) return 'ReadOnly';
     if (contract.type === 'springcm-redactor') return 'RichText';
     if (contract.type === 'springcm-checkbox') return 'Bool';
     if (contract.type === 'springcm-colorpicker') return 'Color';
@@ -208,6 +137,7 @@ const getContractInputType = (contract) => {
 };
 
 const getContractControl = (contract) => {
+    if (contract.type === 'springcm-dropdown-dynamic-options') return { kind: 'dynamicChoice' };
     const chooser = chooserControlFromContract(contract);
     if (chooser) return chooser;
     if (contract.type === 'springcm-variable-chooser') {
@@ -293,7 +223,7 @@ export const createClmContractField = (
 };
 
 export const getClmActivityContract = (activityName) =>
-    activities[activityName] || null;
+    Object.hasOwn(activities, activityName) ? activities[activityName] : null;
 
 export const getClmContractActivityNames = () =>
     Object.keys(activities);
@@ -301,7 +231,11 @@ export const getClmContractActivityNames = () =>
 export const getClmContractFields = (activityName) => {
     const activity = getClmActivityContract(activityName);
     if (!activity) return [];
-    return Object.entries(activity.props || {}).map(
+    return Object.entries(activity.props || {})
+        // Navigation and service-action buttons are presentation controls, not
+        // editable workflow values. Do not fabricate variable inputs for them.
+        .filter(([, contract]) => !(contract.type === 'springcm-link' && (contract.hrefSource || contract.actionSource)))
+        .map(
         ([property, contract]) =>
             createClmContractField(
                 activityName,
@@ -387,41 +321,82 @@ export const mergeClmContractFields = (
 
 const getPredicateProperties = (predicate) => {
     if (!predicate || typeof predicate !== 'object') return [];
-    const nested = [...(predicate.or || []), ...(predicate.and || [])]
+    const nested = ['or', 'and', 'nor']
+        .flatMap((operator) => Object.values(predicate[operator] || {}))
+        .concat(predicate.not || [])
         .flatMap(getPredicateProperties);
     const direct = [
         predicate.customEqObject,
         predicate.customNotEqObject,
         predicate.customObjectMatchesTypeAndValue,
         predicate.customObjectValueExists,
+        predicate.customObjectValueChanged,
     ]
         .filter(Boolean)
-        .flatMap((value) => Object.keys(value));
+        .flatMap((value) => Object.keys(value).map((path) => path.split('/')[0]));
     return [...new Set([...nested, ...direct])];
+};
+
+const visibilityByActivity = Object.fromEntries(Object.entries(activities).map(([activityName, activity]) => [
+    activityName,
+    Object.entries(activity.props || {}).flatMap(([property, contract]) => {
+        const rules = getClmVisibilityRules(contract);
+        return rules.length ? [[property, rules.map((predicate) => ({
+            predicate,
+            unset: predicate.otherwise?.unset === true,
+            dependencies: getPredicateProperties(predicate),
+        }))]] : [];
+    }),
+]));
+
+// Evaluate the Inspector cascade on a detached view. For a committed edit,
+// restrict unsets to rules affected by that edit or by a preceding unset.
+export const evaluateClmFieldVisibility = (cell, changedProperties) => {
+    const activityName = cell?.activityName;
+    const props = getClmActivityContract(activityName)?.props || {};
+    const rulesByProperty = Object.hasOwn(visibilityByActivity, activityName)
+        ? visibilityByActivity[activityName] : [];
+    const affected = changedProperties ? new Set(changedProperties) : null;
+    const states = new Map();
+    const removed = new Set();
+    const uncertain = new Set();
+    const getValue = (path) => {
+        const [property, ...children] = path.split('/');
+        if (removed.has(property)) return undefined;
+        if (uncertain.has(property)) return unknownClmValue;
+        const contract = props[property];
+        const value = cell?.[property] !== undefined ? cell[property] : Object.hasOwn(contract || {}, 'defaultPropertyValue')
+            ? { type: contract.valueType, value: contract.defaultPropertyValue }
+            : undefined;
+        return children.reduce((parent, key) => parent?.[key], value);
+    };
+    while (true) {
+        const unsets = new Set();
+        const possibleUnsets = new Set();
+        for (const [property, rules] of rulesByProperty) {
+            const results = rules.map(({ predicate }) => evaluateClmPredicateWithLookup(predicate, getValue));
+            states.set(property, results.includes(false) ? false : results.includes(null) ? null : true);
+            if (removed.has(property)) continue;
+            rules.forEach(({ unset, dependencies }, index) => {
+                if (!unset || (affected && !dependencies.some((dependency) => affected.has(dependency)))) return;
+                if (results[index] === false) unsets.add(property);
+                if (results[index] === null && !uncertain.has(property)) possibleUnsets.add(property);
+            });
+        }
+        if (!unsets.size && !possibleUnsets.size) break;
+        for (const property of unsets) {
+            removed.add(property);
+            affected?.add(property);
+        }
+        for (const property of possibleUnsets) uncertain.add(property);
+    }
+    return {
+        active: (property) => states.has(property) ? states.get(property) : true,
+        unsetProperties: [...removed],
+    };
 };
 
 export const getUnsetClmConditionalProperties = (
     node,
     changedProperties = new Set()
-) => {
-    const activity = getClmActivityContract(node?.data?.activityName);
-    if (!activity) return [];
-    return Object.entries(activity.props || {})
-        .filter(([, contract]) =>
-            (contract.when || []).some(
-                (rule) =>
-                    rule?.otherwise?.unset === true &&
-                    !rule.action &&
-                    getPredicateProperties(rule).some((property) =>
-                        changedProperties.has(property)
-                    )
-            )
-        )
-        .filter(([, contract]) =>
-            !isClmContractFieldVisible(
-                node,
-                getClmVisibilityRules(contract)
-            )
-        )
-        .map(([property]) => property);
-};
+) => evaluateClmFieldVisibility(node?.data, changedProperties).unsetProperties;
