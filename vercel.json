@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npx --yes \"$(node -p 'require(\"./package.json\").packageManager')\" install --frozen-lockfile",
+  "buildCommand": "bash scripts/build-vercel-analyzer.sh && DSDEBUG_VERCEL_BUILD=1 node node_modules/next/dist/bin/next build"
+}

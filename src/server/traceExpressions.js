@@ -3,6 +3,24 @@ import { execFile } from 'node:child_process';
 import path from 'node:path';
 
 export const analyzerPath = path.join(process.cwd(), 'services/clm-expression-compiler/bin/Debug/net10.0/ClmExpressionCompiler.dll');
+const publishedDirectory = path.join(process.cwd(), 'build/vercel-expression-analyzer');
+const publishedAnalyzer = path.join(publishedDirectory, 'ClmExpressionCompiler');
+const runAnalyzer = (mode, callback) => {
+    const standalone = process.env.DSDEBUG_VERCEL_BUILD === '1';
+    return execFile(
+        standalone ? publishedAnalyzer : 'dotnet',
+        standalone ? [mode] : [analyzerPath, mode],
+        {
+            timeout: 30_000,
+            maxBuffer: 8 * 1024 * 1024,
+            env: standalone ? {
+                ...process.env,
+                LD_LIBRARY_PATH: [publishedDirectory, process.env.LD_LIBRARY_PATH].filter(Boolean).join(path.delimiter),
+            } : process.env,
+        },
+        callback
+    );
+};
 let active = 0;
 const queue = [];
 
@@ -24,9 +42,7 @@ export const analyzeExpressions = async (requests) => {
     } else active++;
     try {
         return await new Promise((resolve, reject) => {
-            const child = execFile('dotnet', [analyzerPath, '--trace'], {
-                timeout: 30_000, maxBuffer: 8 * 1024 * 1024,
-            }, (error, stdout) => {
+            const child = runAnalyzer('--trace', (error, stdout) => {
                 if (error) return reject(serviceError('TRACE_UNAVAILABLE'));
                 try {
                     const results = JSON.parse(stdout);
@@ -55,9 +71,7 @@ export const analyzeTraceNames = async (names) => {
     } else active++;
     try {
         return await new Promise((resolve, reject) => {
-            const child = execFile('dotnet', [analyzerPath, '--name-keys'], {
-                timeout: 30_000, maxBuffer: 8 * 1024 * 1024,
-            }, (error, stdout) => {
+            const child = runAnalyzer('--name-keys', (error, stdout) => {
                 if (error) return reject(serviceError('TRACE_NAMES_UNAVAILABLE'));
                 try {
                     const results = JSON.parse(stdout);
