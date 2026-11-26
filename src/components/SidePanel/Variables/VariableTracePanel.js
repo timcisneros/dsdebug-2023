@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { Button, Combobox, NativeSelect, createListCollection } from '@chakra-ui/react';
 import { FiChevronDown } from 'react-icons/fi';
 import { formatTraceLocation } from '../../../utils/traceLocation';
+import SubWorkflowTrace from './SubWorkflowTrace';
 
 const accessLabels = { read: 'Read', write: 'Write', readwrite: 'Read + write', unknown: 'Unknown' };
 const sourceLabels = { expression: 'Expression', template: 'Merge tag', text: 'Configured text', variable: 'Configured field', field: 'Configured field', 'iterator-source': 'Iterator source binding' };
@@ -215,6 +216,7 @@ export default function VariableTracePanel({
                             ))}
                         </div>
                     )}
+                    <SubWorkflowTrace trace={trace} />
                     {trace.steps.length === 0 && !index.analyzing && (
                         <p className="variable-trace-empty">{hasReferences
                             ? 'No references match these filters.'

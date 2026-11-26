@@ -3,7 +3,7 @@ import { AiOutlineUpload, AiOutlineDownload } from 'react-icons/ai';
 import { FiPlus, FiRotateCcw, FiRotateCw, FiX } from 'react-icons/fi';
 import { parseWorkflowFile, workflowTitle } from '../utils/workflowWorkspace';
 
-export default function Header({ documents, activeId, onActivate, onOpen, onNew, onClose }) {
+export default function Header({ documents, activeId, onActivate, onOpen, onNew, onClose, callerControls }) {
     const active = documents.find((document) => document.id === activeId);
     const session = active?.session;
     const [error, setError] = useState('');
@@ -166,6 +166,7 @@ export default function Header({ documents, activeId, onActivate, onOpen, onNew,
                     title="New workflow" onClick={onNew}><FiPlus /></button>
             </div>
             <div className="workspace-actions">
+                {callerControls}
                 <button type="button" aria-label="Undo workflow change" title="Undo (Ctrl/Cmd+Z)"
                     disabled={!session?.canUndo} onClick={() => session.undo()}><FiRotateCcw /></button>
                 <button type="button" aria-label="Redo workflow change" title="Redo (Ctrl/Cmd+Shift+Z)"

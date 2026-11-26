@@ -1,4 +1,4 @@
-import { useState, useMemo, memo } from 'react';
+import { useState, useMemo, useImperativeHandle, memo } from 'react';
 import {
     Box,
     Tabs,
@@ -12,10 +12,18 @@ import TemplateList from './Steps/TemplateList';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import VariableTracePanel from './Variables/VariableTracePanel';
 
-const SidePanel = ({ definedVariables, variableTrace, placementName, onCancelPlacement }) => {
+const SidePanel = ({ definedVariables, variableTrace, placementName, onCancelPlacement, ref }) => {
     // State to control the width of the SidePanel
     const [panelWidth, setPanelWidth] = useState(350);
     const [isPanelOpen, setIsPanelOpen] = useState(true);
+    const [tab, setTab] = useState('steps');
+    useImperativeHandle(ref, () => ({
+        openTrace() {
+            setTab('trace');
+            setIsPanelOpen(true);
+            setPanelWidth((width) => width || 350);
+        },
+    }), []);
 
     // Function to handle the resizing of the SidePanel
     const handleResize = (e, { size }) => {
@@ -82,7 +90,8 @@ const SidePanel = ({ definedVariables, variableTrace, placementName, onCancelPla
                         borderRight={isPanelOpen ? '1px solid #ccc' : 0}
                     >
                         <Tabs.Root
-                            defaultValue="steps"
+                            value={tab}
+                            onValueChange={({ value }) => setTab(value)}
                             fitted
                             overflow="hidden"
                             lazyMount

@@ -39,6 +39,7 @@ import { knownClmVariableTypes } from '../../utils/clmVariableTypes';
 import ESignatureRecipientsControl from './ESignatureRecipientsControl';
 import ESignatureDocumentsControl from './ESignatureDocumentsControl';
 import ChildWorkflowControl from './ChildWorkflowControl';
+import { OpenChildWorkflow } from '../WorkflowRelationshipControls';
 import TenantReferenceControl from './TenantReferenceControl';
 import ImportedJsonControl from './ImportedJsonControl';
 import ExpressionBuilder from './ExpressionBuilder';
@@ -402,18 +403,21 @@ const SettingsField = memo(function SettingsField({
                     }
                 />
             ) : field.config.control?.kind === 'childWorkflow' ? (
-                <ChildWorkflowControl
-                    value={inputValue}
-                    onChange={(nextValue) =>
-                        handleStructuredNodeUpdate(
-                            updateConfiguredField(
-                                editedNode,
-                                field,
-                                nextValue
+                <>
+                    <ChildWorkflowControl
+                        value={inputValue}
+                        onChange={(nextValue) =>
+                            handleStructuredNodeUpdate(
+                                updateConfiguredField(
+                                    editedNode,
+                                    field,
+                                    nextValue
+                                )
                             )
-                        )
-                    }
-                />
+                        }
+                    />
+                    <OpenChildWorkflow stepId={editedNode.id} />
+                </>
             ) : field.config.control?.kind === 'tenantCatalog' ? (
                 <TenantReferenceControl
                     control={field.config.control}

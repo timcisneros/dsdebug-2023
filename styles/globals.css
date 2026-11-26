@@ -118,6 +118,21 @@ a {
 .workflow-tab-close { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; color: #b8bec7; border-radius: 4px; }
 .workspace-actions { display: flex; gap: 2px; flex-shrink: 0; margin-left: auto; }
 .workspace-actions > button, .workflow-tab-new { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 5px; font-size: 18px; }
+.workflow-callers { display: flex; align-items: center; gap: 2px; }
+.workflow-callers > button, .workflow-callers summary {
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 5px;
+    font-size: 18px; cursor: pointer; list-style: none;
+}
+.workflow-callers summary::-webkit-details-marker { display: none; }
+.workflow-callers > button:hover, .workflow-callers summary:hover { background: #525252; }
+.workflow-callers summary:focus-visible { outline: 2px solid #93c5fd; outline-offset: -3px; }
+.workflow-callers ul {
+    position: absolute; right: 8px; top: 100%; width: min(360px, calc(100vw - 16px));
+    max-height: 45vh; overflow-y: auto; padding: 6px; border: 1px solid #525252;
+    border-radius: 5px; background: #212121;
+}
+.workflow-callers li button { width: 100%; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+.workflow-callers li button:hover { background: #525252; }
 .workflow-tab-new { flex: 0 0 32px; margin-left: 4px; }
 .workspace-actions > button:hover:not(:disabled), .workflow-tab-new:hover, .workflow-tab-close:hover { background: #525252; color: white; }
 .workflow-tab-rename { width: 190px; min-width: 0; margin: 0 8px 0 16px; color: white; background: #212121; padding: 5px; font-size: var(--chakra-font-sizes-sm); line-height: 20px; font-weight: var(--chakra-font-weights-medium); border: 1px solid #93c5fd; border-radius: 3px; }
@@ -133,6 +148,8 @@ a {
     .workspace-header { gap: 4px; padding-right: 4px; }
     .workspace-actions { gap: 0; }
     .workspace-actions > button { width: 28px; }
+    .workflow-callers { gap: 0; }
+    .workflow-callers > button, .workflow-callers summary { width: 28px; }
     /* Reserve space for the plus button and toolbar so the close button stays visible. */
     .workflow-tab { max-width: min(180px, calc(100vw - 156px)); }
 }

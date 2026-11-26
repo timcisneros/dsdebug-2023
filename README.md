@@ -65,9 +65,22 @@ replaced by your first import; later imports leave open workflows intact.
 Each tab retains its edits, undo/redo history, selection, canvas zoom and
 position, console, sidebar, and trace filters. This lets you keep a parent,
 its child workflows, and unrelated workflows open together, even when their
-names or cell IDs match. Tracing remains scoped to the selected workflow;
-opening related exports does not automatically establish cross-workflow
-variable mappings.
+names or cell IDs match.
+
+To inspect a sub-workflow, open its JSON export and select the parent’s
+**Workflow** step. **Open child workflow** associates that call with the local
+export you select. The call’s configured CLM name and version come from the
+existing Workflow field. Local exports are labeled version unverified. The
+association lasts while the files are open and is stored in the workspace.
+Use **Back to caller** in the toolbar to return to the calling step, or
+**Show workflow callers** to choose among associated calls.
+
+The tracer’s **Sub-workflow references** section links configured Variables,
+Kickoff Variable, and Update Parent Variable transfers across associated tabs.
+It follows literal input selectors with compatible declarations and exposes
+the child’s configured workflow output steps from the calling step settings.
+Local reference counts still describe the selected workflow, and the links
+describe stored configuration.
 
 Use **+** beside the tabs for a new workflow. Double-click a tab or press
 **F2** while it is focused to rename it. Arrow keys and Home/End

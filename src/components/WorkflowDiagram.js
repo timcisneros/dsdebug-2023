@@ -35,6 +35,7 @@ import {
     useWorkflowMetadata,
     usePanelVisibility,
 } from '../contexts/NodeContext';
+import { useWorkflowRelationships } from '../contexts/WorkflowRelationshipContext';
 import SidePanel from './SidePanel';
 import { PalettePlacementContext } from './SidePanel/Steps/Step';
 import { v4 as uuidv4 } from 'uuid'; // Import uuidv4 to generate unique IDs
@@ -413,6 +414,9 @@ const WorkflowDiagram = () => {
     const [reactFlowInstance, setReactFlowInstance] = useState(null);
     const { showSettings } = usePanelVisibility();
     const settingsPanelRef = useRef(null);
+    const sidePanelRef = useRef(null);
+    const handledVisit = useRef(null);
+    const visit = useWorkflowRelationships()?.visit;
     const [traceNavigation, setTraceNavigation] = useState(null);
     const handledTraceNavigation = useRef(null);
     const workflowIndex = useWorkflowIndex();
@@ -507,6 +511,24 @@ const WorkflowDiagram = () => {
         showSettings();
         setTraceNavigation({ id, reference });
     }, [flowNodesById, showSettings, setSelectedEdgeId, setSelectedNodeIds]);
+    useEffect(() => {
+        if (!visit || handledVisit.current === visit) return;
+        const frame = requestAnimationFrame(() => {
+            handledVisit.current = visit;
+            if (visit.variableName) {
+                selectTraceVariable(visit.variableName);
+                sidePanelRef.current?.openTrace();
+            }
+            if (visit.stepId) {
+                if (!visit.reference && selectedNodeIds?.length === 1 && selectedNodeIds[0] === visit.stepId) {
+                    showSettings();
+                } else {
+                    focusTraceStep(visit.stepId, visit.reference);
+                }
+            }
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [focusTraceStep, selectedNodeIds, selectTraceVariable, showSettings, visit]);
     const fitVariableTrace = useCallback(() => {
         if (!variableTrace?.steps.length) return;
         void reactFlowInstance?.fitView({
@@ -955,7 +977,7 @@ const WorkflowDiagram = () => {
 
     const sidePanelComponent = useMemo(
         () => <PalettePlacementContext.Provider value={palettePlacement}>
-            <SidePanel definedVariables={definedVariables} variableTrace={tracePanelProps}
+            <SidePanel ref={sidePanelRef} definedVariables={definedVariables} variableTrace={tracePanelProps}
                 placementName={paletteItem?.stepName} onCancelPlacement={cancelPalettePlacement} />
         </PalettePlacementContext.Provider>,
         [cancelPalettePlacement, definedVariables, paletteItem, palettePlacement, tracePanelProps]

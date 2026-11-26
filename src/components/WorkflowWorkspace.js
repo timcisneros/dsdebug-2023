@@ -3,9 +3,12 @@ import initialData from '../../data/New Workflow.json';
 import {
     NodeProvider, useWorkflowActions, useWorkflowData, useWorkflowHistory, useWorkflowMetadata,
 } from '../contexts/NodeContext';
+import { WorkflowRelationshipContext } from '../contexts/WorkflowRelationshipContext';
+import { buildWorkflowRelationships } from '../utils/workflowRelationships';
 import { workflowTitle, workspaceReducer } from '../utils/workflowWorkspace';
 import Header from './Header';
 import WorkflowDiagram from './WorkflowDiagram';
+import { WorkflowCallers } from './WorkflowRelationshipControls';
 
 const freshDocument = (documents = []) => {
     const data = structuredClone(initialData);
@@ -27,6 +30,7 @@ function SessionBridge({ document, onReport }) {
     const serialized = useMemo(() => JSON.stringify(data), [data]);
     const markDownloaded = useCallback((snapshot) => setDownloaded(JSON.stringify(snapshot)), []);
     const session = useMemo(() => ({
+        data,
         title: workflowName?.value || workflowTitle(data, document.filename),
         dirty: serialized !== downloaded,
         ...actions,
@@ -45,6 +49,53 @@ export default function WorkflowWorkspace() {
         activeId: 'initial-workflow',
     });
     const onReport = useCallback((id, session) => dispatch({ type: 'report', id, session }), []);
+    const [associations, setAssociations] = useState(() => new Map());
+    const [callTrail, setCallTrail] = useState([]);
+    const [visit, setVisit] = useState(null);
+    const relationships = useMemo(
+        () => buildWorkflowRelationships(workspace.documents, associations),
+        [workspace.documents, associations]
+    );
+    const lastCall = callTrail.at(-1);
+    const returnCall = lastCall?.childId === workspace.activeId
+        ? relationships.calls.get(lastCall.key)
+        : undefined;
+
+    const navigate = useCallback((documentId, destination) => {
+        setVisit(destination ? { ...destination, documentId } : null);
+        dispatch({ type: 'activate', id: documentId });
+    }, []);
+
+    const openChild = useCallback((key, childId, destination) => {
+        const call = relationships.calls.get(key);
+        if (!call?.candidates.some((child) => child.id === childId)) return;
+        if (call.target?.id !== childId) {
+            const { name, version } = call.reference;
+            setAssociations((current) => new Map(current).set(key, { targetId: childId, name, version }));
+        }
+        setCallTrail((current) => [
+            ...(current.at(-1)?.childId === call.documentId ? current : []),
+            { key, callerId: call.documentId, childId },
+        ]);
+        navigate(childId, destination);
+    }, [navigate, relationships]);
+
+    const goToCaller = useCallback((key, destination = {}) => {
+        const call = relationships.calls.get(key);
+        if (!call) return;
+        setCallTrail((current) => current.at(-1)?.key === key ? current.slice(0, -1) : []);
+        navigate(call.documentId, { stepId: call.cell.id, ...destination });
+    }, [navigate, relationships]);
+
+    const closeWorkflow = (id) => {
+        setAssociations((current) => new Map([...current].filter(([key, entry]) =>
+            entry.targetId !== id && relationships.calls.get(key)?.documentId !== id
+        )));
+        setCallTrail((current) => current.filter(({ callerId, childId }) => callerId !== id && childId !== id));
+        setVisit((current) => current?.documentId === id ? null : current);
+        dispatch({ type: 'close', id, fallback: { ...freshDocument(), starter: true } });
+    };
+
     const dirty = workspace.documents.some((doc) => doc.session?.dirty);
     useEffect(() => {
         if (!dirty) return;
@@ -63,7 +114,14 @@ export default function WorkflowWorkspace() {
                 onActivate={(id) => dispatch({ type: 'activate', id })}
                 onOpen={(documents) => dispatch({ type: 'open', documents, replaceStarter: true })}
                 onNew={() => dispatch({ type: 'open', documents: [freshDocument(workspace.documents)] })}
-                onClose={(id) => dispatch({ type: 'close', id, fallback: { ...freshDocument(), starter: true } })}
+                onClose={closeWorkflow}
+                callerControls={<WorkflowCallers
+                    key={workspace.activeId}
+                    documentId={workspace.activeId}
+                    goToCaller={goToCaller}
+                    relationships={relationships}
+                    returnCall={returnCall}
+                />}
             />
             {workspace.documents.map((document) => (
                 <NodeProvider key={document.id} initialWorkflow={document.initialData}
@@ -75,7 +133,15 @@ export default function WorkflowWorkspace() {
                         hidden={document.id !== workspace.activeId}
                         data-workflow-active={document.id === workspace.activeId ? 'true' : 'false'}>
                         <Activity mode={document.id === workspace.activeId ? 'visible' : 'hidden'}>
-                            <WorkflowDiagram />
+                            <WorkflowRelationshipContext.Provider value={{
+                                documentId: document.id,
+                                relationships,
+                                openChild,
+                                goToCaller,
+                                visit: document.id === workspace.activeId && visit?.documentId === document.id ? visit : null,
+                            }}>
+                                <WorkflowDiagram />
+                            </WorkflowRelationshipContext.Provider>
                         </Activity>
                     </div>
                 </NodeProvider>
